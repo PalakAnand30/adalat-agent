@@ -1,32 +1,32 @@
 {
   "artifacts": {
     "data/processed/citation_links.jsonl": {
-      "rows": 416,
-      "sha256": "d3b834a3c3e4f3c759559ce86c5213452a5608b4e1bb324bdc8531c4a62a59e1"
+      "rows": 431,
+      "sha256": "9f66e38046c1064f0bc57e6e06c550f8c99ac4714480bff4af9191dec3c7721e"
     },
     "data/processed/citation_mentions.jsonl": {
-      "rows": 4951,
-      "sha256": "5e3f836a0a045de78bb811829f5ea8778a7eb4292ddb787502dd3995ccefd790"
+      "rows": 5040,
+      "sha256": "f37c19503401f03781725df39500cb9927473492590fe57000ad6577b14908c5"
     },
     "data/processed/documents.jsonl": {
-      "rows": 406,
-      "sha256": "c93e9a7d45fc017ea420f468c84b50e00c0b4fcbba66d10decfadaf4abd6bcd5"
+      "rows": 420,
+      "sha256": "b2e5034ad07a41e9d7c501d522fb07fc3014dff90eb3d63720f280715a3653ce"
     },
     "data/processed/paragraphs.jsonl": {
-      "rows": 10989,
-      "sha256": "ccf04e8debb8835e1408ed71a4734026bcc52bd86848ea7f97f2457382562c41"
+      "rows": 11267,
+      "sha256": "787e45e20bfc74f073396dadb48ebbafa4ff98ede9687e1540faea2b9d220679"
     },
     "results/citation_aliases.jsonl": {
-      "rows": 1574,
-      "sha256": "abb3fb96f9d14ff8ea59bf9722d562414118a09f850e01e4cceb823193e75a64"
+      "rows": 1626,
+      "sha256": "aaa02b82982ae6103522f2aa2d9fa3655779c9d1f61b92b5e57514c124fc2b5d"
     },
     "results/corpus_failures.jsonl": {
-      "rows": 99,
-      "sha256": "d57cbe842772f75544a42957b988190a04af78d43dc9acb7bf1f1ab237763233"
+      "rows": 85,
+      "sha256": "be03c4ccb33b60323c08246403814b3dae205fc6b5136ae12bd36e8eb77f812b"
     },
     "results/selected_documents.jsonl": {
-      "rows": 406,
-      "sha256": "93e06a160a591e3d06993e85d0ca9b21992ffb138e4ad5fd67c0390d11e6e990"
+      "rows": 420,
+      "sha256": "78d1bc3c7f80ff1bc620c1a3b1505ba344e3a429e2772f369657dace39b0da6a"
     },
     "results/source_objects.jsonl": {
       "rows": 598,
@@ -38,14 +38,14 @@
     "src/adalat_agent/data/__init__.py": "228fb694dd456c70bfa837ff3918a9b683686e6a02b90b7c6eb1f2155b674189",
     "src/adalat_agent/data/citations.py": "826a5f9bc6d3fa51efc3f4375ec744ad72193572f350fdb084a4e4825f6d6197",
     "src/adalat_agent/data/download.py": "4197ea0ecfcca5a6490cc1853c14a8c11180aa99a981554a3d1acf25a94d86cc",
-    "src/adalat_agent/data/io.py": "ca449df7986cbf471b0217c8b2d5c13e34e5d75c5fb027ac870b3f183d7f8c58",
+    "src/adalat_agent/data/io.py": "7113e13dfe903935398ebfb21970c4eefe27a0c0971cb9464dd229c7a3b30a33",
     "src/adalat_agent/data/metadata.py": "27613057a417467327e8031d0dde4be6a5538641ec3632ac5d56a7c17a64739e",
-    "src/adalat_agent/data/parse.py": "306b47260d7bb4979b1fb603840d42f8685d79fbb73c35ad729cf8f1692d697a",
+    "src/adalat_agent/data/parse.py": "9e84f73a034c99946f8e07588d6057f51b0cebccc0c0d6739c46d732697e74d5",
     "src/adalat_agent/data/pipeline.py": "144fa7d47294d7a9a69a98f1fdc4abf24ce5734c1076e187087216415293b140",
     "src/adalat_agent/data/schemas.py": "e1a346dc4bbe25c760780c9121488a9aa9806cef72618f0fe030041e13fde629",
-    "src/adalat_agent/data/validate.py": "8b5546eaa45867eae8e13366466ea8f7aa0c42ff603ad154c803ebb9ce9e7f6c"
+    "src/adalat_agent/data/validate.py": "fe236b36ff69d45907da58a39a49246025f7945358e91159c55cc3e16721dde7"
   },
-  "completed_at": "2026-11-12T23:10:23.576840+00:00",
+  "completed_at": "2026-11-12T23:15:39.416105+00:00",
   "config": {
     "paths": {
       "download_manifest": "data/download_manifest.jsonl",
@@ -105,8 +105,8 @@
     "pypdf": "7.0.1"
   },
   "git": {
-    "commit": "3a8953ca159eb8ada3a5ca50645f014ad17550f4",
-    "dirty": true
+    "commit": "ba67362d6f534acd05bd25fe68a86d28b9a696d0",
+    "dirty": false
   },
   "limitations": [
     "Keyword-selected focused corpus; not representative of all Supreme Court cases.",
@@ -118,6 +118,6 @@
   "pipeline_version": "focused-corpus-v1",
   "schema_version": 1,
   "seed": 42,
-  "started_at": "2026-11-12T23:07:10.822689+00:00",
-  "stats_sha256": "1ead51f427beeadcfcffa0f98c7e7b0467f90dad0dfaf2ad4243abaaf5f0c725"
+  "started_at": "2026-11-12T23:12:26.032918+00:00",
+  "stats_sha256": "c398d668364fc5cd1c14d99d346c03739d9e21ad05cba617debc547b5af6df2a"
 }

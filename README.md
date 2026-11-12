@@ -117,30 +117,30 @@ Quoted numbered passages can therefore have their own extracted ordinal.
 | Corpus measure | Observed |
 | --- | ---: |
 | Requested document target | 500 |
-| Documents | 406 |
-| Paragraphs | 10,989 |
-| Tokens (Unicode word/punctuation units) | 1,977,950 |
-| Citation links (source paragraph → target case) | 416 |
-| Distinct citing-case → cited-case edges | 363 |
+| Documents | 420 |
+| Paragraphs | 11,267 |
+| Tokens (Unicode word/punctuation units) | 2,034,250 |
+| Citation links (source paragraph → target case) | 431 |
+| Distinct citing-case → cited-case edges | 376 |
 | Metadata candidates | 505 |
-| Candidates passing text/topic checks | 406 |
-| Excluded candidates (logged) | 99 |
+| Candidates passing text/topic checks | 420 |
+| Excluded candidates (logged) | 85 |
 
 | Area | Documents |
 | --- | ---: |
-| bail personal liberty | 242 |
-| motor accident compensation | 164 |
+| bail personal liberty | 248 |
+| motor accident compensation | 172 |
 
 | Decision year | Documents |
 | --- | ---: |
-| 2010 | 21 |
+| 2010 | 22 |
 | 2011 | 36 |
-| 2012 | 34 |
-| 2013 | 36 |
-| 2014 | 23 |
-| 2015 | 15 |
-| 2016 | 4 |
-| 2017 | 15 |
+| 2012 | 36 |
+| 2013 | 39 |
+| 2014 | 25 |
+| 2015 | 16 |
+| 2016 | 5 |
+| 2017 | 19 |
 | 2018 | 43 |
 | 2019 | 20 |
 | 2020 | 27 |
@@ -163,6 +163,8 @@ cannot detect every layout error, and exact citation matching misses some
 references. “Unresolved” means the resolver could not identify a unique
 in-corpus target; it does not prove that a case is absent. The graph establishes
 references, not how an earlier case was treated or whether it remains good law.
+Requiring an explicit body marker also excludes some newer report layouts;
+inspect the per-year distribution and exclusion log when assessing coverage.
 
 ## Results
 
