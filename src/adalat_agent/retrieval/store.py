@@ -18,7 +18,7 @@ from adalat_agent.retrieval.core import (
     HybridRetriever,
     tokenize,
 )
-from adalat_agent.retrieval.embeddings import SentenceEncoder, token_windows
+from adalat_agent.retrieval.embeddings import EmbeddingClient, token_windows
 from adalat_agent.retrieval.provenance import content_hash, runtime_provenance
 from adalat_agent.retrieval.schemas import DenseWindow, RetrievalRecord
 
@@ -179,7 +179,7 @@ def build_indexes(root: Path, data: DataConfig, config: RetrievalConfig) -> dict
     root = root.resolve()
     provenance = runtime_provenance(root)
     inputs = corpus_inputs(root, data)
-    encoder = SentenceEncoder(root, config.dense, offline=True)
+    encoder = EmbeddingClient(root, config.dense)
     fingerprint = content_hash(
         {
             "inputs": inputs,
@@ -216,5 +216,5 @@ def load_current(root: Path, data: DataConfig, config: RetrievalConfig):
     directory = root / config.index_dir / generation
     if sha256_file(directory / "manifest.json") != pointer["manifest_sha256"]:
         raise ValueError("Index completion manifest changed")
-    encoder = SentenceEncoder(root, config.dense, offline=True)
+    encoder = EmbeddingClient(root, config.dense)
     return load_generation(directory, config, encoder, corpus_inputs(root, data)), pointer

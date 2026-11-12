@@ -188,6 +188,9 @@ cached model assets, verifies corpus hashes, and creates an immutable generation
 under `data/indexes/`. Its manifest records model-file hashes, dependencies,
 configuration, input hashes, and code provenance in `results/retrieval_index.json`.
 BM25 tokens are stored as JSON; the dense vectors are stored in FAISS.
+The encoder runs in a persistent local subprocess, keeping PyTorch and FAISS
+OpenMP runtimes separate. Model startup is excluded from diagnostic query timings;
+the per-query encoder transport is included.
 
 Long paragraphs and queries are split into overlapping token windows that fit
 the model input limit, including special tokens. Dense search takes each

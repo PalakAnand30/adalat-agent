@@ -256,3 +256,21 @@ and quoted text elsewhere can make strict source-ID scoring conservative.
 The small convenience sample does not measure legal research effectiveness.
 Generate tables and README figures from saved rankings/metrics, so CI can
 reproduce the table without a corpus download, pretrained weights, or new calls.
+
+## 2026-11-12 — Native runtime isolation
+
+The first full build crashed when PyTorch inference followed a FAISS import
+on this Apple Silicon host. A minimal reproduction outside the sandbox also
+failed and exposed duplicate `libomp` initialization. This matches the upstream
+[FAISS report](https://github.com/facebookresearch/faiss/issues/4273) and
+[PyTorch report](https://github.com/pytorch/pytorch/issues/149201).
+
+Use a persistent embedding subprocess rather than rebuilding binary libraries
+or suppressing duplicate-runtime checks. The parent holds FAISS and the pinned
+Rust tokenizer; the worker holds Sentence Transformers/PyTorch and verifies
+the token budget again before inference. JSONL requests and checksummed NumPy
+vector files keep the boundary explicit. Serialize requests with a lock, surface
+worker failures, and clean up temporary files on close. Query transport time is
+included in dense/hybrid timings, while model startup remains excluded. This
+works across the supported platforms without adding a platform-specific unsafe
+runtime flag. Verify with real index/search runs as well as offline transport tests.
