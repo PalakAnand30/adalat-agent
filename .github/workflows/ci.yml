@@ -35,3 +35,7 @@ jobs:
           git diff --exit-code -- README.md
       - name: Test
         run: uv run --locked pytest
+      - name: Check retrieval report reproducibility
+        run: |
+          uv run --locked adalat-agent report-retrieval
+          git diff --exit-code -- README.md results/retrieval_sanity

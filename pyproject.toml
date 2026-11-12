@@ -9,12 +9,17 @@ description = "Reproducible evaluation of agentic research over Indian Supreme C
 readme = "README.md"
 requires-python = "==3.11.*"
 dependencies = [
+    "faiss-cpu>=1.10,<2",
     "fonttools>=4.60,<5",
     "httpx>=0.28,<1",
+    "numpy>=2,<3",
     "pyarrow>=19,<24",
     "pydantic>=2.10,<3",
     "pypdf>=7,<8",
     "pyyaml>=6.0.2,<7",
+    "rank-bm25>=0.2.2,<0.3",
+    "sentence-transformers>=5.7,<6",
+    "torch>=2.6,<3",
 ]
 
 [project.scripts]
@@ -28,6 +33,16 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/adalat_agent"]
+
+# Linux PyPI torch wheels pull CUDA libraries; the CPU wheel suffices for CI
+# and the deliberately CPU-based embedding experiments. macOS uses PyPI.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
 
 [tool.ruff]
 target-version = "py311"

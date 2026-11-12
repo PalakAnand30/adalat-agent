@@ -86,6 +86,7 @@ class BM25Config(Config):
     implementation: Literal["rank_bm25"]
     k1: PositiveFloat
     b: Fraction
+    epsilon: Fraction = 0.25
 
 
 class DenseConfig(Config):
@@ -94,6 +95,20 @@ class DenseConfig(Config):
     normalize_embeddings: Literal[True]
     index_type: Literal["IndexFlatIP"]
     max_sequence_tokens: PositiveInt
+    window_overlap_tokens: int = Field(ge=0)
+    batch_size: PositiveInt
+    device: Literal["cpu"]
+    threads: PositiveInt
+    model_cache_dir: str
+
+    @model_validator(mode="after")
+    def check_window(self) -> Self:
+        if (
+            self.max_sequence_tokens < 8
+            or self.window_overlap_tokens >= self.max_sequence_tokens - 2
+        ):
+            raise ValueError("Embedding overlap must leave space for payload and special tokens")
+        return self
 
 
 class FusionConfig(Config):
@@ -106,6 +121,14 @@ class SanityConfig(Config):
     queries: PositiveInt
     seed: int
     recall_at: list[PositiveInt] = Field(min_length=1)
+    min_paragraph_words: PositiveInt
+    query_words: PositiveInt
+
+    @model_validator(mode="after")
+    def check_query_length(self) -> Self:
+        if self.query_words >= self.min_paragraph_words:
+            raise ValueError("Lookup query must be shorter than its source paragraph")
+        return self
 
 
 class RetrievalConfig(Config):

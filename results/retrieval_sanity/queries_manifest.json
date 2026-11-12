@@ -1,0 +1,24 @@
+{
+  "attribution": "Derived excerpts: Indian Supreme Court Judgments, Dattam Labs, CC BY 4.0; source keys and access dates in results/source_objects.jsonl.",
+  "corpus": {
+    "data/processed/documents.jsonl": "b2e5034ad07a41e9d7c501d522fb07fc3014dff90eb3d63720f280715a3653ce",
+    "data/processed/paragraphs.jsonl": "787e45e20bfc74f073396dadb48ebbafa4ff98ede9687e1540faea2b9d220679"
+  },
+  "frozen_at": "2026-11-12T23:38:27.314183+00:00",
+  "generator_version": "exact_excerpt_lookup-v1",
+  "purpose": "paragraph_lookup_diagnostic_not_dev_or_test",
+  "queries": 30,
+  "query_generation": {
+    "min_paragraph_words": 60,
+    "queries": 30,
+    "query_words": 12,
+    "recall_at": [
+      1,
+      5,
+      8,
+      10
+    ],
+    "seed": 42
+  },
+  "sha256": "a84121284c9820363015ab20f46e50a02b784cc41fd23a014ec959e6a9e63101"
+}

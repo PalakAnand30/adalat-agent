@@ -47,6 +47,13 @@ is labelled Apache 2.0 by its model card. Its repository revision is recorded
 in `configs/retrieval.yaml`; no weights are included. The card describes a
 short-text encoder with input truncation, which Phase 2 must handle explicitly.
 
+Phase 2 downloaded the pinned inference assets to ignored `data/models/` on
+2026-11-12. `results/retrieval_index.json` records the exact model revision and
+SHA-256 of each asset used, including safetensors weights and tokenizer files.
+No weights or derived embeddings are committed. The frozen diagnostic queries
+under `results/retrieval_sanity/` contain short derived judgment excerpts and
+retain the primary corpus's CC BY 4.0 attribution in their freeze manifest.
+
 Ollama's [`llama3.1:8b`](https://ollama.com/library/llama3.1:8b) is subject to
 the Llama 3.1 Community License. Groq serves the larger model remotely. Do not
 commit model weights, secrets, or cached responses by default. Record any new

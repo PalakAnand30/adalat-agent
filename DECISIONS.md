@@ -186,3 +186,73 @@ otherwise clear judgment boundaries in older report layouts. Pin the parser
 source hash at import time so editing a source file during a long process
 cannot label already-loaded code with the hash of newly written code. The final
 recorded build must use a committed, stable implementation.
+
+## 2026-11-12 — Retrieval units and token coverage
+
+Use paragraphs as the lexical and returned retrieval unit, preserving the
+frozen corpus's `doc_id#pN` citations. BM25Okapi uses `rank-bm25` with Unicode
+NFKC normalization, case folding, and word tokens, retaining numbers and legal
+terms without stemming or a custom stopword list. Persist token lists as JSON
+and reconstruct the small BM25 index on load. Keep k1, b, and epsilon explicit
+in configuration instead of hiding library defaults.
+
+Use the pinned `all-MiniLM-L6-v2` checkpoint through Sentence Transformers,
+FP32 CPU inference, normalized vectors, and FAISS IndexFlatIP. Check the
+snapshot revision and record every model-asset hash. Linux dependencies use
+the official CPU PyTorch index so CI does not install unused CUDA libraries.
+The model's input limit is 256 tokens, so create overlapping windows with
+32-token overlap, reserving space for special tokens. Retokenize each source
+substring because wordpiece counts can change at a cut boundary, and shrink
+the span when necessary. Apply the same coverage rule to long queries.
+Silent truncation and averaging all paragraph text into a truncated embedding
+were rejected because either would lose evidence from longer paragraphs.
+
+## 2026-11-12 — Dense ranking, filters, and fusion
+
+Use a paragraph's maximum window similarity, then deduplicate paragraphs before
+rank fusion. This permits evidence near a paragraph's end without giving each
+window a separate RRF vote. Maximum pooling can favor longer paragraphs; keep
+this limitation explicit. At this corpus size, exact FAISS search across all
+windows is simple enough to apply area/year eligibility before final ranking.
+Filtering a global top-k list could silently omit valid filtered results.
+Break all score ties by paragraph ID for stable results. BM25 returns no
+arbitrary paragraphs for a query with no token overlap.
+
+Combine the top 50 unique paragraphs per retriever using RRF with rank constant
+60 and ranks starting at one. These are the Phase 0 settings; no settings are
+tuned on the lookup diagnostic. Larger requested k deepens both candidate lists
+equally. Keep scores labelled by retriever because BM25, cosine, and RRF scores
+have different meanings.
+
+## 2026-11-12 — Index provenance and offline use
+
+Write content-addressed index generations with checksums and a completion
+manifest, then update the current-generation pointer. Verify the source corpus,
+saved artifacts, configuration, and embedding-asset identities before reuse.
+Avoid overwriting completed indexes so later runs can identify their exact
+inputs. Record embedding input tokens, model revision, package versions, fixed
+seed, device, thread settings, and git/code provenance. Floating-point vectors
+may differ across hardware or library versions; saved rankings are the inputs
+for exact table reproduction. Model downloads and inference are separate
+commands, and the normal index/search path requires cached assets only.
+
+## 2026-11-12 — Retrieval diagnostic protocol
+
+Generate 30 paragraph-lookup queries from distinct judgments, balanced across
+the two areas, using seed 42. Sample eligible paragraphs of at least 60 words
+and take a randomly located 12-word exact excerpt. Freeze the query JSONL and
+its SHA-256 before retrieval; verify the hash again for every query. These are
+automatically generated plumbing checks, separate from the later 80 verified
+dev/test research questions and their human checkpoints. No generative API
+calls, legal-answer scores, or LLM judges are involved.
+
+Search the same unfiltered corpus with BM25, dense, and hybrid retrieval and
+save each ranked list append-only in a unique run directory. Compute recall at
+the configured cutoffs, with a single source paragraph as gold. Use the specified
+question-level percentile bootstrap (1,000 resamples, 95% intervals, seed 42).
+Record measured stage timings; hybrid timing sums the shared BM25, dense, and
+fusion stages and excludes model loading. Exact excerpts favor lexical retrieval,
+and quoted text elsewhere can make strict source-ID scoring conservative.
+The small convenience sample does not measure legal research effectiveness.
+Generate tables and README figures from saved rankings/metrics, so CI can
+reproduce the table without a corpus download, pretrained weights, or new calls.

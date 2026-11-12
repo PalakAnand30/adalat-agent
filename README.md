@@ -7,11 +7,11 @@ and agents using local and API models. The evaluation is the main deliverable.
 **This is a research prototype, not legal advice.** Generated answers require
 verification against the original judgments.
 
-Phases 0 and 1 provide packaging, validated configuration, CI, a checksummed
-focused corpus, PDF processing, paragraph provenance, and a citation graph.
-Retrieval, model backends, the agent, evaluation, and the Gradio demo remain
-to be built. No research
-evaluation has run, and no human checkpoint has been completed.
+Corpus processing and BM25, dense, and hybrid retrieval are implemented, with
+packaging, validated configuration, CI, paragraph provenance, and a citation
+graph. Model backends, the agent, answer evaluation, and the Gradio demo remain
+to be built. The retrieval diagnostic is separate from the future human-reviewed
+answer evaluation. Neither human checkpoint has been completed.
 
 ## Development setup
 
@@ -33,9 +33,11 @@ network access for packages; the checks themselves need no corpus, model
 downloads, API credentials, or paid calls. The GitHub Actions workflow runs
 the same commands on pushes and pull requests.
 
-The locked environment includes corpus dependencies (HTTPX, PyArrow, pypdf,
-and fontTools). Retrieval, analysis, and demo dependencies will be added when
-their implementations arrive. No agent framework will be used.
+The locked environment includes corpus and retrieval dependencies, with CPU
+PyTorch wheels on Linux. Tests use synthetic vectors and need no pretrained
+weights. Embedding model downloads are a separate command. Analysis and demo
+dependencies will be added when their implementations arrive. No agent
+framework will be used.
 
 ## Configuration and layout
 
@@ -166,6 +168,54 @@ references, not how an earlier case was treated or whether it remains good law.
 Requiring an explicit body marker also excludes some newer report layouts;
 inspect the per-year distribution and exclusion log when assessing coverage.
 
+## Retrieval
+
+After restoring/building the corpus, download the pinned embedding model once,
+build the local indexes, freeze the lookup diagnostic, and run it:
+
+```sh
+uv run --locked adalat-agent fetch-embedding-model
+uv run --locked adalat-agent build-index
+uv run --locked adalat-agent freeze-lookup-queries
+uv run --locked adalat-agent retrieval-sanity
+uv run --locked adalat-agent report-retrieval
+uv run --locked adalat-agent search "delay in trial and bail" --retriever hybrid
+```
+
+Index construction and search use local CPU inference after the model download.
+The model snapshot stays in ignored `data/models/`. `build-index` reads only
+cached model assets, verifies corpus hashes, and creates an immutable generation
+under `data/indexes/`. Its manifest records model-file hashes, dependencies,
+configuration, input hashes, and code provenance in `results/retrieval_index.json`.
+BM25 tokens are stored as JSON; the dense vectors are stored in FAISS.
+
+Long paragraphs and queries are split into overlapping token windows that fit
+the model input limit, including special tokens. Dense search takes each
+paragraph's best window score. RRF merges unique paragraph ranks, keeping the
+original citation IDs. Search supports `--area`, `--year-from`, `--year-to`, and
+`--k`; eligibility filters apply before paragraph ranking. Scores are specific
+to each retriever and are not calibrated probabilities.
+
+<!-- BEGIN GENERATED RETRIEVAL -->
+not run
+<!-- END GENERATED RETRIEVAL -->
+
+This sanity check uses frozen exact excerpts as queries and their source
+paragraph IDs as gold, balanced across areas with distinct source judgments.
+It checks retrieval plumbing and has substantial lexical overlap. It does not
+establish performance on human-reviewed legal questions. Longer paragraphs
+offer more windows for dense matching, and another case may quote the same
+text; the strict lookup metric still credits only the sampled source ID.
+Retrieval settings remain at their initial values, without tuning on this check.
+
+The query freeze has its own hash in `results/retrieval_sanity/queries_manifest.json`.
+The later answer-evaluation test split remains unfrozen. Diagnostic runs save
+append-only ranking files and manifests under `results/retrieval_sanity/runs/`.
+See the [saved diagnostic report](results/retrieval_sanity/report.md) for the
+protocol and limitations. From a clean clone, `report-retrieval` regenerates the
+tables from saved rankings and checks their hashes, with no corpus, embedding
+weights, or model calls. Indexes can be rebuilt separately when search is needed.
+
 ## Results
 
 <!-- BEGIN GENERATED RESULTS: replace from saved results in the publishing phase. -->
@@ -183,11 +233,11 @@ inspect the per-year distribution and exclusion log when assessing coverage.
 | Paired system differences | not run |
 | Failure taxonomy and example traces | not run |
 | Judge–human agreement | not run |
-| Retrieval sanity comparison | not run |
+| Retrieval sanity comparison | See the separate retrieval diagnostic above |
 <!-- END GENERATED RESULTS -->
 
-There are no measured findings yet. Later reporting code must generate research
-numbers from saved files in `results/`, including uncertainty and limitations.
+The answer-quality comparison has not run. Later reporting code must generate
+its numbers from saved files in `results/`, including uncertainty and limitations.
 Saved predictions must reproduce final tables without new API calls. See
 [artifact policy](results/README.md). CV claims and charts will be generated
-after evaluation and calibration; no performance claims are made at setup.
+after answer evaluation and calibration; no agent performance claims are made yet.

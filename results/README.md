@@ -11,6 +11,12 @@ processing artifacts, not model evaluation results. `restore-sources` restores
 recorded bytes and `build-corpus --offline` rebuilds from local inputs. See the
 root README for usage and limitations.
 
+Phase 2 adds `retrieval_index.json` and `retrieval_sanity/`: frozen diagnostic
+queries, append-only ranking files per run, run manifests, bootstrap metrics,
+and generated tables. These short derived excerpts retain corpus attribution.
+The diagnostic query freeze is separate from the human-reviewed dev/test set;
+`manifest.json` must still say the answer evaluation is `not run`.
+
 Keep aggregate metrics, tables, charts, reports, and manifests under version
 control. Prediction JSONL, task traces, and response caches are ignored by
 default: later phases must document their archival location, checksums, and

@@ -29,3 +29,8 @@ def test_installed_package_checks_real_configs_without_credentials():
 def test_missing_config_directory_exits_with_an_actionable_error(tmp_path, capsys):
     assert main(["check-config", "--config-dir", str(tmp_path)]) == 1
     assert "Configuration error:" in capsys.readouterr().err
+
+
+def test_invalid_search_count_is_rejected_before_loading_a_model(capsys):
+    assert main(["search", "bail", "--k", "0", "--config-dir", str(ROOT / "configs")]) == 1
+    assert "greater than or equal to 1" in capsys.readouterr().err
