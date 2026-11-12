@@ -1,0 +1,20 @@
+# Research artifacts
+
+No research runs have happened. `manifest.json` is an explicit empty initial
+state, not evidence of a frozen test set or a completed checkpoint. A null test
+hash must block evaluation once the runner is implemented.
+
+Keep aggregate metrics, tables, charts, reports, and manifests under version
+control. Prediction JSONL, task traces, and response caches are ignored by
+default: later phases must document their archival location, checksums, and
+restoration so saved predictions can reproduce reports without API calls.
+Append new predictions and traces; never silently overwrite a run.
+
+Each run must record model IDs and revisions (including local digests and API
+fingerprints when available), prompt versions, fixed seeds, configuration and
+corpus hashes, the frozen test hash, git commit, tokens, cost, and latency.
+Do not substitute a mutable API alias for an unavailable provider revision;
+record that reproducibility limitation explicitly.
+
+`metrics.json`, `report.md`, `error_examples.md`, and charts will be generated
+after real runs and human calibration. Unexecuted table cells say `not run`.

@@ -1,0 +1,27 @@
+# IDs were checked against provider documentation on 2026-11-12.
+# Documentation availability does not establish account access or a tested backend.
+large:
+  backend: groq
+  model_id: llama-3.3-70b-versatile
+  base_url: https://api.groq.com/openai/v1
+  api_key_env: GROQ_API_KEY
+  revision: null  # Provider alias; record returned identity/fingerprint per run.
+  input_usd_per_million_tokens: null
+  output_usd_per_million_tokens: null
+  pricing_source: https://console.groq.com/docs/models
+  # Currently listed as enterprise / contact sales. Verify account access and
+  # enter the account's rates before Phase 3 smoke tests or any paid call.
+  availability: requires_account_verification
+small:
+  backend: ollama
+  model_id: llama3.1:8b
+  base_url: http://localhost:11434
+  base_url_env: OLLAMA_BASE_URL
+  revision: null  # Capture the full installed model digest in Phase 3.
+  input_usd_per_million_tokens: 0.0
+  output_usd_per_million_tokens: 0.0
+  pricing_source: local_inference_no_api_fee
+  # Zero API fees exclude hardware and electricity; measure latency separately.
+  availability: requires_local_installation
+judge: large
+cache_dir: results/cache

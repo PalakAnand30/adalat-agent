@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adalat-agent"
+version = "0.1.0"
+description = "Reproducible evaluation of agentic research over Indian Supreme Court judgments"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "pyyaml>=6.0.2,<7",
+]
+
+[project.scripts]
+adalat-agent = "adalat_agent.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.11,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adalat_agent"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]

@@ -1,0 +1,22 @@
+bm25:
+  implementation: rank_bm25
+  k1: 1.5
+  b: 0.75
+dense:
+  model_id: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  normalize_embeddings: true
+  index_type: IndexFlatIP
+  # Long paragraphs will need deterministic windows in Phase 2 so embedding
+  # truncation does not silently drop text; citations remain paragraph IDs.
+  max_sequence_tokens: 256
+fusion:
+  method: reciprocal_rank_fusion
+  rank_constant: 60
+  candidate_k: 50
+top_k: 8
+index_dir: data/indexes
+sanity:
+  queries: 30
+  seed: 42
+  recall_at: [1, 5, 8, 10]

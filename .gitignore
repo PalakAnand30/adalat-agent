@@ -1,0 +1,33 @@
+# Local Python environments, builds, and tool caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+.aws/
+.DS_Store
+.idea/
+.vscode/
+
+# Corpus, indexes, model responses, and human review are local by default.
+# Small synthetic fixtures belong in tests/fixtures instead.
+data/**
+!data/README.md
+review/**
+!review/README.md
+results/cache/
+results/predictions/
+results/traces/
+results/private/
+*.log

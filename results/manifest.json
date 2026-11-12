@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "not run",
+  "test_set": {
+    "path": "data/testset/test.jsonl",
+    "sha256": null,
+    "frozen_at": null
+  },
+  "runs": [],
+  "human_checkpoints": {
+    "testset_review": "pending",
+    "judge_calibration": "pending"
+  }
+}
