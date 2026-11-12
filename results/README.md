@@ -1,8 +1,15 @@
 # Research artifacts
 
-No research runs have happened. `manifest.json` is an explicit empty initial
+No evaluation runs have happened. `manifest.json` is an explicit empty initial
 state, not evidence of a frozen test set or a completed checkpoint. A null test
 hash must block evaluation once the runner is implemented.
+
+Corpus construction has separate records in `corpus_manifest.json`,
+`corpus_stats.json`, `source_objects.jsonl`, `selected_documents.jsonl`,
+`citation_aliases.jsonl`, and `corpus_failures.jsonl`. These are actual data
+processing artifacts, not model evaluation results. `restore-sources` restores
+recorded bytes and `build-corpus --offline` rebuilds from local inputs. See the
+root README for usage and limitations.
 
 Keep aggregate metrics, tables, charts, reports, and manifests under version
 control. Prediction JSONL, task traces, and response caches are ignored by

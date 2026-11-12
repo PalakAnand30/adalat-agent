@@ -1,6 +1,7 @@
 # Data sources and attribution
 
-Documentation checked on 2026-11-12. No dataset files have been downloaded.
+Documentation checked on 2026-11-12. Phase 1 downloads are recorded in
+`results/source_objects.jsonl` and the local `data/download_manifest.jsonl`.
 
 ## Primary corpus: Indian Supreme Court Judgments
 
@@ -13,17 +14,23 @@ Documentation checked on 2026-11-12. No dataset files have been downloaded.
 - Location: public unsigned S3 bucket `indian-supreme-court-judgments`, `ap-south-1`.
   Current documentation recommends TAR archives and parquet metadata for bulk
   access, with individual PDF/JSON objects for targeted access.
-- Planned files: yearly `metadata/parquet/year=YYYY/metadata.parquet`, archive
-  indexes, and English PDFs selected using `configs/data.yaml`. Exact keys,
-  access timestamps, upstream versions/ETags, and SHA-256 hashes will be recorded
-  in `data/download_manifest.jsonl` when Phase 1 runs.
+- Downloaded objects: yearly parquet metadata, English archive indexes, and
+  targeted English PDFs. The source-object manifest records exact keys, URLs,
+  access timestamps, byte counts, ETags, version IDs when provided, and SHA-256.
+  The current selection is recorded in `results/selected_documents.jsonl`.
 
 Retain attribution and licence links with redistributed derived files and
 describe modifications (text extraction, cleaning, paragraph segmentation,
-citation resolution). Proposed attribution, with the actual access date filled
-at download: “Indian Supreme Court Judgments, Dattam Labs, accessed on DATE
+citation resolution). Attribution (exact access times are in the manifest):
+“Indian Supreme Court Judgments, Dattam Labs, accessed on 2026-11-12
 from the AWS Open Data Registry; CC BY 4.0. Modified for Adalat Agent.” Keep
 raw and processed data ignored by default.
+
+Committed derived metadata, citation aliases, and source records carry this
+CC BY 4.0 attribution. Full PDFs and extracted paragraphs remain local. The
+metadata's HTML subject summaries are used for keyword selection; editorial
+headnotes are not exposed as judgment-body evidence. Small committed test
+fixtures are authored synthetic examples, not real case extracts.
 
 ## Optional sources: not used
 

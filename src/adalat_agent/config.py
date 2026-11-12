@@ -38,6 +38,7 @@ class SelectionConfig(Config):
     target_documents: int = Field(ge=400, le=600)
     seed: int
     areas: dict[str, list[str]] = Field(min_length=2, max_length=3)
+    required_context: dict[str, list[str]] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def check_selection(self) -> Self:
@@ -48,6 +49,13 @@ class SelectionConfig(Config):
             for keywords in self.areas.values()
         ):
             raise ValueError("Every area needs nonempty keyword phrases")
+        if not self.required_context.keys() <= self.areas.keys():
+            raise ValueError("Required context refers to an unknown legal area")
+        if any(
+            not words or any(not word.strip() for word in words)
+            for words in self.required_context.values()
+        ):
+            raise ValueError("Required context needs nonempty keyword phrases")
         return self
 
 
@@ -55,6 +63,9 @@ class ProcessingConfig(Config):
     min_extracted_characters: PositiveInt
     min_alphabetic_fraction: Fraction
     paragraph_id_format: Literal["{doc_id}#p{number}"]
+    max_pdf_pages: PositiveInt = 400
+    max_decoded_page_bytes: PositiveInt = 20000000
+    require_body_marker: bool = True
 
 
 class DataPaths(Config):

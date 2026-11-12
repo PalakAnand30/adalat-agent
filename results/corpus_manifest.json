@@ -1,0 +1,123 @@
+{
+  "artifacts": {
+    "data/processed/citation_links.jsonl": {
+      "rows": 416,
+      "sha256": "d3b834a3c3e4f3c759559ce86c5213452a5608b4e1bb324bdc8531c4a62a59e1"
+    },
+    "data/processed/citation_mentions.jsonl": {
+      "rows": 4951,
+      "sha256": "5e3f836a0a045de78bb811829f5ea8778a7eb4292ddb787502dd3995ccefd790"
+    },
+    "data/processed/documents.jsonl": {
+      "rows": 406,
+      "sha256": "c93e9a7d45fc017ea420f468c84b50e00c0b4fcbba66d10decfadaf4abd6bcd5"
+    },
+    "data/processed/paragraphs.jsonl": {
+      "rows": 10989,
+      "sha256": "ccf04e8debb8835e1408ed71a4734026bcc52bd86848ea7f97f2457382562c41"
+    },
+    "results/citation_aliases.jsonl": {
+      "rows": 1574,
+      "sha256": "abb3fb96f9d14ff8ea59bf9722d562414118a09f850e01e4cceb823193e75a64"
+    },
+    "results/corpus_failures.jsonl": {
+      "rows": 99,
+      "sha256": "d57cbe842772f75544a42957b988190a04af78d43dc9acb7bf1f1ab237763233"
+    },
+    "results/selected_documents.jsonl": {
+      "rows": 406,
+      "sha256": "93e06a160a591e3d06993e85d0ca9b21992ffb138e4ad5fd67c0390d11e6e990"
+    },
+    "results/source_objects.jsonl": {
+      "rows": 598,
+      "sha256": "50da4c235d51e27a470b7db3bc0ab3bf07348ec60d1552ba44feddf680f0463a"
+    }
+  },
+  "attribution": "Indian Supreme Court Judgments, Dattam Labs; CC BY 4.0. Access dates and source URLs: results/source_objects.jsonl. Modified: PDF text extraction, cleaning, segmentation, and citation resolution.",
+  "code_sha256": {
+    "src/adalat_agent/data/__init__.py": "228fb694dd456c70bfa837ff3918a9b683686e6a02b90b7c6eb1f2155b674189",
+    "src/adalat_agent/data/citations.py": "826a5f9bc6d3fa51efc3f4375ec744ad72193572f350fdb084a4e4825f6d6197",
+    "src/adalat_agent/data/download.py": "4197ea0ecfcca5a6490cc1853c14a8c11180aa99a981554a3d1acf25a94d86cc",
+    "src/adalat_agent/data/io.py": "ca449df7986cbf471b0217c8b2d5c13e34e5d75c5fb027ac870b3f183d7f8c58",
+    "src/adalat_agent/data/metadata.py": "27613057a417467327e8031d0dde4be6a5538641ec3632ac5d56a7c17a64739e",
+    "src/adalat_agent/data/parse.py": "306b47260d7bb4979b1fb603840d42f8685d79fbb73c35ad729cf8f1692d697a",
+    "src/adalat_agent/data/pipeline.py": "144fa7d47294d7a9a69a98f1fdc4abf24ce5734c1076e187087216415293b140",
+    "src/adalat_agent/data/schemas.py": "e1a346dc4bbe25c760780c9121488a9aa9806cef72618f0fe030041e13fde629",
+    "src/adalat_agent/data/validate.py": "8b5546eaa45867eae8e13366466ea8f7aa0c42ff603ad154c803ebb9ce9e7f6c"
+  },
+  "completed_at": "2026-11-12T23:10:23.576840+00:00",
+  "config": {
+    "paths": {
+      "download_manifest": "data/download_manifest.jsonl",
+      "processed": "data/processed",
+      "raw": "data/raw",
+      "stats": "results/corpus_stats.json"
+    },
+    "processing": {
+      "max_decoded_page_bytes": 20000000,
+      "max_pdf_pages": 400,
+      "min_alphabetic_fraction": 0.6,
+      "min_extracted_characters": 1500,
+      "paragraph_id_format": "{doc_id}#p{number}",
+      "require_body_marker": true
+    },
+    "selection": {
+      "areas": {
+        "bail_personal_liberty": [
+          "bail",
+          "personal liberty",
+          "preventive detention"
+        ],
+        "motor_accident_compensation": [
+          "motor accident",
+          "motor vehicles act",
+          "loss of dependency"
+        ]
+      },
+      "language": "english",
+      "required_context": {
+        "motor_accident_compensation": [
+          "compensation",
+          "claims tribunal",
+          "loss of dependency"
+        ]
+      },
+      "seed": 42,
+      "target_documents": 500,
+      "year_from": 2010,
+      "year_to": 2024
+    },
+    "source": {
+      "bucket": "indian-supreme-court-judgments",
+      "documentation_url": "https://github.com/vanga/indian-supreme-court-judgments/blob/main/README.md",
+      "licence": "CC-BY-4.0",
+      "region": "ap-south-1",
+      "registry_url": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+      "unsigned": true
+    }
+  },
+  "config_sha256": "769cc64fa0e2e468f9d8496086edd3cb1fb3a487a0fcd32ea1393d3736b5456f",
+  "dependencies": {
+    "fonttools": "4.68.0",
+    "httpx": "0.28.1",
+    "pyarrow": "23.0.1",
+    "pydantic": "2.14.3",
+    "pypdf": "7.0.1"
+  },
+  "git": {
+    "commit": "3a8953ca159eb8ada3a5ca50645f014ad17550f4",
+    "dirty": true
+  },
+  "limitations": [
+    "Keyword-selected focused corpus; not representative of all Supreme Court cases.",
+    "No OCR. Text quality checks cannot catch every OCR or layout error.",
+    "Extracted ordinals differ from printed numbers; page ranges and labels retained.",
+    "Exact matching favors precision; unresolved mentions can still be in corpus.",
+    "Parallel aliases use front matter only as case identity evidence."
+  ],
+  "pipeline_version": "focused-corpus-v1",
+  "schema_version": 1,
+  "seed": 42,
+  "started_at": "2026-11-12T23:07:10.822689+00:00",
+  "stats_sha256": "1ead51f427beeadcfcffa0f98c7e7b0467f90dad0dfaf2ad4243abaaf5f0c725"
+}

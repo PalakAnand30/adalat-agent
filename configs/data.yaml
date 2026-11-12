@@ -12,7 +12,8 @@ selection:
   target_documents: 500
   seed: 42
   # Initial selection policy; Phase 1 records actual object keys and hashes.
-  # Match case-insensitive phrases in metadata title/description, then PDF text.
+  # Match whole phrases in title/description and visible raw_html subject text,
+  # excluding the repeated translation disclaimer; verify again in the PDF body.
   # Assign overlapping matches to the first area below. Sort by stable source ID,
   # seeded-shuffle within each area, and round-robin sample up to the target.
   # Prefer candidates with resolvable links within the eligible pool; never
@@ -26,9 +27,19 @@ selection:
       - motor accident
       - motor vehicles act
       - loss of dependency
+  # Motor Vehicles Act alone also matches vehicle-tax/registration disputes.
+  # Require at least one compensation context phrase in both metadata and body.
+  required_context:
+    motor_accident_compensation:
+      - compensation
+      - claims tribunal
+      - loss of dependency
 processing:
   min_extracted_characters: 1500
   min_alphabetic_fraction: 0.6
+  max_pdf_pages: 400
+  max_decoded_page_bytes: 20000000
+  require_body_marker: true
   paragraph_id_format: "{doc_id}#p{number}"
 paths:
   raw: data/raw

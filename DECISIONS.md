@@ -88,3 +88,101 @@ predictions so a clean clone can regenerate tables. This avoids accidentally
 publishing held-out questions and bulky responses. Use labelled synthetic
 fixtures for CI. Leave all result cells as `not run`; generate numeric tables,
 reports, and CV bullets only from actual results in later phases.
+
+## 2026-11-12 — Source inspection and corpus implementation
+
+The actual metadata has empty structured descriptions but useful subject
+summaries in `raw_html`. Extend eligibility to visible HTML text after removing
+the repeated translation disclaimer, then verify the same area's keywords in
+the extracted judgment body. Require whole-phrase boundaries to avoid matching
+names such as “Bailiff”. Use the actual decision date for eligibility and year
+statistics: SCR reporting-year partitions sometimes differ. Keep source keys
+unchanged. This corrects the initial metadata assumption without expanding the
+legal areas or date window.
+
+Download yearly parquet files and archive indexes, then only topic-eligible
+individual English PDFs. Bulk yearly archives would download many irrelevant
+judgments. The index establishes exact filenames (including `_EN.pdf`). Keep
+concurrency modest, retry transient HTTP failures, stream with a size limit,
+and append a checksummed provenance record only for completed downloads.
+Reusing a cache requires its recorded checksum. Restoration uses the saved
+source-object list and refuses changed bytes. The source is mutable; permanent
+upstream deletion would still require an external archive in a later phase.
+
+## 2026-11-12 — Extraction quality and paragraph meaning
+
+Use pypdf with fontTools: the first real run exposed CFF Type1 fonts requiring
+the latter. Include parser source, configuration, and dependency versions in
+the cache fingerprint so an improved parser cannot reuse stale extractions.
+No OCR is added now. Reject files without a recognizable judgment-body marker,
+insufficient extracted text, low alphabetic content, or excessive page/stream
+size, and retain source-specific exclusion reasons.
+
+Remove SCR margin letters, page numbers at page edges, report headers, and
+repeated/wrapped case-name headers. Exclude editorial headnotes before the
+judgment delivery marker or heading. Keep those pages only for evidence of
+parallel reporter identities. Split at printed top-level or decimal paragraph
+labels; otherwise use blank-line boundaries. IDs use contiguous extraction
+ordinals with PDF page ranges and original labels, rather than claiming the
+ordinal is an official paragraph number. Quoted paragraphs and separate
+opinions can repeat labels. Layout/OCR errors remain a limitation that the
+later human support review must check.
+
+## 2026-11-12 — Citation graph and final selection
+
+Recognize SCC, SCR, AIR, INSC, SCC OnLine SC, and case-name strings. Normalize
+formatting and common party suffixes conservatively. Resolve exact aliases to
+a unique target; keep ambiguous, out-of-corpus, and self mentions explicitly.
+Learn additional reporter aliases only from an explicit colon-separated
+parallel citation anchored to a unique metadata reporter. Record where each
+alias came from. Avoid fuzzy title matching, which can silently introduce
+false graph edges. This prioritizes precision and limits recall; extraction
+does not determine whether a case followed, distinguished, or overruled another.
+
+Process the full eligible candidate pool before selecting the target corpus.
+Rank by distinct in-pool neighbors, use seeded tie-breaking, and take balanced
+turns across areas. If an area runs out, fill from the other area rather than
+inventing cases or widening eligibility. Re-resolve citations against the
+final selection to prevent dangling edges. Count distinct paragraph-to-case
+links separately from distinct case-to-case edges. Corpus token counts use an
+explicit Unicode word/punctuation regex; model billing tokens are measured
+separately during inference.
+
+## 2026-11-12 — Corpus artifacts and checks
+
+Keep PDFs, extracted text, and parser caches ignored. Commit the selected
+metadata, exact source-object list, alias evidence, exclusions, statistics,
+and corpus manifest under the source's CC BY 4.0 attribution. Generate README
+corpus tables from saved statistics. Validate schemas, hashes, graph endpoints,
+and literal citation spans with `verify-corpus`; offline synthetic PDF and
+HTTP-mock tests exercise parsing, quality rejection, citation resolution, and
+download integrity without credentials or real legal text. Evaluation results
+and the frozen test hash remain untouched until their authorized phases.
+
+## 2026-11-12 — Findings from the corpus quality audit
+
+A spot-check found that a generic “order passed by” phrase in an editorial
+headnote could be mistaken for a judgment boundary. Require an explicit
+delivery phrase or standalone judgment/order heading instead, and cover this
+failure with a regression test. Prefer excluding an unclear boundary to
+exposing editorial material as Court reasoning.
+
+The source repeats an identical judgment PDF in different reporting-year
+partitions. Deduplicate exact PDF SHA-256 values before graph construction,
+keep the lexicographically first stable ID, and log the dropped record with
+its retained ID. Broader case-name deduplication is avoided because separate
+decisions can share parties.
+
+“Motor Vehicles Act” also selected registration and tax disputes. Require a
+compensation context phrase in both the metadata subject and judgment body,
+as recorded in `configs/data.yaml`. This narrows the intended legal area
+without introducing a new source or date window. Preserve the requested
+target and explicitly report any shortfall; the required corpus-size range
+remains 400–600. These revisions address source quality before any test set
+or model evaluation exists.
+
+Recognize an SCR margin letter immediately before a delivery marker, preserving
+otherwise clear judgment boundaries in older report layouts. Pin the parser
+source hash at import time so editing a source file during a long process
+cannot label already-loaded code with the hash of newly written code. The final
+recorded build must use a committed, stable implementation.

@@ -9,7 +9,11 @@ description = "Reproducible evaluation of agentic research over Indian Supreme C
 readme = "README.md"
 requires-python = "==3.11.*"
 dependencies = [
+    "fonttools>=4.60,<5",
+    "httpx>=0.28,<1",
+    "pyarrow>=19,<24",
     "pydantic>=2.10,<3",
+    "pypdf>=7,<8",
     "pyyaml>=6.0.2,<7",
 ]
 

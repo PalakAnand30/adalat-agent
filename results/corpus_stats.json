@@ -1,0 +1,70 @@
+{
+  "case_citation_edges": 363,
+  "citation_links": 416,
+  "citation_mentions": 4951,
+  "citation_resolution_counts": {
+    "ambiguous": 11,
+    "not_in_corpus": 4457,
+    "resolved": 473,
+    "self_reference": 10
+  },
+  "documents": 406,
+  "documents_per_area": {
+    "bail_personal_liberty": 242,
+    "motor_accident_compensation": 164
+  },
+  "documents_per_year": {
+    "2010": 21,
+    "2011": 36,
+    "2012": 34,
+    "2013": 36,
+    "2014": 23,
+    "2015": 15,
+    "2016": 4,
+    "2017": 15,
+    "2018": 43,
+    "2019": 20,
+    "2020": 27,
+    "2021": 38,
+    "2022": 53,
+    "2023": 39,
+    "2024": 2
+  },
+  "documents_with_outgoing_links": 161,
+  "duplicate_pdf_documents": 1,
+  "eligible_metadata_candidates": 505,
+  "excluded_candidates": 99,
+  "failures_per_stage": {
+    "deduplication": 1,
+    "extraction": 98
+  },
+  "max_paragraph_characters": 17073,
+  "paragraphs": 10989,
+  "pipeline_version": "focused-corpus-v1",
+  "quality_passed_candidates": 406,
+  "segmentation_modes": {
+    "blank_lines": 2,
+    "numbered": 404
+  },
+  "source_metadata_rows_per_partition_year": {
+    "2010": 907,
+    "2011": 848,
+    "2012": 623,
+    "2013": 854,
+    "2014": 795,
+    "2015": 761,
+    "2016": 589,
+    "2017": 732,
+    "2018": 795,
+    "2019": 1050,
+    "2020": 571,
+    "2021": 708,
+    "2022": 1017,
+    "2023": 856,
+    "2024": 782
+  },
+  "status": "shortfall",
+  "target_documents": 500,
+  "token_count_method": "unicode_wordpunct_regex_v1; not model billing tokens",
+  "tokens": 1977950
+}
