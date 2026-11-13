@@ -236,13 +236,13 @@ class ModelsConfig(Config):
 
 
 class GenerationConfig(Config):
-    prompt_version: str = "testset-v3"
+    prompt_version: str = "testset-v4"
     candidates_per_seed: Literal[1] = 1
     draft_multiplier: Literal[2] = 2
     max_seeds_per_batch: int = Field(default=2, ge=1, le=2)
     source_characters_per_seed: int = Field(default=1500, ge=800, le=1800)
-    draft_output_tokens: int = Field(default=2048, ge=512, le=2048)
-    check_output_tokens: int = Field(default=768, ge=256, le=1024)
+    draft_output_tokens: int = Field(default=1000, ge=512, le=1000)
+    check_output_tokens: int = Field(default=512, ge=256, le=1000)
     retrieval_k: int = Field(default=8, ge=4, le=20)
 
 

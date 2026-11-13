@@ -694,3 +694,15 @@ twofold candidate pool. This avoids forcing multiple questions from an excerpt
 that may contain only one suitable issue and broadens source coverage. Keep two
 short answer points per question and the independent support check. The output
 count and seed-ID constraints remain, now with one candidate per source seed.
+
+## 2026-11-13 — Respect the account output-token limit during generation
+
+The type-specific pilot's first request was rejected before generation: Groq
+reported an output-token-per-minute limit of 1000 and an expected output larger
+than that capacity. Waiting did not make that individual request admissible.
+Retain the rejected run and bounded retry trace. Set draft output allowance to
+1000 and checker allowance to 512, and request concise question titles and
+short evidence quotes. Keep the same source excerpts and independent checks.
+Prompt testset-v4 records the concise-output instructions and allowances.
+No candidates from the rejected request were accepted, no test questions were
+generated, and no unknown charge is assumed for the explicit rate rejection.
