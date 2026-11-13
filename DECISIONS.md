@@ -512,3 +512,18 @@ general reliability or legal correctness; require a new all-system smoke run.
 References: https://console.groq.com/docs/reasoning,
 https://console.groq.com/docs/structured-outputs, and
 https://console.groq.com/docs/tool-use/local-tool-calling.
+
+## 2026-11-13 — Test lower reasoning effort with the corrected JSON request
+
+The all-system run after removing native controls still had empty rejected
+generations (`json_validate_failed`). Preserve that failed run at
+`results/phase3_smoke/live/20261113T184948804524Z/`; removing the controls alone
+did not establish reliable operation. Replaying its failed citation request
+with only `reasoning_effort` changed to `low` produced a Pydantic-valid search
+record with provider-measured tokens. Save the diagnostic in
+`results/phase3_smoke/low_effort_probe.json` and select low effort for the next
+all-system run. This is consistent with a reasoning/output-budget interaction,
+but the error lacks enough usage detail to establish that cause. Earlier low
+effort trials used different request shapes and remain in history. Keep all
+token, step, validation and cost limits unchanged; do not infer reliability or
+answer quality from a single successful record.

@@ -8,35 +8,35 @@
       "abstentions": 3,
       "cache_hits": 0,
       "citation_format_warning_episodes": 0,
-      "estimated_new_call_usd": 0.00105345,
+      "estimated_new_call_usd": 0.00097365,
       "fixture_episodes": 3,
       "input_tokens": 2563,
       "live_episodes": 3,
       "live_statuses": {
         "finished": 3
       },
-      "mean_latency_seconds": 1.0875723192002624,
-      "output_tokens": 1115,
+      "mean_latency_seconds": 0.977406888656939,
+      "output_tokens": 982,
       "usage_complete": true
     },
     "S2": {
       "abstentions": 2,
       "cache_hits": 0,
       "citation_format_warning_episodes": 0,
-      "estimated_new_call_usd": 0.0022160999999999995,
+      "estimated_new_call_usd": 0.0022131,
       "fixture_episodes": 3,
       "input_tokens": 7674,
       "live_episodes": 3,
       "live_statuses": {
         "finished": 3
       },
-      "mean_latency_seconds": 13.075487652638307,
-      "output_tokens": 1775,
+      "mean_latency_seconds": 9.157123097296184,
+      "output_tokens": 1770,
       "usage_complete": true
     },
     "S3": {
       "abstentions": 2,
-      "cache_hits": 0,
+      "cache_hits": 21,
       "citation_format_warning_episodes": 2,
       "estimated_new_call_usd": 0.0,
       "fixture_episodes": 3,
@@ -47,40 +47,41 @@
         "finished": 1,
         "validation_error": 1
       },
-      "mean_latency_seconds": 38.215370652653895,
+      "mean_latency_seconds": 0.03281422231035928,
       "output_tokens": 1332,
       "usage_complete": true
     },
     "S4": {
       "abstentions": 2,
-      "cache_hits": 0,
-      "citation_format_warning_episodes": 2,
-      "estimated_new_call_usd": 0.0039864,
+      "cache_hits": 1,
+      "citation_format_warning_episodes": 0,
+      "estimated_new_call_usd": 0.00591105,
       "fixture_episodes": 3,
-      "input_tokens": 15980,
+      "input_tokens": 32425,
+      "live_episodes": 3,
+      "live_statuses": {
+        "budget_exhausted": 1,
+        "finished": 1,
+        "model_error": 1
+      },
+      "mean_latency_seconds": 51.37129330596266,
+      "output_tokens": 2561,
+      "usage_complete": false
+    },
+    "S5": {
+      "abstentions": 2,
+      "cache_hits": 0,
+      "citation_format_warning_episodes": 0,
+      "estimated_new_call_usd": 0.0037801500000000004,
+      "fixture_episodes": 3,
+      "input_tokens": 17125,
       "live_episodes": 3,
       "live_statuses": {
         "finished": 1,
         "model_error": 2
       },
-      "mean_latency_seconds": 43.926403291678675,
-      "output_tokens": 2649,
-      "usage_complete": false
-    },
-    "S5": {
-      "abstentions": 1,
-      "cache_hits": 5,
-      "citation_format_warning_episodes": 1,
-      "estimated_new_call_usd": 0.0022185,
-      "fixture_episodes": 3,
-      "input_tokens": 27852,
-      "live_episodes": 3,
-      "live_statuses": {
-        "finished": 2,
-        "model_error": 1
-      },
-      "mean_latency_seconds": 35.518700138665736,
-      "output_tokens": 3227,
+      "mean_latency_seconds": 53.69083374994807,
+      "output_tokens": 2019,
       "usage_complete": false
     }
   }

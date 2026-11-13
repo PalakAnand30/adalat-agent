@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-13T20:01:10.440957+00:00",
+  "variant": "low_reasoning_effort",
+  "source_error_cache_key": "error-b52c6d3c6f47116b507faff11ab2336392059b853f90c1e2dbf999140ef22ed6",
+  "request_sha256": "2a2e8424f07dbba485237550372b2ca817dc5a84bea1db47c2e6805b9dd782e8",
+  "note": "One request diagnostic, not a complete episode or answer-quality evaluation.",
+  "status": "received",
+  "cache_key": "8a6473cfd2b01c79b7d5fc48e91f74f42dad695f31d74ff173ec6288968f2181",
+  "usage": {
+    "input_tokens": 2099,
+    "output_tokens": 154,
+    "source": "provider"
+  },
+  "valid_actions": [
+    "search_judgments"
+  ],
+  "known_charges_usd": 0.00040724999999999995,
+  "uncertain_liability_usd": 0.0
+}

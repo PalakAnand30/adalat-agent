@@ -14,7 +14,7 @@ large:
   context_window: 131072
   request_timeout_seconds: 120
   request_options:
-    reasoning_effort: medium
+    reasoning_effort: low
     # GPT-OSS does not support reasoning_format. Normalization omits reasoning.
 small:
   backend: ollama
