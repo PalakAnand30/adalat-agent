@@ -706,3 +706,16 @@ short evidence quotes. Keep the same source excerpts and independent checks.
 Prompt testset-v4 records the concise-output instructions and allowances.
 No candidates from the rejected request were accepted, no test questions were
 generated, and no unknown charge is assumed for the explicit rate rejection.
+
+## 2026-11-13 — Bounded recovery from provider-rejected JSON
+
+The confirmed larger-model run occasionally returned a provider-rejected empty
+JSON object. Retrying the first affected dev batch succeeded without changing
+questions, source selection, prompts or settings. Keep both responses and any
+uncertain-billing reservation. Add an explicitly confirmed external resume
+driver allowing only one additional attempt for a stage rejected with HTTP
+400 `json_validate_failed`. Do not retry quota errors or other failures through
+this driver. The generator's cumulative cost ledger remains authoritative.
+This orchestration does not alter the generation fingerprint or select answers
+by their evaluation performance. Tests prevent repeated retries of the same
+stage. All questions remain unverified pending the human checkpoint.
