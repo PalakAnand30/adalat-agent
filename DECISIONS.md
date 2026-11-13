@@ -527,3 +527,28 @@ but the error lacks enough usage detail to establish that cause. Earlier low
 effort trials used different request shapes and remain in history. Keep all
 token, step, validation and cost limits unchanged; do not infer reliability or
 answer quality from a single successful record.
+
+## 2026-11-13 — Native calls and conditional abstention text
+
+The low-effort JSON run also failed; retain it at
+`results/phase3_smoke/live/20261113T200201281557Z/`. Native probes returned a
+valid search call, but the RAG abstention was rejected specifically because its
+`answer` was empty. It had `abstain=true`, a nonempty reason and no citations.
+That is a meaningful abstention; requiring filler answer text adds no evidence.
+Move the nonempty-answer check to the application validator for answered
+questions only. All abstentions still require a nonempty reason and empty
+citations. This applies identically to every system. The demo already displays
+the abstention reason separately, so no synthetic answer text is inserted.
+The corrected-schema replay returned a validated native finish with measured
+usage; see `native_probe.json` and `abstention_probe.json` in the smoke directory.
+
+Select native calling for the API with low effort, `tool_choice=auto`, and
+`disable_tool_validation=true`. The latter skips provider name-membership
+checks, not argument-schema validation. Auto permits text mistakes to reach
+our parser instead of being rejected merely for lacking a call. The local
+allowlist, Pydantic contracts, correction limit, evidence checks, forced finish
+and budgets remain enforced. Final turns expose only finish; other actions
+are rejected locally. Keep Ollama's JSON protocol. Prompt agent-v5 makes the
+conditional abstention policy explicit for both backends. Offline tests cover
+empty abstention text, missing reasons, nonempty answered text, and tool-choice
+wire behavior. Require a new complete smoke run before closing the phase.

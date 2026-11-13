@@ -53,7 +53,9 @@ class ModelResponse(Contract):
 
 
 class FinalAnswer(Contract):
-    answer: str = Field(min_length=1, description="Concise answer; ground claims with [para_id].")
+    answer: str = Field(
+        description="Concise cited answer; may be empty when abstain=true and a reason is given."
+    )
     citations: list[str] = Field(
         description="Unique paragraph IDs used inline in answer. Must be [] when abstain=true."
     )
@@ -64,6 +66,8 @@ class FinalAnswer(Contract):
 
     @model_validator(mode="after")
     def check_abstention(self) -> Self:
+        if not self.abstain and not self.answer.strip():
+            raise ValueError("An answered question requires nonempty answer text")
         if self.abstain and not (self.abstain_reason or "").strip():
             raise ValueError("Abstention requires a reason")
         if not self.abstain and self.abstain_reason:

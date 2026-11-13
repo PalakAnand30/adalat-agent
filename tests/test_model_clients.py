@@ -26,6 +26,7 @@ def make_client(
         update={
             "tool_protocol": protocol,
             "revision": None,
+            "request_options": {},
             **(
                 {"input_usd_per_million_tokens": 0.8, "output_usd_per_million_tokens": 4.0}
                 if backend == "groq"
@@ -203,7 +204,7 @@ def test_native_finish_uses_one_tool_when_provider_validation_is_disabled(tmp_pa
         force_finish=True,
     )
     body = json.loads(requests[-1].content)
-    assert body["disable_tool_validation"] and body["tool_choice"] == "required"
+    assert body["disable_tool_validation"] and body["tool_choice"] == "auto"
     assert [t["function"]["name"] for t in body["tools"]] == ["finish"]
 
 

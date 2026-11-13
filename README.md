@@ -279,22 +279,24 @@ claim support still needs semantic evaluation.
 Each streak of malformed actions receives one correction opportunity. Step, token, context,
 and spend guards end episodes with a recorded finish, including abstention
 when needed. Native tool calling is the default; strict JSON envelopes are an
-explicit configurable fallback. Both selected backends use schema-constrained
-JSON after native protocol failures. JSON uses `operation`/`input` records and
+explicit configurable fallback. The API uses native calls with automatic tool
+choice and local allowlist checks; Groq still validates argument schemas.
+The local backend uses schema-constrained JSON. JSON uses `operation`/`input` records and
 a minimal data transcript; the API adds an `action` wrapper for its schema requirements.
 Python validators enforce the same tool contracts and paragraph visibility.
-Parsed provider reasoning stays in the ignored raw cache and is excluded from
+An abstention may have empty answer text, but must give a reason and no citations.
+An answered question requires nonempty text. Provider reasoning stays in the ignored raw cache and is excluded from
 normalized traces and the UI. Baselines make one model call, with one hybrid
 retrieval supplying S2's full paragraph context.
 
 <!-- BEGIN GENERATED AGENT SMOKE -->
 | System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |
 | --- | ---: | ---: | ---: | ---: | --- |
-| S1 | 3 | 3 | 3 | 0 | finished: 3 |
-| S2 | 3 | 3 | 2 | 0 | finished: 3 |
+| S1 | 3 | 3 | 1 | 1 | finished: 3 |
+| S2 | 3 | 3 | 1 | 1 | finished: 2, model_error: 1 |
 | S3 | 3 | 3 | 2 | 2 | budget_exhausted: 1, finished: 1, validation_error: 1 |
-| S4 | 3 | 3 | 2 | 0 | budget_exhausted: 1, finished: 1, model_error: 1 |
-| S5 | 3 | 3 | 2 | 0 | finished: 1, model_error: 2 |
+| S4 | 3 | 3 | 2 | 1 | finished: 1, model_error: 2 |
+| S5 | 3 | 3 | 3 | 0 | model_error: 3 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

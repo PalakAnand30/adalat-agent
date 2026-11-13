@@ -9,6 +9,7 @@ def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
         "End the episode with the finish action. Use exactly one action per response. "
         "Keep the final answer under 180 words. Do not reveal private reasoning; "
         "the application records tool actions and source evidence as its public trace. "
+        "When abstaining, answer may be empty; abstain_reason must explain the evidence gap. "
     )
     if kind == "closed_book":
         shared += (

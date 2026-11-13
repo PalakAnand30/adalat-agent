@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-11-13T20:07:29.598968+00:00",
+  "config": {
+    "backend": "groq",
+    "model_id": "openai/gpt-oss-120b",
+    "base_url": "https://api.groq.com/openai/v1",
+    "api_key_env": "GROQ_API_KEY2",
+    "base_url_env": null,
+    "revision": null,
+    "input_usd_per_million_tokens": 0.15,
+    "output_usd_per_million_tokens": 0.6,
+    "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "availability": "catalogue_verified",
+    "tool_protocol": "native",
+    "context_window": 131072,
+    "request_timeout_seconds": 120,
+    "request_options": {
+      "reasoning_effort": "low",
+      "disable_tool_validation": true
+    }
+  },
+  "adapter_sha256": "e70ce36205e6fe4cf13278e0e6f02cfbc5ae55854b14642b7c7dbaf2976cfe39",
+  "note": "Native protocol request diagnostic; no answer-quality evaluation.",
+  "known_charges_usd": 0.00018734999999999997,
+  "uncertain_liability_usd": 0.0026856,
+  "rows": [
+    {
+      "system_id": "S2",
+      "task_id": "smoke-dev-3",
+      "source_trace": "results/phase3_smoke/live/20261113T200201281557Z/traces/S2-smoke-dev-3.jsonl",
+      "status": "model_error",
+      "error": "groq inference returned HTTP 400; response body omitted",
+      "transport_events": [
+        {
+          "attempt": 1,
+          "http_status": 400,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "982",
+            "x-ratelimit-remaining-tokens": "5798",
+            "x-ratelimit-reset-requests": "25m55.199s",
+            "x-ratelimit-reset-tokens": "16.515s"
+          },
+          "error_cache_key": "error-eb1b1e0cd5c301e4186157f2b8c46ea2a81e4073227b56db76b304ef44b98fd0",
+          "provider_error_code": "tool_use_failed"
+        }
+      ]
+    },
+    {
+      "system_id": "S4",
+      "task_id": "smoke-dev-3",
+      "source_trace": "results/phase3_smoke/live/20261113T200201281557Z/traces/S4-smoke-dev-3.jsonl",
+      "status": "received",
+      "cache_key": "441aea39bcb40cbeeeed4701b93a99c65f3d6d8e478b4c59161759e9777bb821",
+      "usage": {
+        "input_tokens": 917,
+        "output_tokens": 83,
+        "source": "provider"
+      },
+      "tool_calls": [
+        "search_judgments"
+      ],
+      "valid_actions": [
+        "search_judgments"
+      ]
+    }
+  ]
+}

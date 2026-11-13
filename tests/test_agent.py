@@ -139,11 +139,21 @@ def test_all_five_tools_and_ablation(corpus):
         action("__getattribute__", attribute="x"),
         ToolCall(id="bad", name="finish", arguments="{bad"),
         action("finish", answer="Unknown", citations=[], abstain=True, abstain_reason=None),
+        action("finish", answer=" ", citations=[], abstain=False, abstain_reason=None),
     ],
 )
 def test_strict_inputs(corpus, call):
     with pytest.raises(ToolValidationError):
         corpus.execute(call)
+
+
+def test_abstention_can_omit_answer_text_but_keeps_reason(corpus):
+    final = corpus.execute(
+        action("finish", answer="", citations=[], abstain=True, abstain_reason="Missing evidence")
+    )
+    assert final.abstain and final.answer == "" and final.abstain_reason == "Missing evidence"
+    schema = tool_definitions(finish_only=True)[0]["function"]["parameters"]
+    assert "minLength" not in schema["properties"]["answer"]
 
 
 def test_evidence_visibility_and_citations(corpus):

@@ -261,15 +261,18 @@ class HTTPModelClient:
             if self.config.tool_protocol == "native":
                 body["tools"] = tools
                 body["parallel_tool_calls"] = False
-                body["tool_choice"] = (
-                    (
-                        "required"
-                        if body.get("disable_tool_validation")
-                        else {"type": "function", "function": {"name": "finish"}}
+                if body.get("disable_tool_validation"):
+                    # Preserve model mistakes as measured responses for our
+                    # own allowlist/argument checks and one feedback attempt.
+                    # "required" still triggers provider-side rejection when
+                    # a model emits text instead of a native call.
+                    body["tool_choice"] = "auto"
+                else:
+                    body["tool_choice"] = (
+                        {"type": "function", "function": {"name": "finish"}}
+                        if force_finish
+                        else "required"
                     )
-                    if force_finish
-                    else "required"
-                )
             else:
                 # Structured output is a separate wire protocol. Do not send
                 # native-tool controls: GPT-OSS can otherwise enter Groq's

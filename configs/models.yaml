@@ -10,11 +10,12 @@ large:
   pricing_source: https://console.groq.com/docs/model/openai/gpt-oss-120b
   # Standard rates; reported list-price estimates omit provider prefix-cache discounts.
   availability: catalogue_verified
-  tool_protocol: json
+  tool_protocol: native
   context_window: 131072
   request_timeout_seconds: 120
   request_options:
     reasoning_effort: low
+    disable_tool_validation: true  # Local allowlist remains enforced; provider still checks arguments.
     # GPT-OSS does not support reasoning_format. Normalization omits reasoning.
 small:
   backend: ollama
