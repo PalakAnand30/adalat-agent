@@ -116,7 +116,7 @@ def generation(tmp_path, metadata, monkeypatch):
                 for seed in payload["seeds"]:
                     answerable = seed["type"] != "unanswerable"
                     context = seed["context"]
-                    for index in (1, 2):
+                    for index in (1,):
                         rows.append(
                             {
                                 "seed_id": seed["id"],
@@ -202,7 +202,7 @@ def test_sampling_is_fixed_and_source_disjoint(generation):
     _, config, corpus = generation
     first, partitions = make_plan(corpus, config, {"case-00"})
     assert first == make_plan(corpus, config, {"case-00"})[0]
-    assert len(first) == 8 and partitions["case-00"] == "dev"
+    assert len(first) == 16 and partitions["case-00"] == "dev"
     dev = {d for s in first if s["split"] == "dev" for d in s["source_doc_ids"]}
     test = {d for s in first if s["split"] == "test" for d in s["source_doc_ids"]}
     assert not dev & test
@@ -216,8 +216,13 @@ def test_sampling_is_fixed_and_source_disjoint(generation):
 def test_transport_schema_requires_complete_batches():
     schema = draft_schema([{"id": "source-a"}, {"id": "source-b"}])
     array = schema["properties"]["candidates"]
-    assert array["minItems"] == array["maxItems"] == 4
+    assert array["minItems"] == array["maxItems"] == 2
     assert schema["$defs"]["Draft"]["properties"]["seed_id"]["enum"] == ["source-a", "source-b"]
+    positive = schema["$defs"]["Draft"]["properties"]
+    assert positive["gold_support"]["minItems"] == 1 and positive["evidence"]["minItems"] == 2
+    negative = draft_schema([{"id": "negative", "type": "unanswerable"}])
+    fields = negative["$defs"]["Draft"]["properties"]
+    assert fields["gold_support"]["maxItems"] == fields["evidence"]["maxItems"] == 0
     checker = check_schema({"candidate-a", "candidate-b"})
     assert checker["properties"]["checks"]["minItems"] == 2
     assert checker["$defs"]["SupportCheck"]["properties"]["id"]["enum"] == [

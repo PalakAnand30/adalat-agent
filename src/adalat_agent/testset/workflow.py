@@ -178,7 +178,7 @@ def generate(
         ):
             raise ValueError("Verified prices are required before generation")
         estimate = {
-            "draft_candidates": len(plan) * 2,
+            "draft_candidates": len(plan) * gen.candidates_per_seed,
             "max_calls": draft_calls + check_calls,
             "max_input_tokens": maximum_input,
             "max_output_tokens": maximum_output,
@@ -301,21 +301,21 @@ def generate(
         try:
             for group in groups:
                 existing = Counter(r["seed_id"] for r in candidates)
-                pending = [s for s in group if existing[s["id"]] < 2]
+                pending = [s for s in group if existing[s["id"]] < gen.candidates_per_seed]
                 if pending:
                     draft = DraftBatch.model_validate(
                         call(
                             "draft",
                             [s["id"] for s in pending],
                             draft_messages(pending),
-                            draft_schema(pending),
+                            draft_schema(pending, gen.candidates_per_seed),
                             gen.draft_output_tokens,
                         )
                     )
                     counts = Counter(r.seed_id for r in draft.candidates)
-                    if counts != Counter({s["id"]: 2 for s in pending}):
+                    if counts != Counter({s["id"]: gen.candidates_per_seed for s in pending}):
                         raise GenerationStopped(
-                            "Draft did not return exactly two candidates per seed; "
+                            "Draft did not return the requested candidates per seed; "
                             "inspect cached response"
                         )
                     offsets = Counter()
@@ -456,7 +456,9 @@ def generate(
                         f"Screened {seed['id']}; drafts={len(candidates)}, checked={len(checked)}",
                         flush=True,
                     )
-            if len(candidates) != len(plan) * 2 or len(checked) != len(candidates):
+            if len(candidates) != len(plan) * gen.candidates_per_seed or len(checked) != len(
+                candidates
+            ):
                 raise GenerationStopped("Candidate/check totals incomplete; no human gate opened")
             run["status"] = "awaiting_human_review"
         except (GenerationStopped, ValueError, KeyboardInterrupt) as exc:

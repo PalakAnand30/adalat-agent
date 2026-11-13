@@ -677,3 +677,20 @@ to source-by-source or individual checks. Never omit retrieved counter-evidence
 IDs to make a request fit: narrow labelled evidence windows instead, retaining
 the full paragraphs in the human export. Checker output counts and allowed
 candidate IDs are also constrained, then validated independently in Python.
+
+## 2026-11-13 — Type-specific drafting and one question per source seed
+
+The second dev-only pilot obeyed batch cardinality but mixed unanswerable
+questions into answerable source seeds. Deterministic support checks flagged
+them, while the generic critic incorrectly accepted their absence rationales.
+Preserve that run and archive its review export without discarding any edits.
+No proposed test questions were generated in this pilot.
+
+Prompt testset-v3 uses type-specific instructions. Answerable transport schemas
+require nonempty support and evidence; unanswerable schemas require both empty.
+The critic explicitly rejects absence explanations for answerable items. Draft
+one question per source seed, doubling the number of seeds to retain the same
+twofold candidate pool. This avoids forcing multiple questions from an excerpt
+that may contain only one suitable issue and broadens source coverage. Keep two
+short answer points per question and the independent support check. The output
+count and seed-ID constraints remain, now with one candidate per source seed.

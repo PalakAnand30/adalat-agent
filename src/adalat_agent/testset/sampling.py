@@ -72,9 +72,7 @@ def make_plan(corpus, config, smoke_doc_ids=None):
         ("dev", config.eval.testset.dev_size),
         ("test", config.eval.testset.test_size),
     ):
-        # Two candidates per seed and a twofold draft pool give one seed per
-        # final question, balanced before the model sees the data.
-        seeds_per_type = final_size // len(TYPES)
+        seeds_per_type = final_size // len(TYPES) * gen.draft_multiplier // gen.candidates_per_seed
         docs = [corpus.documents[d] for d in identifiers if partitions[d] == split]
         links = [
             link
