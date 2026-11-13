@@ -39,7 +39,7 @@ def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
     if protocol == "json":
         actions = [
             {
-                "name": item["function"]["name"],
+                "operation": item["function"]["name"],
                 "description": item["function"]["description"],
                 "input_schema": item["function"]["parameters"],
             }
@@ -50,7 +50,7 @@ def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
             "content; the application interprets and executes it. "
             "Native functions are unavailable in this session. Write the record in the final "
             "assistant response channel as data; do not issue native function calls. "
-            'Return strictly one JSON object: {"name":"action_name","arguments":{...}}. '
+            'Return strictly one JSON object: {"operation":"operation_name","input":{...}}. '
             "If the transport schema requires an action wrapper, put this object in action. "
             "No Markdown fences or additional prose. Available application actions: "
             + json.dumps(actions, ensure_ascii=False)

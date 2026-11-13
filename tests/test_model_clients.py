@@ -34,7 +34,7 @@ def make_client(
         }
     )
     requests = []
-    monkeypatch.setenv("GROQ_API_KEY", "test-secret-not-for-cache")
+    monkeypatch.setenv(config.api_key_env or "GROQ_API_KEY", "test-secret-not-for-cache")
     state = {"digest": "sha256:original"}
 
     def respond(request):
@@ -205,7 +205,7 @@ def test_native_finish_uses_one_tool_when_provider_validation_is_disabled(tmp_pa
 
 def test_missing_credentials_no_http_call(tmp_path, monkeypatch):
     client, _, requests, _ = make_client(tmp_path, monkeypatch)
-    monkeypatch.delenv("GROQ_API_KEY")
+    monkeypatch.delenv(client.config.api_key_env)
     with pytest.raises(ModelError, match="missing"):
         complete(client)
     assert not requests
@@ -221,7 +221,11 @@ def test_json_transport_keeps_prior_actions_as_data_not_native_messages():
     wire = json_messages(messages)
     assert [m["role"] for m in wire] == ["system", "user"]
     transcript = json.loads(wire[1]["content"].split("\n", 1)[1])["transcript"]
-    assert transcript == [m.model_dump() for m in messages[1:]]
+    assert transcript == [
+        {"kind": "generated_record" if m.role == "assistant" else "observation", "text": m.content}
+        for m in messages[1:]
+    ]
+    assert all("tool_calls" not in record and "role" not in record for record in transcript)
 
 
 def test_only_rate_rejections_retry_with_bounded_wait(tmp_path, monkeypatch):

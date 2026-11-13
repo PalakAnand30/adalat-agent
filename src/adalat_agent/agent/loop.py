@@ -30,10 +30,14 @@ def actions_from_message(message: Message, sequence: int) -> list[ToolCall]:
             return [
                 ToolCall(id=f"json-{sequence}", name=value["name"], arguments=value["arguments"])
             ]
+        if set(value) == {"operation", "input"} and isinstance(value["operation"], str):
+            return [
+                ToolCall(id=f"json-{sequence}", name=value["operation"], arguments=value["input"])
+            ]
         # Some native models return the strict final JSON instead of a tool call.
         if set(value) == {"answer", "citations", "abstain", "abstain_reason"}:
             return [ToolCall(id=f"json-{sequence}", name="finish", arguments=value)]
-        raise ValueError("Return a single tool envelope with name and arguments")
+        raise ValueError("Return a single JSON record with operation and input")
     except (ValueError, TypeError) as exc:
         raise ToolValidationError(f"Malformed model action: {exc}") from exc
 

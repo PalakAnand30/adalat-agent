@@ -463,3 +463,20 @@ The S5 diagnostic completed with the resulting schema and full measured usage;
 do not infer legal correctness from that plumbing result. Retain the selected
 medium reasoning setting; a low-effort diagnostic did not resolve the prior
 failures. The subsequent all-system check must use one committed configuration.
+
+## 2026-11-13 — Neutral JSON records and the configured second API key
+
+Use `operation`/`input` on the JSON wire, translating strictly to the same five
+internal ToolCalls. Keep native `name`/`arguments` structures inside native mode
+and preserve legacy envelope parsing for archived contracts. JSON transcript
+records contain only their kind and text, with explicit generated records when
+needed; omit native message-role and tool-call metadata. This keeps the data
+protocol distinct from native chat structures. Prompt version agent-v4 records
+the change. A multi-document diagnostic produced valid lookup and read records,
+then encountered the account's daily token quota.
+
+Palak supplied the variable `GROQ_API_KEY2` in the ignored environment file.
+Select that variable explicitly in config and the safe example; never store its
+value in artifacts. Metadata checks and the resumed cached diagnostic succeeded.
+Keep both public-rate cost controls and all failed attempts. The actual answers
+remain unverified and must not be reported as correct without later evaluation.

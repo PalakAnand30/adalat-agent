@@ -80,10 +80,10 @@ def action_schema(definitions: list[dict]) -> dict:
                 "type": "object",
                 "additionalProperties": False,
                 "properties": {
-                    "name": {"const": item["function"]["name"], "type": "string"},
-                    "arguments": item["function"]["parameters"],
+                    "operation": {"const": item["function"]["name"], "type": "string"},
+                    "input": item["function"]["parameters"],
                 },
-                "required": ["name", "arguments"],
+                "required": ["operation", "input"],
             }
             for item in definitions
         ]

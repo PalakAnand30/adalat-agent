@@ -195,16 +195,14 @@ def test_rag_preserves_answer_with_valid_source_list_and_inline_warning(tmp_path
 
 def test_constrained_json_keeps_tool_types_and_ablation():
     schema = action_schema(tool_definitions({"get_citations"}))
-    branches = {b["properties"]["name"]["const"]: b for b in schema["anyOf"]}
+    branches = {b["properties"]["operation"]["const"]: b for b in schema["anyOf"]}
     assert set(branches) == {"search_judgments", "read_document", "lookup_case", "finish"}
-    args = branches["read_document"]["properties"]["arguments"]
+    args = branches["read_document"]["properties"]["input"]
     assert args["properties"]["start_para"]["type"] == "integer"
-    assert (
-        branches["finish"]["properties"]["arguments"]["properties"]["abstain"]["type"] == "boolean"
-    )
+    assert branches["finish"]["properties"]["input"]["properties"]["abstain"]["type"] == "boolean"
     finish = action_schema(tool_definitions(finish_only=True))
     assert len(finish["anyOf"]) == 1
-    assert finish["anyOf"][0]["properties"]["name"]["const"] == "finish"
+    assert finish["anyOf"][0]["properties"]["operation"]["const"] == "finish"
 
 
 def test_api_strict_schema_requires_all_fields_without_mutating_native_contracts():
@@ -212,7 +210,7 @@ def test_api_strict_schema_requires_all_fields_without_mutating_native_contracts
     original = json.dumps(definitions)
     schema = strict_action_schema(definitions)
     branches = schema["properties"]["action"]["anyOf"]
-    assert {b["properties"]["name"]["enum"][0] for b in branches} == {
+    assert {b["properties"]["operation"]["enum"][0] for b in branches} == {
         "search_judgments",
         "lookup_case",
         "read_document",
@@ -238,6 +236,9 @@ def test_api_strict_schema_requires_all_fields_without_mutating_native_contracts
 def test_json_action_wrapper_is_parsed_strictly():
     value = {"action": {"name": "lookup_case", "arguments": {"query": "Fictional"}}}
     calls = actions_from_message(Message(role="assistant", content=json.dumps(value)), 0)
+    assert calls[0].name == "lookup_case" and calls[0].arguments == {"query": "Fictional"}
+    frame = {"action": {"operation": "lookup_case", "input": {"query": "Fictional"}}}
+    calls = actions_from_message(Message(role="assistant", content=json.dumps(frame)), 0)
     assert calls[0].name == "lookup_case" and calls[0].arguments == {"query": "Fictional"}
     for value in ({"action": None}, {"action": {}, "extra": True}):
         with pytest.raises(ToolValidationError):

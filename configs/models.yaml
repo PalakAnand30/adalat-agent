@@ -3,7 +3,7 @@ large:
   backend: groq
   model_id: openai/gpt-oss-120b
   base_url: https://api.groq.com/openai/v1
-  api_key_env: GROQ_API_KEY
+  api_key_env: GROQ_API_KEY2
   revision: null  # Provider alias; record returned identity/fingerprint per run.
   input_usd_per_million_tokens: 0.15
   output_usd_per_million_tokens: 0.60

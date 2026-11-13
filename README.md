@@ -69,7 +69,8 @@ This comparison changes model family, architecture, quantization and reasoning
 settings as well as total model size. Groq's
 alias has no immutable weight revision; runs retain identity metadata,
 fingerprints when supplied, and cached responses. Local runs pin an Ollama digest.
-Copy `.env.example` to the ignored `.env` and populate `GROQ_API_KEY` there.
+Copy `.env.example` to the ignored `.env` and populate the configured
+`api_key_env` variable (currently `GROQ_API_KEY2`) there.
 Only commands with `--env-file .env` load it; exported shell variables take precedence.
 
 ## Research safeguards
@@ -274,8 +275,8 @@ Each streak of malformed actions receives one correction opportunity. Step, toke
 and spend guards end episodes with a recorded finish, including abstention
 when needed. Native tool calling is the default; strict JSON envelopes are an
 explicit configurable fallback. Both selected backends use schema-constrained
-JSON after native protocol failures. JSON history is supplied as transcript
-data; the API envelope adds an `action` wrapper to meet its schema requirements.
+JSON after native protocol failures. JSON uses `operation`/`input` records and
+a minimal data transcript; the API adds an `action` wrapper for its schema requirements.
 Python validators enforce the same tool contracts and paragraph visibility.
 Parsed provider reasoning stays in the ignored raw cache and is excluded from
 normalized traces and the UI. Baselines make one model call, with one hybrid
@@ -284,11 +285,11 @@ retrieval supplying S2's full paragraph context.
 <!-- BEGIN GENERATED AGENT SMOKE -->
 | System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |
 | --- | ---: | ---: | ---: | ---: | --- |
-| S1 | 3 | 3 | 3 | not run | finished: 3 |
-| S2 | 3 | 3 | 2 | not run | finished: 2, validation_error: 1 |
-| S3 | 3 | 3 | 3 | not run | budget_exhausted: 1, validation_error: 2 |
-| S4 | 3 | 3 | 1 | not run | finished: 2, model_error: 1 |
-| S5 | 3 | 3 | 3 | not run | model_error: 3 |
+| S1 | 3 | not run | not run | not run | not run |
+| S2 | 3 | not run | not run | not run | not run |
+| S3 | 3 | not run | not run | not run | not run |
+| S4 | 3 | 3 | 3 | 0 | model_error: 3 |
+| S5 | 3 | 3 | 3 | 1 | model_error: 2, validation_error: 1 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

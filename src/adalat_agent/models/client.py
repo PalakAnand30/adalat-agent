@@ -116,7 +116,20 @@ def json_messages(messages: list[Message]) -> list[dict]:
     historical JSON actions must not become native assistant/tool messages.
     """
     system = [m for m in messages if m.role == "system"]
-    history = [m.model_dump() for m in messages if m.role != "system"]
+    history = []
+    for message in messages:
+        if message.role == "system":
+            continue
+        # Native metadata is not part of the JSON record protocol.
+        item = {
+            "kind": "generated_record" if message.role == "assistant" else "observation",
+            "text": message.content,
+        }
+        if message.tool_calls:
+            item["generated_records"] = [
+                {"operation": call.name, "input": call.arguments} for call in message.tool_calls
+            ]
+        history.append(item)
     return [{"role": "system", "content": m.content} for m in system] + [
         {
             "role": "user",
@@ -162,7 +175,9 @@ class HTTPModelClient:
         if self.config.backend == "groq":
             secret = os.environ.get(self.config.api_key_env or "")
             if not secret:
-                raise ModelError("GROQ_API_KEY is missing; export it or pass --env-file .env")
+                raise ModelError(
+                    f"{self.config.api_key_env} is missing; export it or pass --env-file .env"
+                )
             return {"Authorization": f"Bearer {secret}"}
         return {}
 

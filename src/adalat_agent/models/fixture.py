@@ -78,7 +78,7 @@ class FixtureClient:
         elif "search_judgments" in names:
             name, arguments = "search_judgments", {"query": last.content[:4000], "k": 1}
         message = (
-            Message(role="assistant", content=json.dumps({"name": name, "arguments": arguments}))
+            Message(role="assistant", content=json.dumps({"operation": name, "input": arguments}))
             if self.config.tool_protocol == "json"
             else Message(
                 role="assistant",

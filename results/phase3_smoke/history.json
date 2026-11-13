@@ -41,6 +41,14 @@
       "uncertain_cost_liability_usd": 0.0
     },
     {
+      "known_charges_usd": 0.0,
+      "manifest_path": "results/phase3_smoke/fixture/20261113T181727856482Z/manifest.json",
+      "mode": "fixture",
+      "run_id": "20261113T181727856482Z",
+      "status": "complete",
+      "uncertain_cost_liability_usd": 0.0
+    },
+    {
       "known_charges_usd": 0.0061416000000000005,
       "manifest_path": "results/phase3_smoke/live/20261113T111035033133Z/manifest.json",
       "mode": "live",
@@ -119,6 +127,22 @@
       "run_id": "20261113T144353795286Z",
       "status": "complete",
       "uncertain_cost_liability_usd": 0.0087612
+    },
+    {
+      "known_charges_usd": 0.00740805,
+      "manifest_path": "results/phase3_smoke/live/20261113T153628249358Z/manifest.json",
+      "mode": "live",
+      "run_id": "20261113T153628249358Z",
+      "status": "complete",
+      "uncertain_cost_liability_usd": 0.0085188
+    },
+    {
+      "known_charges_usd": 0.00143925,
+      "manifest_path": "results/phase3_smoke/live/20261113T174035403965Z/manifest.json",
+      "mode": "live",
+      "run_id": "20261113T174035403965Z",
+      "status": "complete",
+      "uncertain_cost_liability_usd": 0.011067750000000001
     }
   ]
 }
