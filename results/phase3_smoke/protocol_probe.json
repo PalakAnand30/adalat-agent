@@ -1,0 +1,54 @@
+{
+  "known_charges_usd": 0.0004892999999999999,
+  "uncertain_liability_usd": 0.002268,
+  "variants": [
+    {
+      "variant": "omit_reasoning_format",
+      "removed_fields": [
+        "reasoning_format"
+      ],
+      "source_error_cache_key": "error-2bc76be105e1511739e45d2f62cd89765e80d9bbe16690ff56a9959930b830f6",
+      "request_sha256": "811a2bc8b5b1ff035ae136eca535d7e1a374a115c32b9f2e38a66369b9d8ceaa",
+      "status": "model_error",
+      "error": "groq inference returned HTTP 400; response body omitted",
+      "transport_events": [
+        {
+          "attempt": 1,
+          "http_status": 400,
+          "rate_limits": {
+            "x-ratelimit-limit-requests": "1000",
+            "x-ratelimit-limit-tokens": "8000",
+            "x-ratelimit-remaining-requests": "987",
+            "x-ratelimit-remaining-tokens": "5436",
+            "x-ratelimit-reset-requests": "18m43.2s",
+            "x-ratelimit-reset-tokens": "19.23s"
+          },
+          "error_cache_key": "error-5b80c9860529f332163f986c0f0472ec84d4ff3ced92b2ddeccc232e29270e0a",
+          "provider_error_code": "tool_use_failed"
+        }
+      ]
+    },
+    {
+      "variant": "omit_format_and_tool_choice",
+      "removed_fields": [
+        "reasoning_format",
+        "tool_choice"
+      ],
+      "source_error_cache_key": "error-2bc76be105e1511739e45d2f62cd89765e80d9bbe16690ff56a9959930b830f6",
+      "request_sha256": "8138ab29f399edd49c6f2eba61eda0aaba04eb40300b6dcafde0f6b3075db870",
+      "status": "received",
+      "cache_key": "aa5e5a192312cb931a8e5b0a4ae04d94213056504b05662a71cce0fc73f51bde",
+      "usage": {
+        "input_tokens": 2146,
+        "output_tokens": 279,
+        "source": "provider"
+      },
+      "tool_calls": [],
+      "content_json": true,
+      "valid_actions": [
+        "lookup_case"
+      ]
+    }
+  ],
+  "note": "Request-field diagnostic, not a complete episode or answer-quality evaluation."
+}

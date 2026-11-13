@@ -15,7 +15,7 @@ large:
   request_timeout_seconds: 120
   request_options:
     reasoning_effort: medium
-    reasoning_format: parsed  # Reasoning is discarded by normalization, absent from public traces/UI.
+    # GPT-OSS does not support reasoning_format. Normalization omits reasoning.
 small:
   backend: ollama
   model_id: llama3.1:8b

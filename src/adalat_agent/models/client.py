@@ -271,7 +271,9 @@ class HTTPModelClient:
                     else "required"
                 )
             else:
-                body["tool_choice"] = "none"
+                # Structured output is a separate wire protocol. Do not send
+                # native-tool controls: GPT-OSS can otherwise enter Groq's
+                # tool validator before its JSON schema is applied.
                 body["response_format"] = {
                     "type": "json_schema",
                     "json_schema": {

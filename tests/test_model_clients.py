@@ -179,6 +179,10 @@ def test_json_protocol_request(tmp_path, monkeypatch, backend):
     complete(client)
     body = json.loads(requests[-1].content)
     assert "tools" not in body
+    if backend == "groq":
+        # Native-tool controls can trigger tool_use_failed before JSON decoding.
+        assert "tool_choice" not in body
+        assert "parallel_tool_calls" not in body
     assert (
         body["response_format"]["type"] == "json_schema"
         and body["response_format"]["json_schema"]["strict"] is True

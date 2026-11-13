@@ -494,3 +494,21 @@ substitute successful diagnostic episodes into the main run. Implementation
 and offline tests are complete, but Phase 3 live validation remains open.
 Resolve API protocol reliability on these provisional dev items before moving
 to question generation or reporting any answer-quality results.
+
+## 2026-11-13 — Keep native tool controls out of structured-output requests
+
+Groq's current reasoning documentation says GPT-OSS does not support
+`reasoning_format`; remove it from the selected model options. A replay of a
+failed request still returned `tool_use_failed` with that field removed alone.
+Omitting `tool_choice` as well produced JSON containing a Pydantic-valid
+`lookup_case` record. The bounded diagnostic and its incomplete-billing
+reservation are saved in `results/phase3_smoke/protocol_probe.json`.
+
+Send native `tool_choice` and `parallel_tool_calls` only in native mode; JSON
+mode sends its response schema without native controls. Keep the same prompt,
+five internal tools, argument validation, evidence checks and budget limits.
+Regression tests assert this separation. One valid replay is not evidence of
+general reliability or legal correctness; require a new all-system smoke run.
+References: https://console.groq.com/docs/reasoning,
+https://console.groq.com/docs/structured-outputs, and
+https://console.groq.com/docs/tool-use/local-tool-calling.
