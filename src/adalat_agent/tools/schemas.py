@@ -106,6 +106,8 @@ def strict_action_schema(definitions: list[dict]) -> dict:
     def visit(value):
         if isinstance(value, dict):
             value.pop("default", None)
+            if "const" in value:
+                value["enum"] = [value.pop("const")]
             if value.get("type") == "object":
                 value["required"] = list(value.get("properties", {}))
                 value["additionalProperties"] = False

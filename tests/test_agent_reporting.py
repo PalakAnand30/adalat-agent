@@ -23,7 +23,7 @@ def test_report_replays_without_api_or_corpus(saved_smoke, monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     first = report_agent(saved_smoke)
     assert report_agent(saved_smoke) == first
-    assert "S3" in first and "Scripted fixture" in first
+    assert "S3" in first and "Fixture episodes" in first
     assert not (saved_smoke / "data").exists()
 
 

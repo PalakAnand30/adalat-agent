@@ -442,3 +442,24 @@ every status and abstention in the generated report. This checks that research
 and guard paths work; it does not imply all questions were answered or answered
 correctly. Full correctness, faithfulness and calibrated judging remain later
 human-reviewed evaluation work. Historical all-finished flags are unchanged.
+
+## 2026-11-13 — Preserve valid source lists when inline formatting is missing
+
+The Finish contract contains a separate paragraph-ID list. Live baseline and
+local answers sometimes supplied valid exposed paragraph IDs there but omitted
+inline brackets. Treating that presentation issue as a fatal action changed
+the model's answer into a controller abstention, obscuring answer correctness
+and failure analysis. Preserve the original answer and valid reference list;
+record inline/list mismatches in `citation_format_warnings`. Keep the prompt's
+claim-level citation instruction. Unknown/unseen IDs in either the list or the
+inline text remain errors, and grounded answers still require a nonempty source
+list. Do not fabricate or insert citations. This separates format compliance
+from provenance and later semantic judging, identically for RAG and agents.
+Earlier forced abstentions remain in their original immutable prediction files.
+
+Encode constant operation labels as single-value enums in Groq's strict schema,
+using its documented schema vocabulary. Keep Ollama's supported constant labels.
+The S5 diagnostic completed with the resulting schema and full measured usage;
+do not infer legal correctness from that plumbing result. Retain the selected
+medium reasoning setting; a low-effort diagnostic did not resolve the prior
+failures. The subsequent all-system check must use one committed configuration.

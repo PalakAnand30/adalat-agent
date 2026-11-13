@@ -265,8 +265,11 @@ ollama pull llama3.1:8b
 Exactly five tools are exposed. S5 removes citation following from both the
 schema and dispatch. Tool results are size limited with an explicit truncation
 marker; linking a paragraph ID alone does not count as reading its text.
-Grounded answers must cite paragraphs exposed during the episode, with matching
-inline IDs. This validates provenance, not whether every claim is supported.
+Grounded answers must list paragraph references exposed during the episode.
+Inline-reference formatting issues are recorded as warnings; the original
+answer and valid source list remain available for scoring and display.
+Unknown or unseen IDs remain validation errors. This checks provenance;
+claim support still needs semantic evaluation.
 Each streak of malformed actions receives one correction opportunity. Step, token, context,
 and spend guards end episodes with a recorded finish, including abstention
 when needed. Native tool calling is the default; strict JSON envelopes are an
@@ -279,13 +282,13 @@ normalized traces and the UI. Baselines make one model call, with one hybrid
 retrieval supplying S2's full paragraph context.
 
 <!-- BEGIN GENERATED AGENT SMOKE -->
-| System | Scripted fixture episodes | Live episodes | Abstentions | Live statuses |
-| --- | ---: | ---: | ---: | --- |
-| S1 | 3 | not run | not run | not run |
-| S2 | 3 | not run | not run | not run |
-| S3 | 3 | not run | not run | not run |
-| S4 | 3 | 3 | 3 | model_error: 3 |
-| S5 | 3 | not run | not run | not run |
+| System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |
+| --- | ---: | ---: | ---: | ---: | --- |
+| S1 | 3 | 3 | 3 | not run | finished: 3 |
+| S2 | 3 | 3 | 2 | not run | finished: 2, validation_error: 1 |
+| S3 | 3 | 3 | 3 | not run | budget_exhausted: 1, validation_error: 2 |
+| S4 | 3 | 3 | 1 | not run | finished: 2, model_error: 1 |
+| S5 | 3 | 3 | 3 | not run | model_error: 3 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

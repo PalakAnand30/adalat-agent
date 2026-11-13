@@ -45,8 +45,8 @@ def report_agent(root: Path) -> str:
     if fixture is None and live is None:
         raise ValueError("No saved agent smoke runs")
     table = [
-        "| System | Scripted fixture episodes | Live episodes | Abstentions | Live statuses |",
-        "| --- | ---: | ---: | ---: | --- |",
+        "| System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |",
+        "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
     usage = [
         "| System | Input tokens | Output tokens | Estimated new-call USD | Mean seconds |",
@@ -61,10 +61,17 @@ def report_agent(root: Path) -> str:
         real = [r for r in live_rows if r.system_id == system]
         statuses = dict(sorted(Counter(r.status for r in real).items()))
         status_text = ", ".join(f"{name}: {count}" for name, count in statuses.items()) or "not run"
+        warning_count = (
+            sum(bool(r.citation_format_warnings) for r in real)
+            if real and all("citation_format_warnings" in r.model_fields_set for r in real)
+            else None
+        )
         table.append(
             f"| {system} | {len(scripted) if scripted else 'not run'} | "
             f"{len(real) if real else 'not run'} | "
-            f"{sum(r.final.abstain for r in real) if real else 'not run'} | {status_text} |"
+            f"{sum(r.final.abstain for r in real) if real else 'not run'} | "
+            f"{warning_count if warning_count is not None else 'not run'} | "
+            f"{status_text} |"
         )
         record = {
             "fixture_episodes": len(scripted),
@@ -80,6 +87,7 @@ def report_agent(root: Path) -> str:
                 cache_hits=sum(r.cache_hits for r in real),
                 abstentions=sum(r.final.abstain for r in real),
                 usage_complete=all(r.usage_complete for r in real),
+                citation_format_warning_episodes=warning_count,
             )
             suffix = "" if record["usage_complete"] else " (incomplete)"
             usage.append(
@@ -118,12 +126,14 @@ def report_agent(root: Path) -> str:
         "Live episodes use unverified provisional dev questions. Finished means a valid "
         "terminal answer or abstention, not a correct legal answer. No answer-quality "
         "metrics or confidence intervals are inferred from these checks. "
+        "Warnings count inline/reference-list differences while preserving original answers. "
         "Provider token counts determine published-rate cost estimates, excluding local "
         "hardware costs and account discounts. Cache hits incur no new-call charge. "
         "Standard input rates are applied to all input tokens; provider prefix-cache "
         "discounts are not included in these list-price estimates. "
-        "Mean episode latency includes retrieval, cache access and rate-limit waits; "
-        "index/model startup is recorded separately in each manifest.\n"
+        "Mean episode latency includes retrieval, cache access and rate-limit waits. "
+        "Retrieval-index/embedding-model setup is recorded separately; local LLM "
+        "loading, when required, remains inside request latency.\n"
     )
     if live:
         report += (

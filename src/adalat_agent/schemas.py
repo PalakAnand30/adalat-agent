@@ -142,4 +142,5 @@ class Prediction(Contract):
     read_para_ids: list[str]
     exposed_para_ids: list[str]
     citation_errors: list[str] = Field(default_factory=list)
+    citation_format_warnings: list[str] = Field(default_factory=list)
     usage_complete: bool = True

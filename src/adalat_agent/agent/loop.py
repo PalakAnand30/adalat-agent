@@ -71,6 +71,7 @@ class Episode:
         self.forced = False
         self.usage_complete = True
         self.citation_errors = []
+        self.citation_format_warnings = []
 
     def result_message(self, call: ToolCall, content: str) -> Message:
         if self.client.config.tool_protocol == "json":
@@ -154,6 +155,7 @@ class Episode:
             read_para_ids=sorted(self.read),
             exposed_para_ids=sorted(self.exposed),
             citation_errors=self.citation_errors,
+            citation_format_warnings=self.citation_format_warnings,
             usage_complete=self.usage_complete,
         )
 
@@ -306,6 +308,7 @@ class Episode:
                     )
                     break
                 if isinstance(result, FinalAnswer):
+                    self.citation_format_warnings = self.corpus.citation_format_warnings(result)
                     self.citation_errors = self.corpus.citation_errors(
                         result, self.exposed, grounded=self.kind != "closed_book"
                     )

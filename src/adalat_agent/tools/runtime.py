@@ -180,11 +180,16 @@ class CorpusTools:
         if grounded and not final.citations:
             errors.append("A grounded answer needs paragraph citations or must abstain")
         inline = set(re.findall(r"\[([A-Za-z0-9._:\-]+#p\d+)\]", final.answer))
-        if grounded and inline != set(final.citations):
-            errors.append("Inline [para_id] citations must match the citations list")
-        for para_id in final.citations:
+        for para_id in sorted(set(final.citations) | inline):
             if para_id not in self.paragraphs:
                 errors.append(f"Unknown paragraph citation: {para_id}")
             elif grounded and para_id not in exposed:
                 errors.append(f"Paragraph text was not exposed in this episode: {para_id}")
         return errors
+
+    @staticmethod
+    def citation_format_warnings(final: FinalAnswer) -> list[str]:
+        inline = set(re.findall(r"\[([A-Za-z0-9._:\-]+#p\d+)\]", final.answer))
+        if inline != set(final.citations):
+            return ["Inline paragraph references differ from the citations list"]
+        return []

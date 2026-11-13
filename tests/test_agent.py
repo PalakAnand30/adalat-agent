@@ -167,7 +167,30 @@ def test_evidence_visibility_and_citations(corpus):
     assert corpus.citation_errors(final, set(), grounded=True)
     assert not corpus.citation_errors(final, {"a#p1"}, grounded=True)
     wrong = final.model_copy(update={"answer": "No inline citation"})
-    assert corpus.citation_errors(wrong, {"a#p1"}, grounded=True)
+    assert not corpus.citation_errors(wrong, {"a#p1"}, grounded=True)
+    assert corpus.citation_format_warnings(wrong)
+    unknown = final.model_copy(update={"answer": "Claim [missing#p1]"})
+    assert corpus.citation_errors(unknown, {"a#p1"}, grounded=True)
+
+
+def test_rag_preserves_answer_with_valid_source_list_and_inline_warning(tmp_path, project, corpus):
+    client = Scripted(
+        project.models.large,
+        [
+            action(
+                "finish",
+                answer="Delay justified bail.",
+                citations=["a#p1"],
+                abstain=False,
+                abstain_reason=None,
+            )
+        ],
+    )
+    trace = TraceWriter(tmp_path / "trace.jsonl", "task", {}, root=tmp_path)
+    result = run_system("task", "S2", "Why bail?", client, corpus, project, trace)
+    assert result.status == "finished" and result.final.answer == "Delay justified bail."
+    assert result.final.citations == ["a#p1"] and result.citation_format_warnings
+    assert not result.final.abstain and result.validation_errors == 0
 
 
 def test_constrained_json_keeps_tool_types_and_ablation():
@@ -189,7 +212,7 @@ def test_api_strict_schema_requires_all_fields_without_mutating_native_contracts
     original = json.dumps(definitions)
     schema = strict_action_schema(definitions)
     branches = schema["properties"]["action"]["anyOf"]
-    assert {b["properties"]["name"]["const"] for b in branches} == {
+    assert {b["properties"]["name"]["enum"][0] for b in branches} == {
         "search_judgments",
         "lookup_case",
         "read_document",
