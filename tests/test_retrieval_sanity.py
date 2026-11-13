@@ -151,3 +151,20 @@ def test_changed_saved_rankings_are_rejected(saved_rankings):
         handle.write("{}\n")
     with pytest.raises(ValueError, match="rankings or frozen queries changed"):
         report_retrieval(root)
+
+
+def test_alignment_report_uses_saved_checks_from_the_same_index(saved_rankings):
+    root, summary = saved_rankings
+    write_json(
+        root / "results/retrieval_alignment_check.json",
+        {
+            "index": {"generation": summary["index_generation"]},
+            "alignment_passed": True,
+            "window_checks": [{"synthetic": True}, {"synthetic": True}],
+            "whole_paragraph_lookups": [{"top1_is_source": True}, {"top1_is_source": False}],
+        },
+    )
+    report_retrieval(root)
+    report = (root / DIRECTORY / "report.md").read_text()
+    assert "passed on 2 re-encoded source windows" in report
+    assert "1/2 source paragraphs ranked first" in report

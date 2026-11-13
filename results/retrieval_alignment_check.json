@@ -1,0 +1,100 @@
+{
+  "alignment_passed": true,
+  "index": {
+    "generation": "60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c",
+    "manifest_sha256": "20d4d50091aaa2bbce8c4b692beabc9e62e0fcd1bc2fe2cffa0d261fed6c8e8a"
+  },
+  "purpose": "vector_alignment_and_whole_paragraph_smoke_check",
+  "runtime": {
+    "code_sha256": {
+      "src/adalat_agent/retrieval/__init__.py": "4ca3983ba02376891ccf52fbcbcd5989b78f0d8ea861e85e9f423f0722c7b2e5",
+      "src/adalat_agent/retrieval/core.py": "069a87e8ad5daef60d54f0591e79f750a0f8c6740361740e2ab9c11223ee2abd",
+      "src/adalat_agent/retrieval/embedding_worker.py": "ab6bef4caed1f6790705848a2c8f9d7383d3c3ef90a6ac07f6dea7da08d56b54",
+      "src/adalat_agent/retrieval/embeddings.py": "96833383ddf6db2cdccfa7977e9947ea6cce09a92c3e44b15e3cfb83ddd74ec6",
+      "src/adalat_agent/retrieval/provenance.py": "af1566a559156a3140caf745cff74aef4e92d1584f91991ad42e75fd5ee23f80",
+      "src/adalat_agent/retrieval/sanity.py": "5d84b50c1b6e26be2a39ae3bd2aa1b23b2dbacd407621ebce9aa9e956ae5e8cf",
+      "src/adalat_agent/retrieval/schemas.py": "70612f26288142c32ce1a37886b4f6ecca893871faff93b2493afd7b045ee9ad",
+      "src/adalat_agent/retrieval/store.py": "4b2b497c2d4b07754f01d6b970bfb77333d098402d9b9e05ee333ec927da188b"
+    },
+    "dependencies": {
+      "faiss-cpu": "1.16.0",
+      "huggingface-hub": "2.4.0",
+      "numpy": "2.4.6",
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "5.7.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.15.0",
+      "transformers": "5.22.2"
+    },
+    "git_commit": "d66ca0bed87d76f53112c83a14ade094f718eaba",
+    "git_dirty": true,
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.15"
+  },
+  "script_sha256": "fef59b1e370f4e80822931077fbe7923f8b6e701529dd70cb631260cda51fd5d",
+  "whole_paragraph_lookups": [
+    {
+      "gold_para_id": "sc-00ede6f1b0ab7963#p12",
+      "top1_is_source": true,
+      "top_para_id": "sc-00ede6f1b0ab7963#p12",
+      "top_score": 1.0
+    },
+    {
+      "gold_para_id": "sc-00ede6f1b0ab7963#p15",
+      "top1_is_source": true,
+      "top_para_id": "sc-00ede6f1b0ab7963#p15",
+      "top_score": 1.0
+    },
+    {
+      "gold_para_id": "sc-00ede6f1b0ab7963#p16",
+      "top1_is_source": true,
+      "top_para_id": "sc-00ede6f1b0ab7963#p16",
+      "top_score": 1.0000001192092896
+    },
+    {
+      "gold_para_id": "sc-00ede6f1b0ab7963#p17",
+      "top1_is_source": true,
+      "top_para_id": "sc-00ede6f1b0ab7963#p17",
+      "top_score": 1.0000001192092896
+    },
+    {
+      "gold_para_id": "sc-00ede6f1b0ab7963#p2",
+      "top1_is_source": true,
+      "top_para_id": "sc-00ede6f1b0ab7963#p2",
+      "top_score": 1.0000001192092896
+    }
+  ],
+  "window_checks": [
+    {
+      "cosine_to_reencoded_window": 1.0000001192092896,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "para_id": "sc-00ede6f1b0ab7963#p1",
+      "window_row": 0
+    },
+    {
+      "cosine_to_reencoded_window": 1.0,
+      "max_absolute_error": 0.0,
+      "para_id": "sc-4325d5d628acc23e#p5",
+      "window_row": 3908
+    },
+    {
+      "cosine_to_reencoded_window": 1.0000001192092896,
+      "max_absolute_error": 0.0,
+      "para_id": "sc-7bae740caa773084#p5",
+      "window_row": 7816
+    },
+    {
+      "cosine_to_reencoded_window": 1.0000001192092896,
+      "max_absolute_error": 0.0,
+      "para_id": "sc-c3345d80f64cd61f#p22",
+      "window_row": 11724
+    },
+    {
+      "cosine_to_reencoded_window": 1.0,
+      "max_absolute_error": 8.195638656616211e-08,
+      "para_id": "sc-fe67ea2725488d6a#p5",
+      "window_row": 15632
+    }
+  ]
+}

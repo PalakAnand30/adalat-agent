@@ -200,7 +200,11 @@ original citation IDs. Search supports `--area`, `--year-from`, `--year-to`, and
 to each retriever and are not calibrated probabilities.
 
 <!-- BEGIN GENERATED RETRIEVAL -->
-not run
+| Retriever | Recall@1 (95% CI) | Recall@5 (95% CI) | Recall@8 (95% CI) | Recall@10 (95% CI) |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 | 0.767 [0.600, 0.900] | 0.967 [0.900, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| Dense | 0.067 [0.000, 0.167] | 0.233 [0.100, 0.400] | 0.233 [0.100, 0.400] | 0.300 [0.133, 0.467] |
+| Hybrid (RRF) | 0.333 [0.167, 0.501] | 0.700 [0.533, 0.867] | 0.800 [0.633, 0.933] | 0.833 [0.700, 0.933] |
 <!-- END GENERATED RETRIEVAL -->
 
 This sanity check uses frozen exact excerpts as queries and their source
@@ -210,6 +214,10 @@ establish performance on human-reviewed legal questions. Longer paragraphs
 offer more windows for dense matching, and another case may quote the same
 text; the strict lookup metric still credits only the sampled source ID.
 Retrieval settings remain at their initial values, without tuning on this check.
+The [vector alignment audit](results/retrieval_alignment_check.json) passed;
+the measured dense and hybrid results are retained. The audit is reproducible
+with `uv run --locked python scripts/check_retrieval_alignment.py` when the
+local corpus, model, and index are available.
 
 The query freeze has its own hash in `results/retrieval_sanity/queries_manifest.json`.
 The later answer-evaluation test split remains unfrozen. Diagnostic runs save

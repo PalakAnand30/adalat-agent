@@ -72,6 +72,21 @@ def report_retrieval(root: Path) -> str:
         "The run manifest records corpus/model identities, code, dependencies, "
         "timings, and ranking hashes.\n"
     )
+    audit_path = root / "results/retrieval_alignment_check.json"
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text())
+        if audit["index"]["generation"] == summary["index_generation"]:
+            matched = sum(row["top1_is_source"] for row in audit["whole_paragraph_lookups"])
+            report += (
+                "\nAlignment audit: "
+                + ("passed" if audit["alignment_passed"] else "failed")
+                + f" on {len(audit['window_checks'])} re-encoded source windows. "
+                + f"Whole-paragraph lookup smoke check: {matched}/"
+                + f"{len(audit['whole_paragraph_lookups'])} source paragraphs ranked first. "
+                "These checks support index integrity; "
+                "they do not explain all excerpt-query errors. "
+                "The saved rankings and retrieval settings remain unchanged.\n"
+            )
     (root / DIRECTORY / "report.md").write_text(report, encoding="utf-8")
     readme = root / "README.md"
     original = readme.read_text(encoding="utf-8")

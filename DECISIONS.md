@@ -274,3 +274,19 @@ worker failures, and clean up temporary files on close. Query transport time is
 included in dense/hybrid timings, while model startup remains excluded. This
 works across the supported platforms without adding a platform-specific unsafe
 runtime flag. Verify with real index/search runs as well as offline transport tests.
+
+## 2026-11-12 — Preserve negative diagnostic results
+
+The frozen excerpt diagnostic produced substantially lower dense recall than
+lexical recall. Check for an implementation failure before interpreting it:
+re-encode source windows sampled across the saved index and compare them with
+their stored vectors, then run whole-paragraph source lookups. These checks
+passed; evidence is saved in `results/retrieval_alignment_check.json`, with
+the audit script and its hash. This supports vector/window alignment but does
+not establish the cause of every excerpt-query miss.
+
+Keep the original rankings and initial retrieval settings. Do not replace the
+queries, swap the model, or tune fusion to improve this diagnostic. Its short
+exact excerpts reward lexical overlap and differ from the later reviewed legal
+questions. The generated table records the measured recall and uncertainty,
+including the dense and hybrid failures, without claiming agent effectiveness.

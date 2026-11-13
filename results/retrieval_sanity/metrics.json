@@ -1,0 +1,101 @@
+{
+  "bootstrap": {
+    "confidence_level": 0.95,
+    "resamples": 1000,
+    "seed": 42
+  },
+  "cutoffs": [
+    1,
+    5,
+    8,
+    10
+  ],
+  "index_generation": "60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c",
+  "metrics": {
+    "bm25": {
+      "1": {
+        "ci_high": 0.9,
+        "ci_low": 0.6,
+        "mean": 0.7666666666666667,
+        "n": 30
+      },
+      "10": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 30
+      },
+      "5": {
+        "ci_high": 1.0,
+        "ci_low": 0.9,
+        "mean": 0.9666666666666667,
+        "n": 30
+      },
+      "8": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 30
+      }
+    },
+    "dense": {
+      "1": {
+        "ci_high": 0.16666666666666666,
+        "ci_low": 0.0,
+        "mean": 0.06666666666666667,
+        "n": 30
+      },
+      "10": {
+        "ci_high": 0.46749999999999925,
+        "ci_low": 0.13333333333333333,
+        "mean": 0.3,
+        "n": 30
+      },
+      "5": {
+        "ci_high": 0.4,
+        "ci_low": 0.1,
+        "mean": 0.23333333333333334,
+        "n": 30
+      },
+      "8": {
+        "ci_high": 0.4,
+        "ci_low": 0.1,
+        "mean": 0.23333333333333334,
+        "n": 30
+      }
+    },
+    "hybrid": {
+      "1": {
+        "ci_high": 0.5008333333333326,
+        "ci_low": 0.16666666666666666,
+        "mean": 0.3333333333333333,
+        "n": 30
+      },
+      "10": {
+        "ci_high": 0.9333333333333333,
+        "ci_low": 0.7,
+        "mean": 0.8333333333333334,
+        "n": 30
+      },
+      "5": {
+        "ci_high": 0.8666666666666667,
+        "ci_low": 0.5333333333333333,
+        "mean": 0.7,
+        "n": 30
+      },
+      "8": {
+        "ci_high": 0.9333333333333333,
+        "ci_low": 0.6333333333333333,
+        "mean": 0.8,
+        "n": 30
+      }
+    }
+  },
+  "predictions_path": "results/retrieval_sanity/runs/20261112T235119460827Z/predictions.jsonl",
+  "predictions_sha256": "f341733b1783d382e1b791ace14140576892537d4d0c0a2cff7ac4ff22e69396",
+  "purpose": "paragraph_lookup_diagnostic_not_dev_or_test",
+  "queries_path": "results/retrieval_sanity/queries.jsonl",
+  "queries_sha256": "a84121284c9820363015ab20f46e50a02b784cc41fd23a014ec959e6a9e63101",
+  "run_id": "20261112T235119460827Z",
+  "run_manifest_path": "results/retrieval_sanity/runs/20261112T235119460827Z/manifest.json"
+}
