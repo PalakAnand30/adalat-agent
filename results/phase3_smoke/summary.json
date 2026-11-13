@@ -1,71 +1,79 @@
 {
-  "live_skipped_systems": {
-    "S3": "Local model is not installed: llama3.1:8b"
-  },
+  "live_skipped_systems": {},
   "purpose": "provisional dev plumbing check; no answer-quality scoring",
   "systems": {
     "S1": {
       "abstentions": 3,
-      "cache_hits": 1,
-      "estimated_new_call_usd": 0.0020224,
+      "cache_hits": 0,
+      "estimated_new_call_usd": 0.0028032,
       "fixture_episodes": 3,
-      "input_tokens": 1610,
+      "input_tokens": 1784,
       "live_episodes": 3,
       "live_statuses": {
         "finished": 3
       },
-      "mean_latency_seconds": 0.5259497362809876,
-      "output_tokens": 431,
+      "mean_latency_seconds": 0.7381543333176523,
+      "output_tokens": 344,
       "usage_complete": true
     },
     "S2": {
-      "abstentions": 3,
-      "cache_hits": 1,
-      "estimated_new_call_usd": 0.008612,
+      "abstentions": 1,
+      "cache_hits": 0,
+      "estimated_new_call_usd": 0.0095848,
       "fixture_episodes": 3,
-      "input_tokens": 12305,
+      "input_tokens": 7301,
       "live_episodes": 3,
       "live_statuses": {
-        "finished": 1,
-        "validation_error": 2
+        "finished": 3
       },
-      "mean_latency_seconds": 5.8284763336802525,
-      "output_tokens": 980,
+      "mean_latency_seconds": 10.52938854166617,
+      "output_tokens": 936,
       "usage_complete": true
     },
     "S3": {
+      "abstentions": 3,
+      "cache_hits": 0,
+      "estimated_new_call_usd": 0.0,
       "fixture_episodes": 3,
-      "live_episodes": 0,
-      "live_statuses": {}
+      "input_tokens": 8401,
+      "live_episodes": 3,
+      "live_statuses": {
+        "validation_error": 3
+      },
+      "mean_latency_seconds": 18.085572500014678,
+      "output_tokens": 881,
+      "usage_complete": true
     },
     "S4": {
       "abstentions": 3,
       "cache_hits": 0,
-      "estimated_new_call_usd": 0.0198608,
+      "estimated_new_call_usd": 0.030911200000000003,
       "fixture_episodes": 3,
-      "input_tokens": 22521,
+      "input_tokens": 35089,
       "live_episodes": 3,
       "live_statuses": {
-        "budget_exhausted": 2,
-        "model_error": 1
+        "budget_exhausted": 1,
+        "model_error": 1,
+        "validation_error": 1
       },
-      "mean_latency_seconds": 67.42094356931436,
-      "output_tokens": 461,
+      "mean_latency_seconds": 85.47114550004092,
+      "output_tokens": 710,
       "usage_complete": false
     },
     "S5": {
       "abstentions": 3,
       "cache_hits": 0,
-      "estimated_new_call_usd": 0.031312,
+      "estimated_new_call_usd": 0.019223200000000003,
       "fixture_episodes": 3,
-      "input_tokens": 35520,
+      "input_tokens": 21704,
       "live_episodes": 3,
       "live_statuses": {
-        "budget_exhausted": 3
+        "budget_exhausted": 1,
+        "model_error": 2
       },
-      "mean_latency_seconds": 101.64342098628792,
-      "output_tokens": 724,
-      "usage_complete": true
+      "mean_latency_seconds": 75.57919623609632,
+      "output_tokens": 465,
+      "usage_complete": false
     }
   }
 }

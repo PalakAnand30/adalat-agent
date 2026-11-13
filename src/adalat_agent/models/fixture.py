@@ -34,6 +34,10 @@ class FixtureClient:
 
     def complete(self, messages, tools, **kwargs):
         last = messages[-1]
+        tool_name, content = last.tool_name, last.content
+        if last.role == "user" and content.startswith("Tool result for "):
+            header, content = content.split("\n", 1)
+            tool_name = header.removeprefix("Tool result for ").removesuffix(":")
         names = {tool["function"]["name"] for tool in tools}
         arguments = {
             "answer": "Fixture contract check abstained; no language model was run.",
@@ -42,8 +46,8 @@ class FixtureClient:
             "abstain_reason": "Fixture-only execution",
         }
         name = "finish"
-        if last.role == "tool" and last.tool_name == "search_judgments":
-            results = payload(last.content).get("results", [])
+        if tool_name == "search_judgments":
+            results = payload(content).get("results", [])
             if results:
                 row = results[0]
                 number = int(row["para_id"].split("#p")[1])
@@ -51,8 +55,8 @@ class FixtureClient:
                     "read_document",
                     {"doc_id": row["doc_id"], "start_para": number, "end_para": number},
                 )
-        elif last.role == "tool" and last.tool_name == "read_document":
-            rows = payload(last.content).get("paragraphs", [])
+        elif tool_name == "read_document":
+            rows = payload(content).get("paragraphs", [])
             if rows:
                 row = rows[0]
                 arguments = {
@@ -73,11 +77,16 @@ class FixtureClient:
                 }
         elif "search_judgments" in names:
             name, arguments = "search_judgments", {"query": last.content[:4000], "k": 1}
-        return ModelResponse(
-            message=Message(
+        message = (
+            Message(role="assistant", content=json.dumps({"name": name, "arguments": arguments}))
+            if self.config.tool_protocol == "json"
+            else Message(
                 role="assistant",
                 tool_calls=[ToolCall(id="fixture-call", name=name, arguments=arguments)],
-            ),
+            )
+        )
+        return ModelResponse(
+            message=message,
             usage=TokenUsage(input_tokens=0, output_tokens=0, source="fixture"),
             model_id=self.config.model_id,
             revision="scripted-contract-v1",

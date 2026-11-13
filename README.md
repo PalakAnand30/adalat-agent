@@ -62,9 +62,10 @@ Those behaviors belong to the corresponding implementation phases.
 The API model is Groq's preview
 [`qwen/qwen3.8-27b`](https://console.groq.com/docs/model/qwen/qwen3.8-27b),
 available in the configured account. Rates and context limits are recorded in
-`configs/models.yaml`. The planned local model is Ollama's
-[`llama3.1:8b`](https://ollama.com/library/llama3.1:8b); it needs a separate
-installation. This comparison changes model family as well as size. Groq's
+`configs/models.yaml`. The local model is Ollama's
+[`llama3.1:8b`](https://ollama.com/library/llama3.1:8b), with its installed
+digest pinned in config. New machines need a separate installation.
+This comparison changes model family as well as size. Groq's
 alias has no immutable weight revision; runs retain identity metadata,
 fingerprints when supplied, and cached responses. Local runs pin an Ollama digest.
 Copy `.env.example` to the ignored `.env` and populate `GROQ_API_KEY` there.
@@ -265,28 +266,32 @@ schema and dispatch. Tool results are size limited with an explicit truncation
 marker; linking a paragraph ID alone does not count as reading its text.
 Grounded answers must cite paragraphs exposed during the episode, with matching
 inline IDs. This validates provenance, not whether every claim is supported.
-Malformed actions receive one correction opportunity. Step, token, context,
+Each streak of malformed actions receives one correction opportunity. Step, token, context,
 and spend guards end episodes with a recorded finish, including abstention
 when needed. Native tool calling is the default; strict JSON envelopes are an
-explicit configurable fallback. Baselines make one model call, with one hybrid
+explicit configurable fallback. Local inference uses schema-constrained JSON
+after native protocol failures; the API model uses native tools, so decoding
+protocol is another comparison limitation. Python validators still enforce
+the same tool contracts and paragraph visibility for both models. Baselines make one model call, with one hybrid
 retrieval supplying S2's full paragraph context.
 
 <!-- BEGIN GENERATED AGENT SMOKE -->
 | System | Scripted fixture episodes | Live episodes | Live statuses |
 | --- | ---: | ---: | --- |
 | S1 | 3 | 3 | finished: 3 |
-| S2 | 3 | 3 | finished: 1, validation_error: 2 |
-| S3 | 3 | not run | not run |
-| S4 | 3 | 3 | budget_exhausted: 2, model_error: 1 |
-| S5 | 3 | 3 | budget_exhausted: 3 |
+| S2 | 3 | 3 | finished: 3 |
+| S3 | 3 | 3 | validation_error: 3 |
+| S4 | 3 | 3 | budget_exhausted: 1, model_error: 1, validation_error: 1 |
+| S5 | 3 | 3 | budget_exhausted: 1, model_error: 2 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,
 usage, latency, and skipped backends. These are unverified dev plumbing checks,
 not correctness or citation-accuracy measurements. Fixture episodes make no
 model calls. Recreate their tables from a clean clone with `report-agent`,
-without credentials, corpus files, or new API calls. The local live check remains
-pending until its model is installed. Formal test evaluation remains gated by
+without credentials, corpus files, or new API calls. Live checks include the
+installed local model; terminal abstention does not imply a correct answer.
+Formal test evaluation remains gated by
 the later human review and test freeze.
 
 ## Results

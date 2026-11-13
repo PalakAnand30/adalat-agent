@@ -69,3 +69,21 @@ def tool_definitions(disabled: set[str] | None = None, *, finish_only: bool = Fa
         for name, schema in SCHEMAS.items()
         if name not in (disabled or set()) and (not finish_only or name == "finish")
     ]
+
+
+def action_schema(definitions: list[dict]) -> dict:
+    """Constrain local JSON decoding with the same Pydantic tool contracts."""
+    return {
+        "anyOf": [
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "name": {"const": item["function"]["name"], "type": "string"},
+                    "arguments": item["function"]["parameters"],
+                },
+                "required": ["name", "arguments"],
+            }
+            for item in definitions
+        ]
+    }

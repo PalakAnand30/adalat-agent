@@ -367,3 +367,28 @@ allowed the local download. The installed Llama 3.1 8B GGUF is Q4_K_M; pin its
 full Ollama manifest digest in `configs/models.yaml` and record its details in
 model readiness and run manifests. This supersedes the earlier installation
 block without treating the prior fixture episodes as local inference.
+
+## 2026-11-13 — Constrain local JSON decoding; retain local validation
+
+Native Llama smoke traces invented tool names and returned prose actions;
+plain JSON mode then repeatedly quoted integer arguments despite validation
+feedback. Use Ollama's documented schema-constrained `format` for the local
+JSON fallback, deriving its action union from the same Pydantic tool schemas:
+https://docs.ollama.com/capabilities/structured-outputs. Keep all Python schema,
+range, ID, and evidence checks. No type coercion or argument repair is added.
+S5/finish-only tool subsets also constrain decoding. The API model keeps native
+tools. This protocol difference is a model-comparison limitation to report.
+
+Groq returned `tool_use_failed` before the application could provide feedback.
+Set its documented `disable_tool_validation` option so unknown generated names
+reach our own closed dispatcher and validation metrics. When finish is forced,
+send only its schema with `tool_choice=required`, since Groq prohibits requiring
+a named tool with this option. Unknown/disabled tools still cannot execute.
+Reference: https://console.groq.com/docs/api-reference. This does not retry
+ambiguous paid failures or infer missing usage.
+
+Apply the one-correction limit to consecutive invalid responses. A successful
+tool call resets that retry allowance, while cumulative error metrics retain
+every failure and the step/token/cost caps still apply. The initial episode-wide
+counter stopped later, independent mistakes without any correction opportunity.
+Preserve that prior behavior in saved run history rather than rewriting it.

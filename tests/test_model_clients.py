@@ -170,8 +170,23 @@ def test_json_protocol_request(tmp_path, monkeypatch, backend):
     assert (
         body.get("response_format") == {"type": "json_object"}
         if backend == "groq"
-        else body.get("format") == "json"
+        else len(body["format"]["anyOf"]) == 5
     )
+
+
+def test_native_finish_uses_one_tool_when_provider_validation_is_disabled(tmp_path, monkeypatch):
+    client, _, requests, _ = make_client(tmp_path, monkeypatch)
+    client.complete(
+        [Message(role="user", content="Question")],
+        tool_definitions(finish_only=True),
+        max_output_tokens=100,
+        seed=42,
+        temperature=0.0,
+        force_finish=True,
+    )
+    body = json.loads(requests[-1].content)
+    assert body["disable_tool_validation"] and body["tool_choice"] == "required"
+    assert [t["function"]["name"] for t in body["tools"]] == ["finish"]
 
 
 def test_missing_credentials_no_http_call(tmp_path, monkeypatch):

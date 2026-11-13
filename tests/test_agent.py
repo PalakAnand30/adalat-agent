@@ -13,7 +13,7 @@ from adalat_agent.data.schemas import CitationLink, Document, Paragraph
 from adalat_agent.models.fixture import FixtureClient
 from adalat_agent.schemas import FinalAnswer, Message, ToolCall
 from adalat_agent.tools.runtime import CorpusTools, ToolValidationError, compact_result
-from adalat_agent.tools.schemas import tool_definitions
+from adalat_agent.tools.schemas import action_schema, tool_definitions
 
 
 @pytest.fixture
@@ -170,6 +170,29 @@ def test_evidence_visibility_and_citations(corpus):
     assert corpus.citation_errors(wrong, {"a#p1"}, grounded=True)
 
 
+def test_constrained_json_keeps_tool_types_and_ablation():
+    schema = action_schema(tool_definitions({"get_citations"}))
+    branches = {b["properties"]["name"]["const"]: b for b in schema["anyOf"]}
+    assert set(branches) == {"search_judgments", "read_document", "lookup_case", "finish"}
+    args = branches["read_document"]["properties"]["arguments"]
+    assert args["properties"]["start_para"]["type"] == "integer"
+    assert (
+        branches["finish"]["properties"]["arguments"]["properties"]["abstain"]["type"] == "boolean"
+    )
+    finish = action_schema(tool_definitions(finish_only=True))
+    assert len(finish["anyOf"]) == 1
+    assert finish["anyOf"][0]["properties"]["name"]["const"] == "finish"
+
+
+def test_fixture_executes_json_protocol_without_claiming_inference(tmp_path, project, corpus):
+    client = FixtureClient(
+        project.models.small.model_copy(update={"tool_protocol": "json"}), "test"
+    )
+    result = run_episode(tmp_path, project, corpus, client)
+    assert result.status == "finished" and result.valid_tool_calls == 3
+    assert result.input_tokens == result.output_tokens == 0
+
+
 class Scripted(FixtureClient):
     def __init__(self, config, responses, protocol="native"):
         super().__init__(config.model_copy(update={"tool_protocol": protocol}), "large")
@@ -246,6 +269,17 @@ def test_native_final_json_validation_feedback_uses_user_role(tmp_path, project,
     prediction = run_episode(tmp_path, project, corpus, client)
     assert prediction.final.abstain and prediction.validation_errors == 1
     assert client.requests[1][0][-1].role == "user"
+
+
+def test_one_correction_applies_per_failure_streak_not_entire_episode(tmp_path, project, corpus):
+    invalid = Message(role="assistant", content="invalid action")
+    client = Scripted(
+        project.models.large,
+        [invalid, action("lookup_case", query="absent case"), invalid, abstain()],
+    )
+    prediction = run_episode(tmp_path, project, corpus, client)
+    assert prediction.status == "finished" and prediction.validation_errors == 2
+    assert len(client.requests) == 4
 
 
 def test_repeats_and_step_budget(tmp_path, project, corpus):

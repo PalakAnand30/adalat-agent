@@ -57,6 +57,7 @@ class Episode:
         self.model_calls = self.tool_calls = self.valid_calls = self.malformed = (
             self.validation_errors
         ) = 0
+        self.consecutive_validation_errors = 0
         self.input_tokens = self.output_tokens = self.cache_hits = 0
         self.charged_cost = self.nominal_cost = 0.0
         self.repeated = 0
@@ -307,6 +308,7 @@ class Episode:
                     if self.citation_errors and self.kind != "closed_book":
                         raise ToolValidationError("; ".join(self.citation_errors))
                     self.valid_calls += 1
+                    self.consecutive_validation_errors = 0
                     final = result
                     status = "budget_exhausted" if self.forced and not baseline else "finished"
                     self.trace.write(
@@ -319,6 +321,7 @@ class Episode:
                     )
                     break
                 self.valid_calls += 1
+                self.consecutive_validation_errors = 0
                 output = compact_result(
                     result,
                     self.config.budgets.max_tool_result_characters,
@@ -346,12 +349,19 @@ class Episode:
                     self.tool_calls += max(1, len(calls))
                 self.malformed += max(1, len(calls))
                 self.validation_errors += 1
+                self.consecutive_validation_errors += 1
                 self.trace.write(
-                    "validation_error", {"error": str(exc), "retry": self.validation_errors}
+                    "validation_error",
+                    {
+                        "error": str(exc),
+                        "retry": self.consecutive_validation_errors,
+                        "total_validation_errors": self.validation_errors,
+                    },
                 )
                 if (
                     baseline
-                    or self.validation_errors > self.config.budgets.validation_error_retries
+                    or self.consecutive_validation_errors
+                    > self.config.budgets.validation_error_retries
                     or turn == turns - 1
                 ):
                     final, status = (

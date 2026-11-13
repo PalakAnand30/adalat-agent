@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-13T11:32:30.444435+00:00",
+  "checked_at": "2026-11-13T11:43:19.671519+00:00",
   "inference_calls": 0,
   "models": {
     "large": {
@@ -29,7 +29,7 @@
         },
         "model_id": "llama3.1:8b",
         "revision": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
-        "tool_protocol": "native"
+        "tool_protocol": "json"
       },
       "status": "ready"
     }

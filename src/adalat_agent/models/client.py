@@ -19,6 +19,7 @@ from adalat_agent.models.budget import (
 )
 from adalat_agent.models.cache import ResponseCache
 from adalat_agent.schemas import Message, ModelResponse, TokenUsage, ToolCall
+from adalat_agent.tools.schemas import action_schema
 
 
 class ModelError(ValueError):
@@ -224,7 +225,13 @@ class HTTPModelClient:
                 body["tools"] = tools
                 body["parallel_tool_calls"] = False
                 body["tool_choice"] = (
-                    {"type": "function", "function": {"name": "finish"}} if force_finish else "auto"
+                    (
+                        "required"
+                        if body.get("disable_tool_validation")
+                        else {"type": "function", "function": {"name": "finish"}}
+                    )
+                    if force_finish
+                    else "auto"
                 )
             else:
                 body["response_format"] = {"type": "json_object"}
@@ -244,7 +251,7 @@ class HTTPModelClient:
         if self.config.tool_protocol == "native":
             body["tools"] = tools
         else:
-            body["format"] = "json"
+            body["format"] = action_schema(tools)
         return "/api/chat", body
 
     def complete(
