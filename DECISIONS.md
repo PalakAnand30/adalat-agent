@@ -339,3 +339,31 @@ The minimal Gradio app shows answers, tool actions, and source paragraphs with
 the prototype disclaimer, recording each interactive episode locally. Display
 actions rather than private reasoning. Offline tests use synthetic judgments,
 mock transports, and scripted clients; real smoke artifacts are separate.
+
+## 2026-11-13 — Correct conservative history accounting on provisional dev
+
+The saved Phase 3 traces show token guards stopping after successful reads
+while measured episode usage remained below the configured cap. Counting every
+byte of old conversation text as a fresh token discarded usable context.
+Reuse the provider's measured input count only when the prior messages remain
+an exact prefix. Bound appended messages by UTF-8 bytes plus template headroom;
+if schemas change, add all replacement-schema bytes as extra headroom. Changed
+questions or edited prefixes use the full byte bound. Cached responses also
+provide measured usage. Reported tokens still come exclusively from responses;
+admission bounds are separately labelled in traces. Ollama's usage contract
+counts cached tokens within the logical prompt total, so the same method works
+for both adapters (official docs: https://docs.ollama.com/api/usage).
+
+Keep the total token, step and dollar caps. In prompt version agent-v2, reduce
+tool-result size and ask for targeted short paragraph reads, concise answers,
+matching inline citation lists, and explicit empty citations on abstention.
+Disable Groq parallel tool calls to match the loop's single-call protocol.
+These changes use only provisional dev smoke traces. No reviewed test items
+exist or have been used for tuning. Retain all earlier failed runs and compare
+operational checks without claiming answer-quality improvements.
+
+Palak subsequently asked to continue with installation and the tool approval
+allowed the local download. The installed Llama 3.1 8B GGUF is Q4_K_M; pin its
+full Ollama manifest digest in `configs/models.yaml` and record its details in
+model readiness and run manifests. This supersedes the earlier installation
+block without treating the prior fixture episodes as local inference.

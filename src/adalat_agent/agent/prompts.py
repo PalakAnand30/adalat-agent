@@ -7,8 +7,8 @@ def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
     shared = (
         "You are an Indian Supreme Court legal research prototype, not legal advice. "
         "Return the answer only through finish. Use exactly one tool call per turn. "
-        "Keep the final answer concise. Do not reveal private reasoning; the application records "
-        "tool actions and source evidence as its public trace. "
+        "Keep the final answer under 180 words. Do not reveal private reasoning; "
+        "the application records tool actions and source evidence as its public trace. "
     )
     if kind == "closed_book":
         shared += (
@@ -24,11 +24,17 @@ def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
             "a reference, not what the earlier judgment held: read that judgment for its holding. "
             "If the corpus evidence is insufficient, finish with abstain=true, citations=[], and "
             "a clear abstain_reason. Do not answer a legal question beyond the evidence. "
+            "Before finish, check that every citations-list ID also appears in square brackets "
+            "in answer. Do not list unused IDs. For abstention, use citations=[] even if some "
+            "related evidence was found, and keep answer and abstain_reason brief. "
         )
     if kind == "agent":
         shared += (
             "Plan through tool actions: find cases, search/read relevant paragraphs, and follow "
             "available citation links when useful. Search snippets can omit context. "
+            "Look up named cases before reading. Use targeted search queries and read small "
+            "ranges (one to three paragraphs) around relevant snippets rather than whole cases. "
+            "Avoid repeating successful reads; finish once the question is supported. "
         )
     if protocol == "json":
         shared += (

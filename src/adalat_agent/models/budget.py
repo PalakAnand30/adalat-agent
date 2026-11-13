@@ -18,6 +18,34 @@ def prompt_token_upper_bound(messages: list[dict], tools: list[dict]) -> int:
     return len(json_text({"messages": messages, "tools": tools}).encode("utf-8")) + 1024
 
 
+class PromptBudget:
+    """Reuse measured prefix usage; bound appended content by bytes.
+
+    Chat templates can change at the generation boundary, so retain template
+    headroom. Changed prefixes fall back to the full byte bound. These are
+    admission bounds only; reported usage always comes from the provider.
+    """
+
+    def __init__(self):
+        self.messages, self.tools, self.input_tokens = [], [], None
+
+    def observe(self, messages: list[dict], tools: list[dict], input_tokens: int):
+        self.messages = messages.copy()
+        self.tools = tools.copy()
+        self.input_tokens = input_tokens
+
+    def bound(self, messages: list[dict], tools: list[dict]) -> int:
+        full = prompt_token_upper_bound(messages, tools)
+        prefix = len(self.messages)
+        if self.input_tokens is None or messages[:prefix] != self.messages:
+            return full
+        # Count all replacement tool schemas if they change, retaining the old
+        # schema overhead already present in measured usage as extra headroom.
+        changed_tools = tools if tools != self.tools else []
+        appended = prompt_token_upper_bound(messages[prefix:], changed_tools)
+        return min(full, self.input_tokens + appended)
+
+
 def usage_cost(usage: TokenUsage, config: ModelConfig) -> float:
     if config.input_usd_per_million_tokens is None or config.output_usd_per_million_tokens is None:
         raise BudgetExceeded("Configure verified input/output prices before inference")

@@ -6,7 +6,12 @@ import httpx
 import pytest
 
 from adalat_agent.config import load_configs
-from adalat_agent.models.budget import BudgetExceeded, CostLedger
+from adalat_agent.models.budget import (
+    BudgetExceeded,
+    CostLedger,
+    PromptBudget,
+    prompt_token_upper_bound,
+)
 from adalat_agent.models.cache import ResponseCache
 from adalat_agent.models.client import HTTPModelClient, ModelError
 from adalat_agent.schemas import Message
@@ -17,7 +22,7 @@ def make_client(
     tmp_path, monkeypatch, backend="groq", *, missing_usage=False, protocol="native", cap=10
 ):
     config = getattr(load_configs().models, "large" if backend == "groq" else "small")
-    config = config.model_copy(update={"tool_protocol": protocol})
+    config = config.model_copy(update={"tool_protocol": protocol, "revision": None})
     requests = []
     monkeypatch.setenv("GROQ_API_KEY", "test-secret-not-for-cache")
     state = {"digest": "sha256:original"}
@@ -103,6 +108,7 @@ def test_wire_usage_cache_and_identity(tmp_path, monkeypatch, backend):
     assert ledger.uncertain_liability == 0
     assert "test-secret-not-for-cache" not in next(tmp_path.glob("*.json")).read_text()
     if backend == "groq":
+        assert json.loads(requests[-1].content)["parallel_tool_calls"] is False
         assert result.charged_cost_usd == pytest.approx((100 * 0.8 + 20 * 4) / 1e6)
         assert result.fingerprint == "test-fp"
     else:
@@ -214,3 +220,23 @@ def test_failed_inference_accounting(tmp_path, monkeypatch, status):
     assert error.value.transport_events[-1]["http_status"] == status
     assert (ledger.uncertain_liability > 0) == (status != 429)
     assert ledger.known_charges == 0 and not list(tmp_path.glob("*.json"))
+
+
+def test_prompt_admission_reuses_only_an_unchanged_measured_prefix():
+    tracker = PromptBudget()
+    prefix = [{"role": "user", "content": "long synthetic evidence " * 1000}]
+    tools = tool_definitions()
+    assert tracker.bound(prefix, tools) == prompt_token_upper_bound(prefix, tools)
+    tracker.observe(prefix, tools, 2000)
+    appended = prefix + [{"role": "assistant", "content": "short result"}]
+    expected = 2000 + prompt_token_upper_bound(appended[1:], [])
+    assert tracker.bound(appended, tools) == expected
+    # Neither a changed user question nor replacing a supplied source may reuse
+    # a measured count from a different request.
+    changed = [{"role": "user", "content": "different question"}] + appended[1:]
+    assert tracker.bound(changed, tools) == prompt_token_upper_bound(changed, tools)
+    finish = tool_definitions(finish_only=True)
+    assert tracker.bound(appended, finish) == min(
+        prompt_token_upper_bound(appended, finish),
+        2000 + prompt_token_upper_bound(appended[1:], finish),
+    )

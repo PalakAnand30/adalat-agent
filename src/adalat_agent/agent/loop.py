@@ -84,10 +84,15 @@ class Episode:
 
     def allowance(self, messages: list[Message], definitions: list[dict]) -> int:
         remaining = self.config.budgets.max_total_tokens - self.input_tokens - self.output_tokens
-        effective = definitions if self.client.config.tool_protocol == "native" else []
-        bound = prompt_token_upper_bound([message.model_dump() for message in messages], effective)
+        bound = self.prompt_bound(messages, definitions)
         headroom = min(remaining, self.client.config.context_window) - bound
         return min(self.config.budgets.max_output_tokens_per_call, max(0, headroom))
+
+    def prompt_bound(self, messages, definitions):
+        if hasattr(self.client, "prompt_bound"):
+            return self.client.prompt_bound(messages, definitions)
+        effective = definitions if self.client.config.tool_protocol == "native" else []
+        return prompt_token_upper_bound([message.model_dump() for message in messages], effective)
 
     def forced_answer(self, reason: str) -> FinalAnswer:
         started = perf_counter()
@@ -210,6 +215,7 @@ class Episode:
                     "seed": self.config.seed,
                     "temperature": self.config.temperature,
                     "force_finish": force,
+                    "prompt_token_admission_bound": self.prompt_bound(messages, active),
                 },
             )
             self.model_calls += 1

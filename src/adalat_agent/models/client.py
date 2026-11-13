@@ -14,7 +14,7 @@ from adalat_agent.config import ModelConfig
 from adalat_agent.models.budget import (
     BudgetExceeded,
     CostLedger,
-    prompt_token_upper_bound,
+    PromptBudget,
     usage_cost,
 )
 from adalat_agent.models.cache import ResponseCache
@@ -127,6 +127,17 @@ class HTTPModelClient:
             raise ModelError("Use an API-key environment variable, not credentials in a base URL")
         self.http = http or httpx.Client(timeout=config.request_timeout_seconds, trust_env=False)
         self.identity: dict = {}
+        self.prompt_budget = PromptBudget()
+
+    def prompt_bound(self, messages, tools) -> int:
+        effective = tools if self.config.tool_protocol == "native" else []
+        return self.prompt_budget.bound([message.model_dump() for message in messages], effective)
+
+    def observe_prompt(self, messages, tools, response):
+        effective = tools if self.config.tool_protocol == "native" else []
+        self.prompt_budget.observe(
+            [message.model_dump() for message in messages], effective, response.usage.input_tokens
+        )
 
     def _headers(self) -> dict:
         if self.config.backend == "groq":
@@ -211,6 +222,7 @@ class HTTPModelClient:
             }
             if self.config.tool_protocol == "native":
                 body["tools"] = tools
+                body["parallel_tool_calls"] = False
                 body["tool_choice"] = (
                     {"type": "function", "function": {"name": "finish"}} if force_finish else "auto"
                 )
@@ -251,6 +263,7 @@ class HTTPModelClient:
         cached = self.cache.get(key) if self.use_cache else None
         if cached:
             response, _ = cached
+            self.observe_prompt(messages, tools, response)
             # Logical tokens still count against the episode budget; no new API
             # charge is incurred. Preserve original generation latency separately.
             return response.model_copy(
@@ -263,10 +276,7 @@ class HTTPModelClient:
                     "transport_events": [],
                 }
             )
-        bound = prompt_token_upper_bound(
-            [message.model_dump() for message in messages],
-            tools if self.config.tool_protocol == "native" else [],
-        )
+        bound = self.prompt_bound(messages, tools)
         if bound + max_output_tokens > self.config.context_window:
             raise ModelError(
                 "Conservative prompt bound exceeds model context; finish or reduce evidence"
@@ -360,6 +370,7 @@ class HTTPModelClient:
             charged_cost_usd=cost,
             transport_events=transport_events,
         )
+        self.observe_prompt(messages, tools, response)
         try:
             self.ledger.settle(reservation, cost)
         except BudgetExceeded as exc:

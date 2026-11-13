@@ -20,12 +20,12 @@ small:
   model_id: llama3.1:8b
   base_url: http://localhost:11434
   base_url_env: OLLAMA_BASE_URL
-  revision: null  # Capture the full installed model digest in Phase 3.
+  revision: 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e
   input_usd_per_million_tokens: 0.0
   output_usd_per_million_tokens: 0.0
   pricing_source: local_inference_no_api_fee
   # Zero API fees exclude hardware and electricity; measure latency separately.
-  availability: requires_local_installation
+  availability: catalogue_verified
   tool_protocol: native
   context_window: 16384
   request_timeout_seconds: 180

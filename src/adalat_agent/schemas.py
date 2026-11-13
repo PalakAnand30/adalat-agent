@@ -53,10 +53,14 @@ class ModelResponse(Contract):
 
 
 class FinalAnswer(Contract):
-    answer: str = Field(min_length=1)
-    citations: list[str]
+    answer: str = Field(min_length=1, description="Concise answer; ground claims with [para_id].")
+    citations: list[str] = Field(
+        description="Unique paragraph IDs used inline in answer. Must be [] when abstain=true."
+    )
     abstain: bool
-    abstain_reason: str | None
+    abstain_reason: str | None = Field(
+        description="Brief nonempty reason when abstain=true; null otherwise."
+    )
 
     @model_validator(mode="after")
     def check_abstention(self) -> Self:
