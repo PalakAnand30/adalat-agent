@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from adalat_agent.agent.loop import Episode
+from adalat_agent.agent.loop import Episode, actions_from_message
 from adalat_agent.agent.trace import TraceWriter
 from adalat_agent.baselines.systems import run_system
 from adalat_agent.config import load_configs
@@ -13,7 +13,7 @@ from adalat_agent.data.schemas import CitationLink, Document, Paragraph
 from adalat_agent.models.fixture import FixtureClient
 from adalat_agent.schemas import FinalAnswer, Message, ToolCall
 from adalat_agent.tools.runtime import CorpusTools, ToolValidationError, compact_result
-from adalat_agent.tools.schemas import action_schema, tool_definitions
+from adalat_agent.tools.schemas import action_schema, strict_action_schema, tool_definitions
 
 
 @pytest.fixture
@@ -182,6 +182,43 @@ def test_constrained_json_keeps_tool_types_and_ablation():
     finish = action_schema(tool_definitions(finish_only=True))
     assert len(finish["anyOf"]) == 1
     assert finish["anyOf"][0]["properties"]["name"]["const"] == "finish"
+
+
+def test_api_strict_schema_requires_all_fields_without_mutating_native_contracts():
+    definitions = tool_definitions({"get_citations"})
+    original = json.dumps(definitions)
+    schema = strict_action_schema(definitions)
+    branches = schema["properties"]["action"]["anyOf"]
+    assert {b["properties"]["name"]["const"] for b in branches} == {
+        "search_judgments",
+        "lookup_case",
+        "read_document",
+        "finish",
+    }
+
+    def check(value):
+        if isinstance(value, dict):
+            assert "default" not in value
+            if value.get("type") == "object":
+                assert set(value["required"]) == set(value["properties"])
+                assert value["additionalProperties"] is False
+            for child in value.values():
+                check(child)
+        elif isinstance(value, list):
+            for child in value:
+                check(child)
+
+    check(schema)
+    assert json.dumps(definitions) == original
+
+
+def test_json_action_wrapper_is_parsed_strictly():
+    value = {"action": {"name": "lookup_case", "arguments": {"query": "Fictional"}}}
+    calls = actions_from_message(Message(role="assistant", content=json.dumps(value)), 0)
+    assert calls[0].name == "lookup_case" and calls[0].arguments == {"query": "Fictional"}
+    for value in ({"action": None}, {"action": {}, "extra": True}):
+        with pytest.raises(ToolValidationError):
+            actions_from_message(Message(role="assistant", content=json.dumps(value)), 0)
 
 
 def test_fixture_executes_json_protocol_without_claiming_inference(tmp_path, project, corpus):

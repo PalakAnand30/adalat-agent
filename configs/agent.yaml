@@ -1,4 +1,4 @@
-prompt_version: agent-v2
+prompt_version: agent-v3
 seed: 42
 temperature: 0.0
 budgets:

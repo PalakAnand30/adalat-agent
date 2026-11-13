@@ -35,9 +35,9 @@ class FixtureClient:
     def complete(self, messages, tools, **kwargs):
         last = messages[-1]
         tool_name, content = last.tool_name, last.content
-        if last.role == "user" and content.startswith("Tool result for "):
+        if last.role == "user" and content.startswith("Action result for "):
             header, content = content.split("\n", 1)
-            tool_name = header.removeprefix("Tool result for ").removesuffix(":")
+            tool_name = header.removeprefix("Action result for ").removesuffix(":")
         names = {tool["function"]["name"] for tool in tools}
         arguments = {
             "answer": "Fixture contract check abstained; no language model was run.",

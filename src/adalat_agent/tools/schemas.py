@@ -1,5 +1,6 @@
 """Exactly five tools; schemas are used for native calling and strict JSON fallback."""
 
+from copy import deepcopy
 from typing import Literal, Self
 
 from pydantic import ConfigDict, Field, model_validator
@@ -87,3 +88,32 @@ def action_schema(definitions: list[dict]) -> dict:
             for item in definitions
         ]
     }
+
+
+def strict_action_schema(definitions: list[dict]) -> dict:
+    """Use the object root and required fields mandated by Groq strict output.
+
+    Optional filters already allow null; k becomes explicit. Pydantic still
+    validates each action, including cross-field ranges and evidence checks.
+    """
+    schema = {
+        "type": "object",
+        "properties": {"action": deepcopy(action_schema(definitions))},
+        "required": ["action"],
+        "additionalProperties": False,
+    }
+
+    def visit(value):
+        if isinstance(value, dict):
+            value.pop("default", None)
+            if value.get("type") == "object":
+                value["required"] = list(value.get("properties", {}))
+                value["additionalProperties"] = False
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(schema)
+    return schema

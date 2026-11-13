@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from adalat_agent.agent.workflow import run_smoke, smoke_estimate
+from adalat_agent.agent.workflow import run_smoke, smoke_contracts_passed, smoke_estimate
 from adalat_agent.config import load_configs
 from adalat_agent.reporting.agent import load_run, report_agent
 
@@ -50,3 +50,26 @@ def test_live_requires_confirm_before_loading_corpus_or_credentials(tmp_path):
     with pytest.raises(ValueError, match="--confirm"):
         run_smoke(tmp_path, config)
     assert not (tmp_path / "results").exists()
+
+
+def test_smoke_contract_accepts_budget_guard_but_rejects_transport_and_missing_items(saved_smoke):
+    manifest, rows = load_run(saved_smoke, "fixture")
+    config = load_configs()
+    systems = manifest["systems"]
+    ids = {p.task_id for p in rows}
+    assert smoke_contracts_passed(rows, config, systems, ids, {})
+    agent = next(i for i, p in enumerate(rows) if p.system_id == "S4")
+    guarded = rows.copy()
+    guarded[agent] = rows[agent].model_copy(
+        update={"status": "budget_exhausted", "forced_finish": True}
+    )
+    assert smoke_contracts_passed(guarded, config, systems, ids, {})
+    guarded[agent] = rows[agent].model_copy(
+        update={"status": "model_error", "usage_complete": False}
+    )
+    assert not smoke_contracts_passed(guarded, config, systems, ids, {})
+    assert not smoke_contracts_passed(rows[:-1], config, systems, ids, {})
+    guarded[agent] = rows[agent].model_copy(
+        update={"input_tokens": config.agent.budgets.max_total_tokens + 1}
+    )
+    assert not smoke_contracts_passed(guarded, config, systems, ids, {})

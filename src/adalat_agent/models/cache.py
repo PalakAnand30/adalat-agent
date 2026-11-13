@@ -27,6 +27,27 @@ class ResponseCache:
             raise ValueError("Response-cache key mismatch")
         return ModelResponse.model_validate(record["response"]), record["raw_response"]
 
+    def put_error(self, identity: dict, request: dict, status: int, raw_response) -> str:
+        """Archive failed requests privately for diagnosis, never as cache hits.
+
+        The request body has no authentication headers. Negative responses are
+        not replayed and their missing token usage is never imputed.
+        """
+        record = {
+            "identity": identity,
+            "request": request,
+            "http_status": status,
+            "raw_response": raw_response,
+        }
+        key = "error-" + hashlib.sha256(json_text(record).encode()).hexdigest()
+        self.directory.mkdir(parents=True, exist_ok=True)
+        try:
+            with (self.directory / f"{key}.json").open("x", encoding="utf-8") as handle:
+                handle.write(json_text(record) + "\n")
+        except FileExistsError:
+            pass
+        return key
+
     def put(self, key: str, response: ModelResponse, raw: dict) -> ModelResponse:
         self.directory.mkdir(parents=True, exist_ok=True)
         # Never replace an existing response: an identical request may still

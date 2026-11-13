@@ -22,6 +22,10 @@ def actions_from_message(message: Message, sequence: int) -> list[ToolCall]:
         value = json.loads(message.content)
         if not isinstance(value, dict):
             raise ValueError("Expected a JSON object")
+        if set(value) == {"action"}:
+            value = value["action"]
+            if not isinstance(value, dict):
+                raise ValueError("The action wrapper must contain a JSON object")
         if set(value) == {"name", "arguments"} and isinstance(value["name"], str):
             return [
                 ToolCall(id=f"json-{sequence}", name=value["name"], arguments=value["arguments"])
@@ -70,7 +74,7 @@ class Episode:
 
     def result_message(self, call: ToolCall, content: str) -> Message:
         if self.client.config.tool_protocol == "json":
-            return Message(role="user", content=f"Tool result for {call.name}:\n{content}")
+            return Message(role="user", content=f"Action result for {call.name}:\n{content}")
         return Message(role="tool", tool_call_id=call.id, tool_name=call.name, content=content)
 
     def record_model(self, response) -> None:

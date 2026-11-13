@@ -131,6 +131,7 @@ def episode_metadata(config, runtime, pointer, client, purpose):
         "purpose": purpose,
         "runtime": runtime,
         "model_identity": client.identity,
+        "model_config": client.config.model_dump(),
         "prompt_version": config.agent.prompt_version,
         "seed": config.agent.seed,
         "retrieval_index": pointer,
@@ -149,6 +150,39 @@ def agent_provenance(root: Path) -> dict:
         {name: version(name) for name in ("httpx", "pydantic", "gradio", "python-dotenv")}
     )
     return provenance
+
+
+def smoke_contracts_passed(predictions, config, selected, task_ids, skipped) -> bool:
+    """Check plumbing and intended guards; do not score model answer quality.
+
+    Require a normal model finish for each system as well as every requested
+    episode. Budget/validation guard exits are expected supported outcomes.
+    Transport/tool failures and missing provider usage do not pass this check.
+    """
+    expected = {(system, task_id) for system in selected for task_id in task_ids}
+    if skipped or len(predictions) != len(expected):
+        return False
+    if {(p.system_id, p.task_id) for p in predictions} != expected:
+        return False
+    for system in selected:
+        if not any(p.system_id == system and p.status == "finished" for p in predictions):
+            return False
+    for prediction in predictions:
+        kind = config.eval.systems[prediction.system_id].kind
+        limit = config.agent.budgets.max_steps if kind == "agent" else 1
+        if (
+            prediction.status not in {"finished", "budget_exhausted", "validation_error"}
+            or not prediction.usage_complete
+            or prediction.model_calls > limit
+            or prediction.input_tokens + prediction.output_tokens
+            > config.agent.budgets.max_total_tokens
+        ):
+            return False
+        if prediction.status != "finished" and not prediction.forced_finish:
+            return False
+        if prediction.status == "validation_error" and not prediction.final.abstain:
+            return False
+    return True
 
 
 def run_smoke(
@@ -239,6 +273,10 @@ def run_smoke(
         prediction_count=len(predictions),
         operational_status_counts=dict(Counter(pred.status for pred in predictions)),
         checks_passed=not skipped and all(pred.status == "finished" for pred in predictions),
+        contracts_passed=smoke_contracts_passed(
+            predictions, config, selected, {q["id"] for q in questions}, skipped
+        ),
+        contract_check_version="phase3-contract-v1",
         traces_sha256={
             str(path.relative_to(root)): sha256_file(path)
             for path in sorted((directory / "traces").glob("*.jsonl"))

@@ -45,8 +45,8 @@ def report_agent(root: Path) -> str:
     if fixture is None and live is None:
         raise ValueError("No saved agent smoke runs")
     table = [
-        "| System | Scripted fixture episodes | Live episodes | Live statuses |",
-        "| --- | ---: | ---: | --- |",
+        "| System | Scripted fixture episodes | Live episodes | Abstentions | Live statuses |",
+        "| --- | ---: | ---: | ---: | --- |",
     ]
     usage = [
         "| System | Input tokens | Output tokens | Estimated new-call USD | Mean seconds |",
@@ -63,7 +63,8 @@ def report_agent(root: Path) -> str:
         status_text = ", ".join(f"{name}: {count}" for name, count in statuses.items()) or "not run"
         table.append(
             f"| {system} | {len(scripted) if scripted else 'not run'} | "
-            f"{len(real) if real else 'not run'} | {status_text} |"
+            f"{len(real) if real else 'not run'} | "
+            f"{sum(r.final.abstain for r in real) if real else 'not run'} | {status_text} |"
         )
         record = {
             "fixture_episodes": len(scripted),
@@ -91,6 +92,8 @@ def report_agent(root: Path) -> str:
             usage.append(f"| {system} | not run | not run | not run | not run |")
         summary["systems"][system] = record
     summary["live_skipped_systems"] = live.get("skipped_systems", {}) if live else {}
+    summary["live_contracts_passed"] = live.get("contracts_passed") if live else None
+    summary["live_all_episodes_finished"] = live.get("checks_passed") if live else None
     history = []
     for path in sorted((root / DIRECTORY).glob("*/*/manifest.json")):
         run = json.loads(path.read_text())
@@ -117,10 +120,20 @@ def report_agent(root: Path) -> str:
         "metrics or confidence intervals are inferred from these checks. "
         "Provider token counts determine published-rate cost estimates, excluding local "
         "hardware costs and account discounts. Cache hits incur no new-call charge. "
-        "Mean episode latency includes retrieval and cache access; index/model startup "
-        "is recorded separately in each manifest.\n"
+        "Standard input rates are applied to all input tokens; provider prefix-cache "
+        "discounts are not included in these list-price estimates. "
+        "Mean episode latency includes retrieval, cache access and rate-limit waits; "
+        "index/model startup is recorded separately in each manifest.\n"
     )
     if live:
+        report += (
+            "\nPlumbing contracts: "
+            + (str(live["contracts_passed"]) if "contracts_passed" in live else "not assessed")
+            + ". Each requested episode must have measured usage within configured caps, "
+            "with at least one normal model finish per system. Recorded budget and "
+            "validation guard exits are supported outcomes, not successful answers. "
+            "Provider/tool failures do not pass this check.\n"
+        )
         report += "\nLive run: `" + live["run_id"] + "`.\n"
         for system, reason in summary["live_skipped_systems"].items():
             report += f"\n{system}: not run — {reason}.\n"

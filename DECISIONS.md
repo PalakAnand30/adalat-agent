@@ -392,3 +392,53 @@ tool call resets that retry allowance, while cumulative error metrics retain
 every failure and the step/token/cost caps still apply. The initial episode-wide
 counter stopped later, independent mistakes without any correction opportunity.
 Preserve that prior behavior in saved run history rather than rewriting it.
+
+## 2026-11-13 — Separate JSON planning from native chat channels
+
+Further live diagnostics showed provider-side `tool_use_failed` responses,
+including plain final answers and an unsupported `json` function name. Requiring
+native calls alone did not resolve this. Preserve failed HTTP requests/responses
+in the ignored cache, without authentication headers; traces retain their cache
+keys and known/unknown usage. These negative responses never become cache hits.
+Also preserve malformed successful responses rather than losing their evidence.
+
+Use a documented schema-constrained JSON fallback for both selected backends.
+The JSON prompt describes application records rather than embedding native
+function declarations. Send the prior research transcript as data in one user
+message, keeping it separate from actual native assistant/tool message roles.
+Native mode remains implemented and tested for other configurations. Groq's
+strict schema requires all properties and an object root; wrap the action union
+in an `action` property, require optional filters explicitly as nullable fields,
+and keep k explicit. Ollama uses the same action contracts without that wrapper.
+Python validation continues to enforce names, types, ranges and evidence IDs.
+No malformed names, citations or argument types are silently repaired.
+Provider reference: https://console.groq.com/docs/structured-outputs.
+
+Qwen's provisional runs exhausted its account token quota. GPT-OSS native
+diagnostics also failed, so they are not evidence of a general model ranking.
+The working API diagnostic used `openai/gpt-oss-120b`, JSON records, medium
+reasoning, and parsed provider output. Select that available configuration;
+record its standard Groq rates and source in config. Parsed reasoning is omitted
+from normalized traces and the demo; only the ignored raw cache retains it.
+The successful diagnostic followed combined configuration changes, so do not
+attribute success to one isolated change or infer legal answer correctness.
+References: https://developers.openai.com/api/docs/models/gpt-oss-120b and
+https://console.groq.com/docs/model/openai/gpt-oss-120b.
+
+The API model is MoE and the local model is dense and quantized; reasoning and
+provider decoding also differ. Later results compare complete configurations,
+not parameter count alone. The standard-rate cost calculation omits provider
+prefix-cache discounts; distinguish its list-price estimate from invoices.
+Retain Qwen and earlier GPT-OSS attempts in history. Prompt version agent-v3
+records the JSON protocol revision before the all-system smoke check.
+
+## 2026-11-13 — Distinguish smoke contracts from answer success
+
+Predeclare a plumbing check separate from the existing all-finished flag.
+Require all requested episodes, complete measured usage within token/step caps,
+and at least one normal model finish per system. Expected budget and validation
+guard exits are supported outcomes; transport/tool failures do not pass. Preserve
+every status and abstention in the generated report. This checks that research
+and guard paths work; it does not imply all questions were answered or answered
+correctly. Full correctness, faithfulness and calibrated judging remain later
+human-reviewed evaluation work. Historical all-finished flags are unchanged.

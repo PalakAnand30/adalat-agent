@@ -13,7 +13,7 @@ from adalat_agent.models.budget import (
     prompt_token_upper_bound,
 )
 from adalat_agent.models.cache import ResponseCache
-from adalat_agent.models.client import HTTPModelClient, ModelError
+from adalat_agent.models.client import HTTPModelClient, ModelError, json_messages
 from adalat_agent.schemas import Message
 from adalat_agent.tools.schemas import tool_definitions
 
@@ -22,7 +22,17 @@ def make_client(
     tmp_path, monkeypatch, backend="groq", *, missing_usage=False, protocol="native", cap=10
 ):
     config = getattr(load_configs().models, "large" if backend == "groq" else "small")
-    config = config.model_copy(update={"tool_protocol": protocol, "revision": None})
+    config = config.model_copy(
+        update={
+            "tool_protocol": protocol,
+            "revision": None,
+            **(
+                {"input_usd_per_million_tokens": 0.8, "output_usd_per_million_tokens": 4.0}
+                if backend == "groq"
+                else {}
+            ),
+        }
+    )
     requests = []
     monkeypatch.setenv("GROQ_API_KEY", "test-secret-not-for-cache")
     state = {"digest": "sha256:original"}
@@ -109,6 +119,7 @@ def test_wire_usage_cache_and_identity(tmp_path, monkeypatch, backend):
     assert "test-secret-not-for-cache" not in next(tmp_path.glob("*.json")).read_text()
     if backend == "groq":
         assert json.loads(requests[-1].content)["parallel_tool_calls"] is False
+        assert json.loads(requests[-1].content)["tool_choice"] == "required"
         assert result.charged_cost_usd == pytest.approx((100 * 0.8 + 20 * 4) / 1e6)
         assert result.fingerprint == "test-fp"
     else:
@@ -121,7 +132,8 @@ def test_missing_usage_is_never_reported_as_zero(tmp_path, monkeypatch, backend)
     client, ledger, _, _ = make_client(tmp_path, monkeypatch, backend, missing_usage=True)
     with pytest.raises(ModelError, match="measured token-usage"):
         complete(client)
-    assert not list(tmp_path.glob("*.json")) and ledger.known_charges == 0
+    assert all(p.name.startswith("error-") for p in tmp_path.glob("*.json"))
+    assert ledger.known_charges == 0
     if backend == "groq":
         assert ledger.uncertain_liability > 0
 
@@ -168,7 +180,8 @@ def test_json_protocol_request(tmp_path, monkeypatch, backend):
     body = json.loads(requests[-1].content)
     assert "tools" not in body
     assert (
-        body.get("response_format") == {"type": "json_object"}
+        body["response_format"]["type"] == "json_schema"
+        and body["response_format"]["json_schema"]["strict"] is True
         if backend == "groq"
         else len(body["format"]["anyOf"]) == 5
     )
@@ -176,6 +189,7 @@ def test_json_protocol_request(tmp_path, monkeypatch, backend):
 
 def test_native_finish_uses_one_tool_when_provider_validation_is_disabled(tmp_path, monkeypatch):
     client, _, requests, _ = make_client(tmp_path, monkeypatch)
+    client.config.request_options["disable_tool_validation"] = True
     client.complete(
         [Message(role="user", content="Question")],
         tool_definitions(finish_only=True),
@@ -197,6 +211,19 @@ def test_missing_credentials_no_http_call(tmp_path, monkeypatch):
     assert not requests
 
 
+def test_json_transport_keeps_prior_actions_as_data_not_native_messages():
+    messages = [
+        Message(role="system", content="Generate JSON"),
+        Message(role="user", content="Question"),
+        Message(role="assistant", content='{"name":"lookup_case","arguments":{}}'),
+        Message(role="user", content="Action result for lookup_case: matches"),
+    ]
+    wire = json_messages(messages)
+    assert [m["role"] for m in wire] == ["system", "user"]
+    transcript = json.loads(wire[1]["content"].split("\n", 1)[1])["transcript"]
+    assert transcript == [m.model_dump() for m in messages[1:]]
+
+
 def test_only_rate_rejections_retry_with_bounded_wait(tmp_path, monkeypatch):
     client, ledger, _, _ = make_client(tmp_path, monkeypatch)
     client.prepare()
@@ -212,7 +239,7 @@ def test_only_rate_rejections_retry_with_bounded_wait(tmp_path, monkeypatch):
 
     client.http = httpx.Client(transport=httpx.MockTransport(respond))
     result = complete(client)
-    assert waits == [2.0, 2.0] and len(requests) == 3
+    assert waits == [3.0, 3.0] and len(requests) == 3
     assert [e["http_status"] for e in result.transport_events] == [429, 429, 200]
     assert ledger.known_charges == result.charged_cost_usd and ledger.uncertain_liability == 0
 
@@ -234,7 +261,10 @@ def test_failed_inference_accounting(tmp_path, monkeypatch, status):
     assert len(requests) == (3 if status == 429 else 1)
     assert error.value.transport_events[-1]["http_status"] == status
     assert (ledger.uncertain_liability > 0) == (status != 429)
-    assert ledger.known_charges == 0 and not list(tmp_path.glob("*.json"))
+    assert ledger.known_charges == 0
+    assert all(p.name.startswith("error-") for p in tmp_path.glob("*.json"))
+    archived = tmp_path / (error.value.transport_events[-1]["error_cache_key"] + ".json")
+    assert archived.exists() and "test-secret-not-for-cache" not in archived.read_text()
 
 
 def test_prompt_admission_reuses_only_an_unchanged_measured_prefix():

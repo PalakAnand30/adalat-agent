@@ -59,13 +59,14 @@ The setup command validates configuration structure and constraints; it does
 not check model access, enforce a runtime spend cap, or freeze a test set.
 Those behaviors belong to the corresponding implementation phases.
 
-The API model is Groq's preview
-[`qwen/qwen3.8-27b`](https://console.groq.com/docs/model/qwen/qwen3.8-27b),
+The API model is Groq's
+[`openai/gpt-oss-120b`](https://console.groq.com/docs/model/openai/gpt-oss-120b),
 available in the configured account. Rates and context limits are recorded in
 `configs/models.yaml`. The local model is Ollama's
 [`llama3.1:8b`](https://ollama.com/library/llama3.1:8b), with its installed
 digest pinned in config. New machines need a separate installation.
-This comparison changes model family as well as size. Groq's
+This comparison changes model family, architecture, quantization and reasoning
+settings as well as total model size. Groq's
 alias has no immutable weight revision; runs retain identity metadata,
 fingerprints when supplied, and cached responses. Local runs pin an Ollama digest.
 Copy `.env.example` to the ignored `.env` and populate `GROQ_API_KEY` there.
@@ -269,20 +270,22 @@ inline IDs. This validates provenance, not whether every claim is supported.
 Each streak of malformed actions receives one correction opportunity. Step, token, context,
 and spend guards end episodes with a recorded finish, including abstention
 when needed. Native tool calling is the default; strict JSON envelopes are an
-explicit configurable fallback. Local inference uses schema-constrained JSON
-after native protocol failures; the API model uses native tools, so decoding
-protocol is another comparison limitation. Python validators still enforce
-the same tool contracts and paragraph visibility for both models. Baselines make one model call, with one hybrid
+explicit configurable fallback. Both selected backends use schema-constrained
+JSON after native protocol failures. JSON history is supplied as transcript
+data; the API envelope adds an `action` wrapper to meet its schema requirements.
+Python validators enforce the same tool contracts and paragraph visibility.
+Parsed provider reasoning stays in the ignored raw cache and is excluded from
+normalized traces and the UI. Baselines make one model call, with one hybrid
 retrieval supplying S2's full paragraph context.
 
 <!-- BEGIN GENERATED AGENT SMOKE -->
-| System | Scripted fixture episodes | Live episodes | Live statuses |
-| --- | ---: | ---: | --- |
-| S1 | 3 | 3 | finished: 3 |
-| S2 | 3 | 3 | finished: 3 |
-| S3 | 3 | 3 | validation_error: 3 |
-| S4 | 3 | 3 | budget_exhausted: 1, model_error: 1, validation_error: 1 |
-| S5 | 3 | 3 | budget_exhausted: 1, model_error: 2 |
+| System | Scripted fixture episodes | Live episodes | Abstentions | Live statuses |
+| --- | ---: | ---: | ---: | --- |
+| S1 | 3 | not run | not run | not run |
+| S2 | 3 | not run | not run | not run |
+| S3 | 3 | not run | not run | not run |
+| S4 | 3 | 3 | 3 | model_error: 3 |
+| S5 | 3 | not run | not run | not run |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

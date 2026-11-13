@@ -105,7 +105,11 @@ def main(argv: list[str] | None = None) -> int:
                 use_cache=not args.no_cache,
             )
             print(f"Smoke run: {result['status']}. Completion does not score answer correctness.")
-            return 0 if result["checks_passed"] else 1
+            print(
+                f"Plumbing contracts passed: {result['contracts_passed']}. "
+                f"All episodes finished without guard exits: {result['checks_passed']}."
+            )
+            return 0 if result["contracts_passed"] else 1
         if args.command == "report-agent":
             from adalat_agent.reporting.agent import report_agent
 

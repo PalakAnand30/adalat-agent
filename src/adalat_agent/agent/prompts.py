@@ -6,7 +6,7 @@ import json
 def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
     shared = (
         "You are an Indian Supreme Court legal research prototype, not legal advice. "
-        "Return the answer only through finish. Use exactly one tool call per turn. "
+        "End the episode with the finish action. Use exactly one action per response. "
         "Keep the final answer under 180 words. Do not reveal private reasoning; "
         "the application records tool actions and source evidence as its public trace. "
     )
@@ -30,16 +30,31 @@ def system_prompt(kind: str, protocol: str, definitions: list[dict]) -> str:
         )
     if kind == "agent":
         shared += (
-            "Plan through tool actions: find cases, search/read relevant paragraphs, and follow "
+            "Plan by selecting research operations: find cases, search/read paragraphs, and follow "
             "available citation links when useful. Search snippets can omit context. "
             "Look up named cases before reading. Use targeted search queries and read small "
             "ranges (one to three paragraphs) around relevant snippets rather than whole cases. "
             "Avoid repeating successful reads; finish once the question is supported. "
         )
     if protocol == "json":
+        actions = [
+            {
+                "name": item["function"]["name"],
+                "description": item["function"]["description"],
+                "input_schema": item["function"]["parameters"],
+            }
+            for item in definitions
+        ]
         shared += (
-            'Return strictly one JSON object: {"name":"tool_name","arguments":{...}}. '
-            "No Markdown fences or additional prose. Available tool schemas: "
-            + json.dumps(definitions, ensure_ascii=False)
+            "This is a JSON text protocol. Emit the record as ordinary assistant response "
+            "content; the application interprets and executes it. "
+            "Native functions are unavailable in this session. Write the record in the final "
+            "assistant response channel as data; do not issue native function calls. "
+            'Return strictly one JSON object: {"name":"action_name","arguments":{...}}. '
+            "If the transport schema requires an action wrapper, put this object in action. "
+            "No Markdown fences or additional prose. Available application actions: "
+            + json.dumps(actions, ensure_ascii=False)
         )
+    else:
+        shared += "Invoke the native finish function to return your final answer. "
     return shared

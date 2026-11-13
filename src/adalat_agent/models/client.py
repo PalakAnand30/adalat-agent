@@ -11,6 +11,7 @@ import httpx
 from dotenv import load_dotenv
 
 from adalat_agent.config import ModelConfig
+from adalat_agent.data.io import json_text
 from adalat_agent.models.budget import (
     BudgetExceeded,
     CostLedger,
@@ -19,7 +20,7 @@ from adalat_agent.models.budget import (
 )
 from adalat_agent.models.cache import ResponseCache
 from adalat_agent.schemas import Message, ModelResponse, TokenUsage, ToolCall
-from adalat_agent.tools.schemas import action_schema
+from adalat_agent.tools.schemas import action_schema, strict_action_schema
 
 
 class ModelError(ValueError):
@@ -106,6 +107,23 @@ def ollama_messages(messages: list[Message]) -> list[dict]:
             value["tool_name"] = message.tool_name
         result.append(value)
     return result
+
+
+def json_messages(messages: list[Message]) -> list[dict]:
+    """JSON planning is a record-generation task, not a native tool session.
+
+    Keep the research transcript as data in one user message. In particular,
+    historical JSON actions must not become native assistant/tool messages.
+    """
+    system = [m for m in messages if m.role == "system"]
+    history = [m.model_dump() for m in messages if m.role != "system"]
+    return [{"role": "system", "content": m.content} for m in system] + [
+        {
+            "role": "user",
+            "content": "Research transcript as data. Generate the next JSON record:\n"
+            + json_text({"transcript": history}),
+        }
+    ]
 
 
 class HTTPModelClient:
@@ -215,7 +233,11 @@ class HTTPModelClient:
         if self.config.backend == "groq":
             body = {
                 "model": self.config.model_id,
-                "messages": groq_messages(messages),
+                "messages": (
+                    groq_messages(messages)
+                    if self.config.tool_protocol == "native"
+                    else json_messages(messages)
+                ),
                 "max_tokens": max_output_tokens,
                 "temperature": temperature,
                 "seed": seed,
@@ -231,14 +253,26 @@ class HTTPModelClient:
                         else {"type": "function", "function": {"name": "finish"}}
                     )
                     if force_finish
-                    else "auto"
+                    else "required"
                 )
             else:
-                body["response_format"] = {"type": "json_object"}
+                body["tool_choice"] = "none"
+                body["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "research_action",
+                        "strict": True,
+                        "schema": strict_action_schema(tools),
+                    },
+                }
             return "/chat/completions", body
         body = {
             "model": self.config.model_id,
-            "messages": ollama_messages(messages),
+            "messages": (
+                ollama_messages(messages)
+                if self.config.tool_protocol == "native"
+                else json_messages(messages)
+            ),
             "stream": False,
             "options": {
                 "num_predict": max_output_tokens,
@@ -328,7 +362,9 @@ class HTTPModelClient:
                 # Very large/invalid Retry-After values remain explicit errors.
                 if not 0 <= delay <= 60:
                     break
-                event["retry_wait_seconds"] = max(1.0, delay)
+                # Integer Retry-After values can round below the actual refill
+                # time. A small cushion avoids spending the final attempt early.
+                event["retry_wait_seconds"] = min(60.0, max(1.0, delay + 1.0))
                 sleep(event["retry_wait_seconds"])
         except httpx.HTTPError as exc:
             self.ledger.failed(reservation, definitely_rejected=False)
@@ -339,6 +375,13 @@ class HTTPModelClient:
         if raw_response.status_code != 200:
             self.ledger.failed(
                 reservation, definitely_rejected=raw_response.status_code in (401, 403, 404, 429)
+            )
+            try:
+                error_body = raw_response.json()
+            except ValueError:
+                error_body = raw_response.text
+            transport_events[-1]["error_cache_key"] = self.cache.put_error(
+                cache_identity, body, raw_response.status_code, error_body
             )
             # Error bodies can contain rejected generations. Record the bounded
             # provider code for diagnosis while keeping their full text out of logs.
@@ -358,6 +401,13 @@ class HTTPModelClient:
             message, usage, model_id, fingerprint = self._normalize(raw)
         except (ValueError, KeyError, TypeError, IndexError) as exc:
             self.ledger.failed(reservation, definitely_rejected=False)
+            try:
+                malformed = raw_response.json()
+            except ValueError:
+                malformed = raw_response.text
+            transport_events[-1]["error_cache_key"] = self.cache.put_error(
+                cache_identity, body, raw_response.status_code, malformed
+            )
             raise ModelError(
                 "Model response lacked valid tool/message or measured token-usage fields",
                 transport_events=transport_events,
