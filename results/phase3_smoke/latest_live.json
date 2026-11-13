@@ -1,5 +1,5 @@
 {
-  "manifest_path": "results/phase3_smoke/live/20261113T174035403965Z/manifest.json",
+  "manifest_path": "results/phase3_smoke/live/20261113T183147768842Z/manifest.json",
   "mode": "live",
-  "predictions_path": "results/phase3_smoke/live/20261113T174035403965Z/predictions.jsonl"
+  "predictions_path": "results/phase3_smoke/live/20261113T183147768842Z/predictions.jsonl"
 }

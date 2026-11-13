@@ -12,6 +12,11 @@ baselines, and a minimal Gradio demo are implemented. The smoke checks below
 track backend validation separately from the future human-reviewed answer
 evaluation. Neither human checkpoint has been completed.
 
+The current live smoke check does not pass: Groq still sometimes rejects
+generated actions with `tool_use_failed`, and those failed responses lack
+complete token usage. The second API credential works; it does not resolve
+this protocol failure. Keep Phase 3 validation open before starting Phase 4.
+
 ## Development setup
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), clone
@@ -285,11 +290,11 @@ retrieval supplying S2's full paragraph context.
 <!-- BEGIN GENERATED AGENT SMOKE -->
 | System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |
 | --- | ---: | ---: | ---: | ---: | --- |
-| S1 | 3 | not run | not run | not run | not run |
-| S2 | 3 | not run | not run | not run | not run |
-| S3 | 3 | not run | not run | not run | not run |
-| S4 | 3 | 3 | 3 | 0 | model_error: 3 |
-| S5 | 3 | 3 | 3 | 1 | model_error: 2, validation_error: 1 |
+| S1 | 3 | 3 | 3 | 0 | finished: 3 |
+| S2 | 3 | 3 | 2 | 0 | finished: 3 |
+| S3 | 3 | 3 | 2 | 2 | budget_exhausted: 1, finished: 1, validation_error: 1 |
+| S4 | 3 | 3 | 2 | 2 | finished: 1, model_error: 2 |
+| S5 | 3 | 3 | 1 | 1 | finished: 2, model_error: 1 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

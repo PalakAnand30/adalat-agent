@@ -480,3 +480,17 @@ Select that variable explicitly in config and the safe example; never store its
 value in artifacts. Metadata checks and the resumed cached diagnostic succeeded.
 Keep both public-rate cost controls and all failed attempts. The actual answers
 remain unverified and must not be reported as correct without later evaluation.
+
+## 2026-11-13 — Preserve the failed all-system validation gate
+
+The committed agent-v4 configuration ran every system on all provisional dev
+questions with the second credential. The immutable run is
+`results/phase3_smoke/live/20261113T183147768842Z/`. Local validation and token
+guards executed, and each system produced a normal model finish, but Groq also
+returned `tool_use_failed` for generated native calls despite the JSON-only
+request. Those errors provide no complete usage accounting. Preserve the
+failed plumbing gate and incomplete cost labels; do not weaken the check or
+substitute successful diagnostic episodes into the main run. Implementation
+and offline tests are complete, but Phase 3 live validation remains open.
+Resolve API protocol reliability on these provisional dev items before moving
+to question generation or reporting any answer-quality results.
