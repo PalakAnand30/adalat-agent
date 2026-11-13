@@ -11,7 +11,7 @@ testset:
   dev_size: 20
   test_size: 60
   generation:
-    prompt_version: testset-v1
+    prompt_version: testset-v2
     candidates_per_seed: 2
     draft_multiplier: 2
     max_seeds_per_batch: 2

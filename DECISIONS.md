@@ -658,3 +658,22 @@ support/absence confirmation, and enough items in every split/type. Flagged rows
 require an edit decision with explanatory notes. Only the completed human CSV
 can produce balanced verified splits and freeze their hashes. Stop after export
 at checkpoint 1; do not run the importer or evaluation on Palak's behalf.
+
+## 2026-11-13 — Reject incomplete candidate batches in the dev pilot
+
+The first dev-only pilot returned one question per seed despite the instruction
+to return two. The pipeline rejected the entire batch and accepted no drafts;
+the raw response and measured usage remain cached and traced in the private
+generation run. Add exact output-array bounds and restrict seed IDs in the
+transport schema, while retaining per-seed count validation in Python. Include
+explicit total and per-seed counts in input. Prompt testset-v2 also requires
+each question to need both distinct answer points. This change uses dev pilot
+sources only; no proposed test questions were generated or inspected.
+
+Use neutral seed IDs so the model does not see the proposed split. Where the
+full source contexts and candidate points fit the same conservative input cap,
+screen a draft batch together in a fresh critic request; otherwise fall back
+to source-by-source or individual checks. Never omit retrieved counter-evidence
+IDs to make a request fit: narrow labelled evidence windows instead, retaining
+the full paragraphs in the human export. Checker output counts and allowed
+candidate IDs are also constrained, then validated independently in Python.

@@ -236,7 +236,7 @@ class ModelsConfig(Config):
 
 
 class GenerationConfig(Config):
-    prompt_version: str = "testset-v1"
+    prompt_version: str = "testset-v2"
     candidates_per_seed: Literal[2] = 2
     draft_multiplier: Literal[2] = 2
     max_seeds_per_batch: int = Field(default=2, ge=1, le=2)

@@ -59,3 +59,17 @@ def strict_schema(model) -> dict:
 
     visit(schema)
     return schema
+
+
+def draft_schema(seeds):
+    schema = strict_schema(DraftBatch)
+    schema["properties"]["candidates"].update(minItems=2 * len(seeds), maxItems=2 * len(seeds))
+    schema["$defs"]["Draft"]["properties"]["seed_id"]["enum"] = [s["id"] for s in seeds]
+    return schema
+
+
+def check_schema(identifiers):
+    schema = strict_schema(CheckBatch)
+    schema["properties"]["checks"].update(minItems=len(identifiers), maxItems=len(identifiers))
+    schema["$defs"]["SupportCheck"]["properties"]["id"]["enum"] = sorted(identifiers)
+    return schema

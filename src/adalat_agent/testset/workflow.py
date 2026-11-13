@@ -16,7 +16,7 @@ from adalat_agent.retrieval.provenance import content_hash, runtime_provenance
 from adalat_agent.retrieval.schemas import SearchQuery
 from adalat_agent.tools.runtime import CorpusTools
 
-from .contracts import CheckBatch, DraftBatch, strict_schema
+from .contracts import CheckBatch, DraftBatch, check_schema, draft_schema
 from .prompts import check_messages, draft_messages
 from .review import export_review
 from .sampling import deterministic_flags, excerpt, make_plan, plan_stats, words
@@ -75,7 +75,31 @@ class GenerationStopped(ValueError):
     pass
 
 
-def generate(root, config, *, confirm=False, env_file=None, resume=None, max_calls=None):
+def screening_records(batch, candidates, retrieved):
+    originals = {r["id"]: r for r in candidates}
+    if {r.id for r in batch.checks} != set(originals) or len(batch.checks) != len(originals):
+        raise GenerationStopped("Checker IDs do not match candidates")
+    records = []
+    for check in batch.checks:
+        row = originals[check.id]
+        flags = []
+        if len(check.points_supported) != len(row["gold_answer_points"]) or not all(
+            check.points_supported
+        ):
+            flags.append("unsupported_answer_points")
+        if not check.question_matches_evidence:
+            flags.append("question_evidence_mismatch")
+        if check.counter_evidence_found:
+            flags.append("unanswerable_counter_evidence")
+        records.append(
+            {**check.model_dump(), "flags": flags, "retrieval": retrieved.get(check.id, [])}
+        )
+    return records
+
+
+def generate(
+    root, config, *, confirm=False, env_file=None, resume=None, max_calls=None, use_cache=True
+):
     if (root / config.eval.checkpoints.testset_review).exists():
         raise ValueError(
             "Completed human review exists. Use import-testset-review; do not regenerate."
@@ -192,7 +216,10 @@ def generate(root, config, *, confirm=False, env_file=None, resume=None, max_cal
         ledger.known_charges = run["known_charges_usd"]
         ledger.uncertain_liability = run["uncertain_cost_liability_usd"]
         client = HTTPModelClient(
-            config.models.large, ResponseCache(root / config.models.cache_dir), ledger
+            config.models.large,
+            ResponseCache(root / config.models.cache_dir),
+            ledger,
+            use_cache=use_cache,
         )
         run["model_identity"] = client.prepare()
         candidates = read_jsonl(private / "candidates.jsonl")
@@ -281,7 +308,7 @@ def generate(root, config, *, confirm=False, env_file=None, resume=None, max_cal
                             "draft",
                             [s["id"] for s in pending],
                             draft_messages(pending),
-                            strict_schema(DraftBatch),
+                            draft_schema(pending),
                             gen.draft_output_tokens,
                         )
                     )
@@ -302,6 +329,29 @@ def generate(root, config, *, confirm=False, env_file=None, resume=None, max_cal
                         row["deterministic_flags"] = deterministic_flags(item, seed, corpus, prior)
                         append(private / "candidates.jsonl", row)
                         candidates.append(row)
+                combined = [
+                    r
+                    for r in candidates
+                    if r["seed_id"] in {s["id"] for s in group} and r["id"] not in checked
+                ]
+                if len(group) > 1 and combined and group[0]["type"] != "unanswerable":
+                    messages = check_messages(
+                        group, combined, [], max(d.metadata.year for d in corpus.documents.values())
+                    )
+                    if client.prompt_bound(messages, []) <= limit:
+                        ids = {r["id"] for r in combined}
+                        batch = CheckBatch.model_validate(
+                            call(
+                                "check",
+                                sorted(ids),
+                                messages,
+                                check_schema(ids),
+                                gen.check_output_tokens,
+                            )
+                        )
+                        for record in screening_records(batch, combined, {}):
+                            append(private / "checks.jsonl", record)
+                            checked[record["id"]] = record
                 for seed in group:
                     rows = [
                         r
@@ -378,7 +428,7 @@ def generate(root, config, *, confirm=False, env_file=None, resume=None, max_cal
                                 "check",
                                 sorted(ids),
                                 messages,
-                                strict_schema(CheckBatch),
+                                check_schema(ids),
                                 gen.check_output_tokens,
                             )
                         )
@@ -410,12 +460,13 @@ def generate(root, config, *, confirm=False, env_file=None, resume=None, max_cal
                 raise GenerationStopped("Candidate/check totals incomplete; no human gate opened")
             run["status"] = "awaiting_human_review"
         except (GenerationStopped, ValueError, KeyboardInterrupt) as exc:
-            run.update(
-                status="partial",
-                pause_reason=str(exc)
-                if not isinstance(exc, KeyboardInterrupt)
-                else "Interrupted; resume same run",
-            )
+            reason = "Invalid generation/checking output; see private trace"
+            if isinstance(exc, GenerationStopped):
+                reason = str(exc)
+            elif isinstance(exc, KeyboardInterrupt):
+                reason = "Interrupted; resume same run"
+            # Pydantic errors can include draft text: keep them out of public manifests.
+            run.update(status="partial", pause_reason=reason, pause_error_type=type(exc).__name__)
         finally:
             run.update(
                 known_charges_usd=ledger.known_charges,
@@ -454,11 +505,12 @@ def generate(root, config, *, confirm=False, env_file=None, resume=None, max_cal
                     )
                 )
                 write_json(manifest_path, run)
-        print(
-            f"Run {run['run_id']}: {run['status']}. "
-            "STOP: complete review/testset_review_done.csv before freezing or evaluation.",
-            flush=True,
+        instruction = (
+            "STOP: complete review/testset_review_done.csv before freezing or evaluation."
+            if run["status"] == "awaiting_human_review"
+            else f"Generation paused: {run.get('pause_reason')}. Review is incomplete."
         )
+        print(f"Run {run['run_id']}: {run['status']}. {instruction}", flush=True)
         return run
     finally:
         close_resources({"large": client} if client is not None else {}, corpus)

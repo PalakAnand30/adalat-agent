@@ -4,8 +4,6 @@ import random
 import re
 from collections import Counter
 
-from adalat_agent.data.io import json_text
-
 TYPES = ("single_document_fact", "multi_document_comparison", "citation_tracing", "unanswerable")
 STOP = set("the a an and or of to in for on is was were that this with by as be it from at".split())
 THEMES = {
@@ -139,7 +137,7 @@ def make_plan(corpus, config, smoke_doc_ids=None):
                     }
                 result.append(
                     {
-                        "id": f"{split}-{kind}-{number + 1:02d}",
+                        "id": f"seed-{len(result) + 1:03d}-{kind}",
                         "type": kind,
                         "split": split,
                         "source_doc_ids": source_ids,
@@ -219,4 +217,4 @@ def plan_stats(plan):
 
 def seed_payload(seeds):
     # Keep model input separate from the hidden intended split.
-    return json_text([{k: v for k, v in s.items() if k != "split"} for s in seeds])
+    return [{k: v for k, v in s.items() if k != "split"} for s in seeds]

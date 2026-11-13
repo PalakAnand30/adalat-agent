@@ -10,7 +10,7 @@ from adalat_agent.config import load_configs
 from adalat_agent.data.io import json_text, sha256_file, write_json
 from adalat_agent.data.schemas import Document, Paragraph
 from adalat_agent.schemas import ModelResponse, TokenUsage
-from adalat_agent.testset.contracts import Draft
+from adalat_agent.testset.contracts import Draft, check_schema, draft_schema
 from adalat_agent.testset.review import FIELDS, import_review, read_rows
 from adalat_agent.testset.sampling import deterministic_flags, make_plan
 from adalat_agent.testset.workflow import generate
@@ -98,7 +98,7 @@ def generation(tmp_path, metadata, monkeypatch):
     )
 
     class Client:
-        def __init__(self, model, cache, ledger):
+        def __init__(self, model, cache, ledger, **kwargs):
             self.config, self.ledger = model, ledger
 
         def prepare(self):
@@ -111,9 +111,9 @@ def generation(tmp_path, metadata, monkeypatch):
 
         def complete_structured(self, messages, schema, **kwargs):
             payload = json.loads(messages[-1].content)
-            if isinstance(payload, list):
+            if "seeds" in payload:
                 rows = []
-                for seed in payload:
+                for seed in payload["seeds"]:
                     answerable = seed["type"] != "unanswerable"
                     context = seed["context"]
                     for index in (1, 2):
@@ -211,6 +211,19 @@ def test_sampling_is_fixed_and_source_disjoint(generation):
         for seed in first
         for p in seed["context"]
     )
+
+
+def test_transport_schema_requires_complete_batches():
+    schema = draft_schema([{"id": "source-a"}, {"id": "source-b"}])
+    array = schema["properties"]["candidates"]
+    assert array["minItems"] == array["maxItems"] == 4
+    assert schema["$defs"]["Draft"]["properties"]["seed_id"]["enum"] == ["source-a", "source-b"]
+    checker = check_schema({"candidate-a", "candidate-b"})
+    assert checker["properties"]["checks"]["minItems"] == 2
+    assert checker["$defs"]["SupportCheck"]["properties"]["id"]["enum"] == [
+        "candidate-a",
+        "candidate-b",
+    ]
 
 
 def test_resume_preserves_review_edits_and_never_auto_verifies(generation):

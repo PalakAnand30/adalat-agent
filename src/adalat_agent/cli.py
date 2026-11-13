@@ -90,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     draft.add_argument("--confirm", action="store_true")
     draft.add_argument("--resume", help="Resume a saved generation run ID")
     draft.add_argument(
+        "--no-cache", action="store_true", help="Retry pending calls without cached responses"
+    )
+    draft.add_argument(
         "--max-calls", type=int, help="Stop after this many logical calls in this session"
     )
     reviewed = commands.add_parser(
@@ -112,6 +115,7 @@ def main(argv: list[str] | None = None) -> int:
                 env_file=args.env_file,
                 resume=args.resume,
                 max_calls=args.max_calls,
+                use_cache=not args.no_cache,
             )
             return 0 if result["status"] in ("awaiting_human_review", "not run") else 2
         if args.command == "import-testset-review":
