@@ -1,5 +1,5 @@
 {
-  "manifest_path": "results/phase3_smoke/fixture/20261113T181727856482Z/manifest.json",
+  "manifest_path": "results/phase3_smoke/fixture/20261113T203805549501Z/manifest.json",
   "mode": "fixture",
-  "predictions_path": "results/phase3_smoke/fixture/20261113T181727856482Z/predictions.jsonl"
+  "predictions_path": "results/phase3_smoke/fixture/20261113T203805549501Z/predictions.jsonl"
 }

@@ -1,22 +1,22 @@
 # Catalogue and public rates checked on 2026-11-13; inference readiness is tested separately.
 large:
   backend: groq
-  model_id: openai/gpt-oss-120b
+  model_id: qwen/qwen3.8-27b
   base_url: https://api.groq.com/openai/v1
   api_key_env: GROQ_API_KEY2
   revision: null  # Provider alias; record returned identity/fingerprint per run.
-  input_usd_per_million_tokens: 0.15
-  output_usd_per_million_tokens: 0.60
-  pricing_source: https://console.groq.com/docs/model/openai/gpt-oss-120b
+  input_usd_per_million_tokens: 0.80
+  output_usd_per_million_tokens: 4.00
+  pricing_source: https://console.groq.com/docs/model/qwen/qwen3.8-27b
   # Standard rates; reported list-price estimates omit provider prefix-cache discounts.
   availability: catalogue_verified
-  tool_protocol: native
+  tool_protocol: json
   context_window: 131072
+  max_input_tokens: 7000  # Account ITPM request limit; conservative admission stops before POST.
   request_timeout_seconds: 120
   request_options:
-    reasoning_effort: low
-    disable_tool_validation: true  # Local allowlist remains enforced; provider still checks arguments.
-    # GPT-OSS does not support reasoning_format. Normalization omits reasoning.
+    reasoning_effort: none
+    reasoning_format: hidden
 small:
   backend: ollama
   model_id: llama3.1:8b

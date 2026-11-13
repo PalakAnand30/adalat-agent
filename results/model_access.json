@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-11-13T18:00:23.081022+00:00",
+  "checked_at": "2026-11-13T20:39:29.632085+00:00",
   "inference_calls": 0,
   "models": {
     "large": {
       "identity": {
         "backend": "groq",
         "base_url": "https://api.groq.com/openai/v1",
-        "catalogue_created": 1754408224,
-        "model_id": "openai/gpt-oss-120b",
+        "catalogue_created": 1786984846,
+        "model_id": "qwen/qwen3.8-27b",
         "revision": null,
         "tool_protocol": "json"
       },

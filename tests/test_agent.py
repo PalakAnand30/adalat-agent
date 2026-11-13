@@ -291,6 +291,16 @@ def run_episode(tmp_path, project, corpus, client, **kwargs):
     return Episode("task", "S4", "Why bail?", client, corpus, project.agent, trace, **kwargs).run()
 
 
+def test_per_request_input_guard_finishes_before_model_call(tmp_path, project, corpus):
+    client = Scripted(project.models.large.model_copy(update={"max_input_tokens": 1}), [])
+    client.config.max_input_tokens = 1  # Exercise the guard, beyond fixture-only account bypass.
+    prediction = run_episode(tmp_path, project, corpus, client)
+    assert prediction.status == "budget_exhausted" and prediction.final.abstain
+    assert prediction.model_calls == 0 and client.requests == []
+    assert prediction.usage_complete and prediction.forced_finish
+    assert "Per-request input budget" in prediction.final.abstain_reason
+
+
 @pytest.mark.parametrize("protocol", ["native", "json"])
 def test_loop_reads_and_finishes_with_visible_citations(tmp_path, project, corpus, protocol):
     calls = [

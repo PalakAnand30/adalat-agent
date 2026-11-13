@@ -146,6 +146,15 @@ def test_cost_cap_blocks_inference_before_post(tmp_path, monkeypatch):
     assert all(request.method == "GET" for request in requests)
 
 
+def test_per_request_input_limit_blocks_before_inference_or_cost_reservation(tmp_path, monkeypatch):
+    client, ledger, requests, _ = make_client(tmp_path, monkeypatch)
+    client.config.max_input_tokens = 1
+    with pytest.raises(ModelError, match="per-request input limit"):
+        complete(client)
+    assert all(request.method == "GET" for request in requests)
+    assert ledger.known_charges == ledger.uncertain_liability == 0
+
+
 def test_unexpected_provider_usage_is_retained_even_when_budget_guard_stops(tmp_path, monkeypatch):
     client, ledger, _, _ = make_client(tmp_path, monkeypatch)
     client.prepare()

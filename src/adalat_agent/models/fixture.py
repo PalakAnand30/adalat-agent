@@ -21,12 +21,16 @@ class FixtureClient:
                 "model_id": f"fixture-{role}",
                 "input_usd_per_million_tokens": 0.0,
                 "output_usd_per_million_tokens": 0.0,
+                # Scripted Python actions make no provider requests. Account
+                # admission limits are tested with HTTP mocks and guard tests.
+                "max_input_tokens": None,
             }
         )
         self.identity = {
             "backend": "fixture",
             "model_id": self.config.model_id,
             "revision": "scripted-contract-v1",
+            "account_input_limit_applied": False,
         }
 
     def prepare(self):

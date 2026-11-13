@@ -193,11 +193,14 @@ class ModelConfig(Config):
     ]
     tool_protocol: Literal["native", "json"] = "native"
     context_window: PositiveInt = 16384
+    max_input_tokens: PositiveInt | None = None
     request_timeout_seconds: PositiveInt = 120
     request_options: dict[str, Any] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def check_credentials(self) -> Self:
+        if self.max_input_tokens is not None and self.max_input_tokens > self.context_window:
+            raise ValueError("max_input_tokens must not exceed context_window")
         if self.backend == "groq" and not self.api_key_env:
             raise ValueError("The API backend needs an API-key environment variable name")
         reserved = {

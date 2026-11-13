@@ -338,6 +338,8 @@ class HTTPModelClient:
                 }
             )
         bound = self.prompt_bound(messages, tools)
+        if self.config.max_input_tokens is not None and bound > self.config.max_input_tokens:
+            raise ModelError("Conservative prompt bound exceeds configured per-request input limit")
         if bound + max_output_tokens > self.config.context_window:
             raise ModelError(
                 "Conservative prompt bound exceeds model context; finish or reduce evidence"

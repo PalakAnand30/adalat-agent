@@ -552,3 +552,34 @@ are rejected locally. Keep Ollama's JSON protocol. Prompt agent-v5 makes the
 conditional abstention policy explicit for both backends. Offline tests cover
 empty abstention text, missing reasons, nonempty answered text, and tool-choice
 wire behavior. Require a new complete smoke run before closing the phase.
+
+## 2026-11-13 — Qwen JSON and account input admission
+
+The complete native GPT-OSS run still had provider argument-parsing failures;
+retain `results/phase3_smoke/live/20261113T201532641890Z/`. The account catalogue
+also offers Qwen 3.8 27B. Its JSON diagnostic completed the citation episode;
+the other episodes used valid records before HTTP 413 input-limit rejection.
+Retain that diagnostic at `results/phase3_smoke/live/20261113T203048548715Z/`.
+The rejected request states an account input-token-per-minute limit of 7000,
+despite the model's advertised context window of 131072. Waiting cannot fit an
+oversized single request into that capacity.
+
+Select `qwen/qwen3.8-27b` with strict JSON, reasoning disabled and hidden output.
+Use the verified standard prices of USD 0.80 input and 4.00 output per million
+tokens. This preview alias is mutable; record fingerprints and cache responses.
+Earlier Qwen trials used native calling and different request controls; do not
+discard them or claim a general model-quality ranking. Reference:
+https://console.groq.com/docs/model/qwen/qwen3.8-27b.
+
+Add a configurable `max_input_tokens` independent of the advertised context
+window. Apply 7000 for this API account; reject a conservative admission bound
+above it before inference or cost reservation. The episode records a forced
+budget abstention. Reduce each tool result to 2500 characters for every system
+so initial baseline prompts also fit the conservative bound. Keep cumulative
+tokens, maximum steps and source-visibility checks unchanged. Smaller visible
+contexts and guard abstentions must remain explicit limitations of later
+evaluation. An account upgrade could support larger contexts; none is assumed.
+Scripted fixtures bypass account caps because they make no provider requests;
+their identities disclose this. HTTP mocks and dedicated episode tests verify
+the real input guard, including zero calls and zero uncertain charges on
+rejection. Require the complete all-system check on this committed config.

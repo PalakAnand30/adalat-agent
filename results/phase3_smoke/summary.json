@@ -5,83 +5,40 @@
   "purpose": "provisional dev plumbing check; no answer-quality scoring",
   "systems": {
     "S1": {
-      "abstentions": 1,
-      "cache_hits": 0,
-      "citation_format_warning_episodes": 1,
-      "estimated_new_call_usd": 0.0007012499999999999,
       "fixture_episodes": 3,
-      "input_tokens": 2419,
-      "live_episodes": 3,
-      "live_statuses": {
-        "finished": 3
-      },
-      "mean_latency_seconds": 0.8995293055971464,
-      "output_tokens": 564,
-      "usage_complete": true
+      "live_episodes": 0,
+      "live_statuses": {}
     },
     "S2": {
-      "abstentions": 1,
-      "cache_hits": 0,
-      "citation_format_warning_episodes": 1,
-      "estimated_new_call_usd": 0.00109365,
       "fixture_episodes": 3,
-      "input_tokens": 5075,
-      "live_episodes": 3,
-      "live_statuses": {
-        "finished": 2,
-        "model_error": 1
-      },
-      "mean_latency_seconds": 8.489601000289744,
-      "output_tokens": 554,
-      "usage_complete": false
+      "live_episodes": 0,
+      "live_statuses": {}
     },
     "S3": {
-      "abstentions": 2,
-      "cache_hits": 21,
-      "citation_format_warning_episodes": 2,
-      "estimated_new_call_usd": 0.0,
       "fixture_episodes": 3,
-      "input_tokens": 68378,
-      "live_episodes": 3,
-      "live_statuses": {
-        "budget_exhausted": 1,
-        "finished": 1,
-        "validation_error": 1
-      },
-      "mean_latency_seconds": 0.0326389999439319,
-      "output_tokens": 1332,
-      "usage_complete": true
+      "live_episodes": 0,
+      "live_statuses": {}
     },
     "S4": {
       "abstentions": 2,
-      "cache_hits": 1,
-      "citation_format_warning_episodes": 1,
-      "estimated_new_call_usd": 0.00133155,
+      "cache_hits": 0,
+      "citation_format_warning_episodes": 0,
+      "estimated_new_call_usd": 0.0327592,
       "fixture_episodes": 3,
-      "input_tokens": 9392,
+      "input_tokens": 36244,
       "live_episodes": 3,
       "live_statuses": {
         "finished": 1,
         "model_error": 2
       },
-      "mean_latency_seconds": 35.5143842639712,
-      "output_tokens": 550,
+      "mean_latency_seconds": 84.36156402799922,
+      "output_tokens": 941,
       "usage_complete": false
     },
     "S5": {
-      "abstentions": 3,
-      "cache_hits": 0,
-      "citation_format_warning_episodes": 0,
-      "estimated_new_call_usd": 0.0010305,
       "fixture_episodes": 3,
-      "input_tokens": 5882,
-      "live_episodes": 3,
-      "live_statuses": {
-        "model_error": 3
-      },
-      "mean_latency_seconds": 31.88203355569082,
-      "output_tokens": 247,
-      "usage_complete": false
+      "live_episodes": 0,
+      "live_statuses": {}
     }
   }
 }

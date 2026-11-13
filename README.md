@@ -65,13 +65,13 @@ not check model access, enforce a runtime spend cap, or freeze a test set.
 Those behaviors belong to the corresponding implementation phases.
 
 The API model is Groq's
-[`openai/gpt-oss-120b`](https://console.groq.com/docs/model/openai/gpt-oss-120b),
+[`qwen/qwen3.8-27b`](https://console.groq.com/docs/model/qwen/qwen3.8-27b),
 available in the configured account. Rates and context limits are recorded in
 `configs/models.yaml`. The local model is Ollama's
 [`llama3.1:8b`](https://ollama.com/library/llama3.1:8b), with its installed
 digest pinned in config. New machines need a separate installation.
 This comparison changes model family, architecture, quantization and reasoning
-settings as well as total model size. Groq's
+settings as well as total model size. Qwen is a preview model. Groq's
 alias has no immutable weight revision; runs retain identity metadata,
 fingerprints when supplied, and cached responses. Local runs pin an Ollama digest.
 Copy `.env.example` to the ignored `.env` and populate the configured
@@ -279,24 +279,32 @@ claim support still needs semantic evaluation.
 Each streak of malformed actions receives one correction opportunity. Step, token, context,
 and spend guards end episodes with a recorded finish, including abstention
 when needed. Native tool calling is the default; strict JSON envelopes are an
-explicit configurable fallback. The API uses native calls with automatic tool
-choice and local allowlist checks; Groq still validates argument schemas.
-The local backend uses schema-constrained JSON. JSON uses `operation`/`input` records and
+explicit configurable fallback. Both selected backends use schema-constrained
+JSON. The native adapter also supports automatic tool choice with local
+allowlist checks; Groq still validates argument schemas.
+JSON uses `operation`/`input` records and
 a minimal data transcript; the API adds an `action` wrapper for its schema requirements.
 Python validators enforce the same tool contracts and paragraph visibility.
 An abstention may have empty answer text, but must give a reason and no citations.
-An answered question requires nonempty text. Provider reasoning stays in the ignored raw cache and is excluded from
+An answered question requires nonempty text. Provider reasoning, when returned,
+stays in the ignored raw cache and is excluded from
 normalized traces and the UI. Baselines make one model call, with one hybrid
 retrieval supplying S2's full paragraph context.
+
+The API's configured input cap reflects the account's request limit separately
+from the model's advertised context window. The agent checks its conservative
+prompt bound before requesting inference, recording a budget exit if it is too
+large. Scripted fixtures make no provider requests and bypass account caps;
+offline HTTP and episode tests exercise the actual admission guard.
 
 <!-- BEGIN GENERATED AGENT SMOKE -->
 | System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |
 | --- | ---: | ---: | ---: | ---: | --- |
-| S1 | 3 | 3 | 1 | 1 | finished: 3 |
-| S2 | 3 | 3 | 1 | 1 | finished: 2, model_error: 1 |
-| S3 | 3 | 3 | 2 | 2 | budget_exhausted: 1, finished: 1, validation_error: 1 |
-| S4 | 3 | 3 | 2 | 1 | finished: 1, model_error: 2 |
-| S5 | 3 | 3 | 3 | 0 | model_error: 3 |
+| S1 | 3 | not run | not run | not run | not run |
+| S2 | 3 | not run | not run | not run | not run |
+| S3 | 3 | not run | not run | not run | not run |
+| S4 | 3 | 3 | 2 | 0 | finished: 1, model_error: 2 |
+| S5 | 3 | not run | not run | not run | not run |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

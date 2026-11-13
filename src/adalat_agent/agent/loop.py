@@ -95,6 +95,9 @@ class Episode:
     def allowance(self, messages: list[Message], definitions: list[dict]) -> int:
         remaining = self.config.budgets.max_total_tokens - self.input_tokens - self.output_tokens
         bound = self.prompt_bound(messages, definitions)
+        input_limit = self.client.config.max_input_tokens
+        if input_limit is not None and bound > input_limit:
+            return 0
         headroom = min(remaining, self.client.config.context_window) - bound
         return min(self.config.budgets.max_output_tokens_per_call, max(0, headroom))
 
@@ -210,10 +213,14 @@ class Episode:
                 self.trace.write("budget", {"reason": "last_step", "forced_finish": True})
             allowance = self.allowance(messages, active)
             if allowance < 1:
+                reason = "Token/context budget exhausted before another model request"
+                bound = self.prompt_bound(messages, active)
+                input_limit = self.client.config.max_input_tokens
+                if input_limit is not None and bound > input_limit:
+                    reason = f"Per-request input budget exhausted: bound {bound} > {input_limit}"
+                self.trace.write("budget", {"reason": reason, "forced_finish": True})
                 final, status = (
-                    self.forced_answer(
-                        "Token/context budget exhausted before another model request"
-                    ),
+                    self.forced_answer(reason),
                     "budget_exhausted",
                 )
                 break
