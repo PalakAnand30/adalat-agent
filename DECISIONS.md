@@ -583,3 +583,23 @@ Scripted fixtures bypass account caps because they make no provider requests;
 their identities disclose this. HTTP mocks and dedicated episode tests verify
 the real input guard, including zero calls and zero uncertain charges on
 rejection. Require the complete all-system check on this committed config.
+
+## 2026-11-13 — Fit tool evidence into remaining input space
+
+The guarded Qwen run at `results/phase3_smoke/live/20261113T204317441539Z/`
+completed without provider errors or unknown billing. S5 nevertheless reached
+the input admission guard on every question, so the predeclared plumbing gate
+remains failed. Preserve that result; do not weaken the gate or replace episodes.
+
+A fixed result ceiling does not reserve space for the next model response.
+Adaptively reduce only the new tool excerpt until the next conservative input
+bound fits, leaving additional slack. If even a minimal excerpt cannot fit,
+the existing guard still ends the episode. Near the cap, tell the model input
+space is limited and it should finish with supported evidence or abstain.
+This is an advisory, not a substituted model answer. Preserve the full raw
+result, exact sent content, truncation marker, and next admission bound in the
+trace. Compute citation visibility from the final excerpt. Do not drop or
+rewrite historical evidence or relax source validation. Apply the same policy
+to both agents and the ablation whenever an account input cap is configured.
+Prompt version agent-v6 records the context-policy change. Offline tests check
+that clipping fits the cap and hidden paragraph IDs are not exposed.

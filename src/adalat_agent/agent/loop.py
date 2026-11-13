@@ -82,6 +82,31 @@ class Episode:
             return Message(role="user", content=f"Action result for {call.name}:\n{content}")
         return Message(role="tool", tool_call_id=call.id, tool_name=call.name, content=content)
 
+    def prepare_tool_result(self, messages, call, raw, definitions):
+        """Fit visible evidence before exposing IDs or spending the next request.
+
+        A fixed result ceiling can exceed the remaining input space. Clip only
+        this result, retain its raw trace, and let the model choose a supported
+        finish or abstention. The admission guard still handles exhausted space.
+        """
+        marker = self.config.budgets.truncation_marker
+        size = self.config.budgets.max_tool_result_characters
+        minimum = len(marker) + 101
+        limit = self.client.config.max_input_tokens
+        while True:
+            output = compact_result(raw, size, marker)
+            message = self.result_message(call, output.content)
+            bound = self.prompt_bound(messages + [message], definitions)
+            if limit is not None and bound >= limit - 1500:
+                message.content += (
+                    "\nApplication budget: input space is nearly full. Finish with supported "
+                    "evidence or abstain; additional reading may not fit."
+                )
+                bound = self.prompt_bound(messages + [message], definitions)
+            if limit is None or bound <= limit or size <= minimum:
+                return output, message, bound
+            size = max(minimum, size - max(1, bound - limit + 256))
+
     def record_model(self, response) -> None:
         self.trace.write("model_response", response.model_dump(mode="json"))
         self.input_tokens += response.usage.input_tokens
@@ -340,10 +365,8 @@ class Episode:
                     break
                 self.valid_calls += 1
                 self.consecutive_validation_errors = 0
-                output = compact_result(
-                    result,
-                    self.config.budgets.max_tool_result_characters,
-                    self.config.budgets.truncation_marker,
+                output, message, next_bound = self.prepare_tool_result(
+                    messages, call, result, active
                 )
                 self.exposed.update(output.visible_para_ids)
                 if call.name == "search_judgments":
@@ -355,13 +378,15 @@ class Episode:
                     {
                         "name": call.name,
                         "raw": output.raw,
-                        "sent_content": output.content,
+                        "sent_content": message.content,
                         "truncated": output.truncated,
+                        "source_characters": len(output.content),
+                        "next_input_admission_bound": next_bound,
                         "visible_para_ids": output.visible_para_ids,
                         "latency_seconds": perf_counter() - tool_started,
                     },
                 )
-                messages.append(self.result_message(call, output.content))
+                messages.append(message)
             except ToolValidationError as exc:
                 if not counted:
                     self.tool_calls += max(1, len(calls))

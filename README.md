@@ -12,10 +12,9 @@ baselines, and a minimal Gradio demo are implemented. The smoke checks below
 track backend validation separately from the future human-reviewed answer
 evaluation. Neither human checkpoint has been completed.
 
-The current live smoke check does not pass: Groq still sometimes rejects
-generated actions with `tool_use_failed`, and those failed responses lack
-complete token usage. The second API credential works; it does not resolve
-this protocol failure. Keep Phase 3 validation open before starting Phase 4.
+The latest saved live smoke run has complete usage accounting and no provider
+errors, but S5 hits the input guard on every question. Phase 3 validation remains
+open while result clipping is made responsive to remaining input space.
 
 ## Development setup
 
@@ -294,17 +293,21 @@ retrieval supplying S2's full paragraph context.
 The API's configured input cap reflects the account's request limit separately
 from the model's advertised context window. The agent checks its conservative
 prompt bound before requesting inference, recording a budget exit if it is too
-large. Scripted fixtures make no provider requests and bypass account caps;
+large. Tool results can be clipped further to fit remaining input space, with
+an application budget notice encouraging a supported finish or abstention.
+The full result and exact visible excerpt stay in the trace; only visible
+paragraph IDs become eligible citations.
+Scripted fixtures make no provider requests and bypass account caps;
 offline HTTP and episode tests exercise the actual admission guard.
 
 <!-- BEGIN GENERATED AGENT SMOKE -->
 | System | Fixture episodes | Live episodes | Abstentions | Warnings | Live statuses |
 | --- | ---: | ---: | ---: | ---: | --- |
-| S1 | 3 | not run | not run | not run | not run |
-| S2 | 3 | not run | not run | not run | not run |
-| S3 | 3 | not run | not run | not run | not run |
-| S4 | 3 | 3 | 2 | 0 | finished: 1, model_error: 2 |
-| S5 | 3 | not run | not run | not run | not run |
+| S1 | 3 | 3 | 3 | 0 | finished: 3 |
+| S2 | 3 | 3 | 3 | 0 | finished: 3 |
+| S3 | 3 | 3 | 3 | 0 | budget_exhausted: 2, finished: 1 |
+| S4 | 3 | 3 | 2 | 0 | budget_exhausted: 2, finished: 1 |
+| S5 | 3 | 3 | 3 | 0 | budget_exhausted: 3 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,

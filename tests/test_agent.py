@@ -301,6 +301,32 @@ def test_per_request_input_guard_finishes_before_model_call(tmp_path, project, c
     assert "Per-request input budget" in prediction.final.abstain_reason
 
 
+def test_result_fits_remaining_input_space_and_only_exposes_visible_evidence(
+    tmp_path, project, corpus
+):
+    client = Scripted(project.models.large, [])
+    client.config.max_input_tokens = 800
+    client.prompt_bound = lambda messages, tools: sum(len(m.content.encode()) for m in messages)
+    trace = TraceWriter(tmp_path / "trace.jsonl", "task", {}, root=tmp_path)
+    episode = Episode("task", "S4", "Why bail?", client, corpus, project.agent, trace)
+    raw = {
+        "paragraphs": [
+            {"para_id": "a#p1", "text": "a" * 600},
+            {"para_id": "b#p1", "text": "b" * 1500},
+        ]
+    }
+    output, message, bound = episode.prepare_tool_result(
+        [],
+        action("read_document", doc_id="a", start_para=1, end_para=2),
+        raw,
+        tool_definitions(),
+    )
+    assert bound <= 800 and "Application budget:" in message.content
+    assert output.truncated and project.agent.budgets.truncation_marker in message.content
+    assert output.raw == raw and output.visible_para_ids == ["a#p1"]
+    assert "b#p1" not in message.content
+
+
 @pytest.mark.parametrize("protocol", ["native", "json"])
 def test_loop_reads_and_finishes_with_visible_citations(tmp_path, project, corpus, protocol):
     calls = [
