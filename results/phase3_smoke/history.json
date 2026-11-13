@@ -199,6 +199,14 @@
       "run_id": "20261113T204317441539Z",
       "status": "complete",
       "uncertain_cost_liability_usd": 0.0
+    },
+    {
+      "known_charges_usd": 0.0403384,
+      "manifest_path": "results/phase3_smoke/live/20261113T211555064067Z/manifest.json",
+      "mode": "live",
+      "run_id": "20261113T211555064067Z",
+      "status": "complete",
+      "uncertain_cost_liability_usd": 0.0
     }
   ]
 }

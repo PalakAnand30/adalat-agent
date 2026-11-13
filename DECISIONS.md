@@ -603,3 +603,22 @@ rewrite historical evidence or relax source validation. Apply the same policy
 to both agents and the ablation whenever an account input cap is configured.
 Prompt version agent-v6 records the context-policy change. Offline tests check
 that clipping fits the cap and hidden paragraph IDs are not exposed.
+
+## 2026-11-13 — Phase 3 engineering gate completed
+
+The complete committed-configuration run is
+`results/phase3_smoke/live/20261113T211555064067Z/`, started from clean source
+commit `bae5490`. It passes the predeclared `phase3-contract-v1` gate with
+complete provider usage, normal model finishes in every system, and no provider
+errors. The separate all-finished flag remains false because local-model
+episodes reached budget guards. Keep every abstention and guard outcome in
+the generated report. Most episodes abstain; this is pipeline validation,
+not evidence of useful legal answer quality. The cited answer still requires
+later semantic evaluation.
+
+Close Phase 3 implementation and smoke validation. Keep prior failed models,
+protocols, settings and quota attempts in immutable history. The final report
+reproduces from saved predictions and hashed traces without API calls. Formal
+test questions, scoring, judge calibration and comparative results remain not
+run. Phase 4 must generate review files and stop for Palak's manual checkpoint
+before any test split is frozen or used.

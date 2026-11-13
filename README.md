@@ -12,9 +12,10 @@ baselines, and a minimal Gradio demo are implemented. The smoke checks below
 track backend validation separately from the future human-reviewed answer
 evaluation. Neither human checkpoint has been completed.
 
-The latest saved live smoke run has complete usage accounting and no provider
-errors, but S5 hits the input guard on every question. Phase 3 validation remains
-open while result clipping is made responsive to remaining input space.
+Phase 3's live smoke check passes its plumbing gate with complete usage
+accounting and no provider errors. Many episodes abstain, and local-model
+budget exits remain in the saved results. Answer quality has not been evaluated.
+Next is Phase 4 question generation and human review before freezing the test set.
 
 ## Development setup
 
@@ -306,8 +307,8 @@ offline HTTP and episode tests exercise the actual admission guard.
 | S1 | 3 | 3 | 3 | 0 | finished: 3 |
 | S2 | 3 | 3 | 3 | 0 | finished: 3 |
 | S3 | 3 | 3 | 3 | 0 | budget_exhausted: 2, finished: 1 |
-| S4 | 3 | 3 | 2 | 0 | budget_exhausted: 2, finished: 1 |
-| S5 | 3 | 3 | 3 | 0 | budget_exhausted: 3 |
+| S4 | 3 | 3 | 2 | 0 | finished: 3 |
+| S5 | 3 | 3 | 3 | 0 | finished: 3 |
 <!-- END GENERATED AGENT SMOKE -->
 
 The [saved smoke report](results/phase3_smoke/report.md) records statuses,
