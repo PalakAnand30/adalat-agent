@@ -1,17 +1,20 @@
-# IDs were checked against provider documentation on 2026-11-12.
-# Documentation availability does not establish account access or a tested backend.
+# Catalogue and public rates checked on 2026-11-13; inference readiness is tested separately.
 large:
   backend: groq
-  model_id: llama-3.3-70b-versatile
+  model_id: qwen/qwen3.8-27b
   base_url: https://api.groq.com/openai/v1
   api_key_env: GROQ_API_KEY
   revision: null  # Provider alias; record returned identity/fingerprint per run.
-  input_usd_per_million_tokens: null
-  output_usd_per_million_tokens: null
-  pricing_source: https://console.groq.com/docs/models
-  # Currently listed as enterprise / contact sales. Verify account access and
-  # enter the account's rates before Phase 3 smoke tests or any paid call.
-  availability: requires_account_verification
+  input_usd_per_million_tokens: 0.80
+  output_usd_per_million_tokens: 4.00
+  pricing_source: https://console.groq.com/docs/model/qwen/qwen3.8-27b
+  availability: catalogue_verified
+  tool_protocol: native
+  context_window: 131072
+  request_timeout_seconds: 120
+  request_options:
+    reasoning_effort: none
+    reasoning_format: hidden
 small:
   backend: ollama
   model_id: llama3.1:8b
@@ -23,5 +26,9 @@ small:
   pricing_source: local_inference_no_api_fee
   # Zero API fees exclude hardware and electricity; measure latency separately.
   availability: requires_local_installation
+  tool_protocol: native
+  context_window: 16384
+  request_timeout_seconds: 180
+  request_options: {}
 judge: large
 cache_dir: results/cache

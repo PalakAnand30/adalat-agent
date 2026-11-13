@@ -1,0 +1,27 @@
+{
+  "estimated_usd": 2.08e-05,
+  "http_status": 200,
+  "limitation": "Recorded from diagnostic command output; response text and fingerprint were not retained. This is not an evaluation run.",
+  "max_output_tokens": 5,
+  "model_id": "qwen/qwen3.8-27b",
+  "observed_rate_headers": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "999",
+    "x-ratelimit-remaining-tokens": "7979",
+    "x-ratelimit-reset-requests": "1m26.4s",
+    "x-ratelimit-reset-tokens": "157ms"
+  },
+  "purpose": "tiny connection/rate-limit diagnostic; excluded from research and smoke predictions",
+  "recorded_at": "2026-11-13T11:21:37.172616+00:00",
+  "request_options": {
+    "reasoning_effort": "none",
+    "reasoning_format": "hidden"
+  },
+  "request_user_message": "Reply with OK.",
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 2,
+    "source": "provider"
+  }
+}

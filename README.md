@@ -7,11 +7,10 @@ and agents using local and API models. The evaluation is the main deliverable.
 **This is a research prototype, not legal advice.** Generated answers require
 verification against the original judgments.
 
-Corpus processing and BM25, dense, and hybrid retrieval are implemented, with
-packaging, validated configuration, CI, paragraph provenance, and a citation
-graph. Model backends, the agent, answer evaluation, and the Gradio demo remain
-to be built. The retrieval diagnostic is separate from the future human-reviewed
-answer evaluation. Neither human checkpoint has been completed.
+Corpus processing, hybrid retrieval, both model adapters, the bounded agent,
+baselines, and a minimal Gradio demo are implemented. The smoke checks below
+track backend validation separately from the future human-reviewed answer
+evaluation. Neither human checkpoint has been completed.
 
 ## Development setup
 
@@ -35,9 +34,8 @@ the same commands on pushes and pull requests.
 
 The locked environment includes corpus and retrieval dependencies, with CPU
 PyTorch wheels on Linux. Tests use synthetic vectors and need no pretrained
-weights. Embedding model downloads are a separate command. Analysis and demo
-dependencies will be added when their implementations arrive. No agent
-framework will be used.
+weights. Embedding and local language model downloads are separate actions.
+The agent loop uses no agent framework.
 
 ## Configuration and layout
 
@@ -61,13 +59,16 @@ The setup command validates configuration structure and constraints; it does
 not check model access, enforce a runtime spend cap, or freeze a test set.
 Those behaviors belong to the corresponding implementation phases.
 
-The planned larger model is Groq's `llama-3.3-70b-versatile`; its current
-[provider listing](https://console.groq.com/docs/models) requires enterprise
-access and a price quotation. Account access and input/output rates must be
-verified before paid calls. The local model is Ollama's
-[`llama3.1:8b`](https://ollama.com/library/llama3.1:8b). Neither backend has
-been smoke-tested. Copy variable names from `.env.example` and export secrets
-in your shell when model access is implemented; setup does not load `.env`.
+The API model is Groq's preview
+[`qwen/qwen3.8-27b`](https://console.groq.com/docs/model/qwen/qwen3.8-27b),
+available in the configured account. Rates and context limits are recorded in
+`configs/models.yaml`. The planned local model is Ollama's
+[`llama3.1:8b`](https://ollama.com/library/llama3.1:8b); it needs a separate
+installation. This comparison changes model family as well as size. Groq's
+alias has no immutable weight revision; runs retain identity metadata,
+fingerprints when supplied, and cached responses. Local runs pin an Ollama digest.
+Copy `.env.example` to the ignored `.env` and populate `GROQ_API_KEY` there.
+Only commands with `--env-file .env` load it; exported shell variables take precedence.
 
 ## Research safeguards
 
@@ -226,6 +227,67 @@ See the [saved diagnostic report](results/retrieval_sanity/report.md) for the
 protocol and limitations. From a clean clone, `report-retrieval` regenerates the
 tables from saved rankings and checks their hashes, with no corpus, embedding
 weights, or model calls. Indexes can be rebuilt separately when search is needed.
+
+## Agent and demo
+
+Restore the corpus and index first. Inspect model access without inference,
+then run the provisional dev smoke check explicitly:
+
+```sh
+uv run --locked adalat-agent model-status --env-file .env
+uv run --locked adalat-agent agent-smoke --fixture
+uv run --locked adalat-agent agent-smoke --env-file .env --confirm
+uv run --locked adalat-agent report-agent
+uv run --locked adalat-agent research "What does this corpus say about delay and bail?" --env-file .env
+uv run --locked adalat-agent demo --env-file .env
+```
+
+The demo serves on localhost and shows the answer, tool actions, and cited
+paragraphs with original PDF page ranges. It uses real backends and writes
+interactive predictions and traces. Each question has the configured cost cap;
+the smoke command shares one cap across its entire run. It prints conservative
+call, token, and cost bounds before inference and requires `--confirm`.
+Cached responses preserve logical tokens and original generation latency while
+recording no new API charge. Failed requests with unknown billing retain their
+cost reservation, and incomplete provider usage is flagged.
+
+The local backend expects an Ollama server and the configured model. Installing
+it is separate from running these commands. For a project-local model store:
+
+```sh
+OLLAMA_MODELS=data/models/ollama ollama serve
+# In another terminal, after choosing to download the model:
+ollama pull llama3.1:8b
+```
+
+Exactly five tools are exposed. S5 removes citation following from both the
+schema and dispatch. Tool results are size limited with an explicit truncation
+marker; linking a paragraph ID alone does not count as reading its text.
+Grounded answers must cite paragraphs exposed during the episode, with matching
+inline IDs. This validates provenance, not whether every claim is supported.
+Malformed actions receive one correction opportunity. Step, token, context,
+and spend guards end episodes with a recorded finish, including abstention
+when needed. Native tool calling is the default; strict JSON envelopes are an
+explicit configurable fallback. Baselines make one model call, with one hybrid
+retrieval supplying S2's full paragraph context.
+
+<!-- BEGIN GENERATED AGENT SMOKE -->
+| System | Scripted fixture episodes | Live episodes | Live statuses |
+| --- | ---: | ---: | --- |
+| S1 | 3 | 3 | finished: 3 |
+| S2 | 3 | 3 | finished: 1, validation_error: 2 |
+| S3 | 3 | not run | not run |
+| S4 | 3 | 3 | budget_exhausted: 2, model_error: 1 |
+| S5 | 3 | 3 | budget_exhausted: 3 |
+<!-- END GENERATED AGENT SMOKE -->
+
+The [saved smoke report](results/phase3_smoke/report.md) records statuses,
+usage, latency, and skipped backends. These are unverified dev plumbing checks,
+not correctness or citation-accuracy measurements. Fixture episodes make no
+model calls. Recreate their tables from a clean clone with `report-agent`,
+without credentials, corpus files, or new API calls. The local live check remains
+pending until its model is installed. Formal test evaluation remains gated by
+the later human review and test freeze.
 
 ## Results
 

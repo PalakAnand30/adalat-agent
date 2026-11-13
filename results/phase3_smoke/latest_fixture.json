@@ -1,0 +1,5 @@
+{
+  "manifest_path": "results/phase3_smoke/fixture/20261113T112259227339Z/manifest.json",
+  "mode": "fixture",
+  "predictions_path": "results/phase3_smoke/fixture/20261113T112259227339Z/predictions.jsonl"
+}

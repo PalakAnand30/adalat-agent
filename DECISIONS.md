@@ -290,3 +290,52 @@ queries, swap the model, or tune fusion to improve this diagnostic. Its short
 exact excerpts reward lexical overlap and differ from the later reviewed legal
 questions. The generated table records the measured recall and uncertainty,
 including the dense and hybrid failures, without claiming agent effectiveness.
+
+## 2026-11-13 — Model adapters and research control flow
+
+Use one typed ModelClient interface with Groq and Ollama, native tools by
+default, and configurable strict JSON envelopes as fallback. The hand-written
+loop owns dispatch, one validation correction, evidence visibility, and forced
+finish under step/token/context limits. This keeps the control flow explainable
+without an agent framework. Exactly five tools are registered. S5 removes
+citation following from both schema and dispatch. A link exposes an ID rather
+than the linked paragraph's text. Grounding checks validate IDs and visibility;
+semantic support still needs later judge/human evaluation. Baselines share the
+finish contract but make one model call, so invalid baseline output ends in a
+recorded controller abstention. An abstention has a reason and asserts no support.
+
+Reserve conservative request cost from UTF-8 bytes plus template headroom,
+then settle using actual provider tokens. This trades some usable context for
+simple, conservative budget controls. Cache hits preserve logical usage and
+original generation latency but cost no new API charge. Ambiguous failures
+retain an unknown-billing reservation. Retry only explicit HTTP 429 rejections,
+with bounded attempts/waits and recorded transport events; never automatically
+retry ambiguous paid failures. Cost estimates exclude local hardware costs.
+
+## 2026-11-13 — Available model and pending local validation
+
+The account catalogue lacked the planned enterprise Llama API model. Select
+its available `qwen/qwen3.8-27b` instead. The official provider model page,
+linked in `configs/models.yaml`, documents tool support, preview status, limits,
+and public rates checked today. Disable reasoning output through documented
+options. Preserve model IDs/fingerprints and response caches; this mutable API
+alias exposes no immutable weight revision. The Qwen/Llama comparison changes
+family as well as size, so later results cannot isolate parameter count.
+
+Keep `llama3.1:8b` as the local target, requiring its installed digest and native
+tool capability. Its download was declined in this session. Do not substitute
+API inference or call fixture results local inference: live S3 stays pending.
+
+## 2026-11-13 — Provisional smoke questions and demo
+
+Create deterministic provisional dev questions from corpus case names, separate
+from the reviewed splits created after Phase 4. Hash the questions, append
+predictions, and save trace hashes, source hashes, settings, model identities,
+and index provenance. Preserve failures. Generated smoke reports describe
+operational statuses without answer-quality scores or research conclusions.
+The formal test split remains unfrozen and evaluation remains not run.
+
+The minimal Gradio app shows answers, tool actions, and source paragraphs with
+the prototype disclaimer, recording each interactive episode locally. Display
+actions rather than private reasoning. Offline tests use synthetic judgments,
+mock transports, and scripted clients; real smoke artifacts are separate.

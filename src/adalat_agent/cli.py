@@ -57,10 +57,74 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--year-from", type=int)
     search.add_argument("--year-to", type=int)
     search.add_argument("--k", type=int)
+    status = commands.add_parser("model-status", help="Check model access without inference")
+    status.add_argument("--config-dir", type=Path, default=Path("configs"))
+    status.add_argument("--env-file", type=Path)
+    smoke = commands.add_parser("agent-smoke", help="Provisional dev smoke checks for S1–S5")
+    smoke.add_argument("--config-dir", type=Path, default=Path("configs"))
+    smoke.add_argument("--env-file", type=Path)
+    smoke.add_argument(
+        "--fixture", action="store_true", help="Scripted contract checks, not real models"
+    )
+    smoke.add_argument("--confirm", action="store_true")
+    smoke.add_argument("--no-cache", action="store_true")
+    smoke.add_argument("--systems", nargs="+", choices=["S1", "S2", "S3", "S4", "S5"])
+    report_agent = commands.add_parser(
+        "report-agent", help="Reproduce smoke status from saved predictions"
+    )
+    report_agent.add_argument("--config-dir", type=Path, default=Path("configs"))
+    ask = commands.add_parser("research", help="Run one traced research episode")
+    ask.add_argument("question")
+    ask.add_argument("--system", choices=["S1", "S2", "S3", "S4", "S5"], default="S4")
+    ask.add_argument("--config-dir", type=Path, default=Path("configs"))
+    ask.add_argument("--env-file", type=Path)
+    demo = commands.add_parser("demo", help="Start the local Gradio demo")
+    demo.add_argument("--config-dir", type=Path, default=Path("configs"))
+    demo.add_argument("--env-file", type=Path)
+    demo.add_argument("--port", type=int, default=7860)
     args = parser.parse_args(argv)
 
     try:
         config = load_configs(args.config_dir)
+        if args.command == "model-status":
+            from adalat_agent.agent.workflow import model_status
+            from adalat_agent.data.io import json_text
+
+            print(json_text(model_status(Path.cwd(), config, args.env_file)))
+            return 0
+        if args.command == "agent-smoke":
+            from adalat_agent.agent.workflow import run_smoke
+
+            result = run_smoke(
+                Path.cwd(),
+                config,
+                fixture=args.fixture,
+                confirm=args.confirm,
+                env_file=args.env_file,
+                systems=args.systems,
+                use_cache=not args.no_cache,
+            )
+            print(f"Smoke run: {result['status']}. Completion does not score answer correctness.")
+            return 0 if result["checks_passed"] else 1
+        if args.command == "report-agent":
+            from adalat_agent.reporting.agent import report_agent
+
+            report_agent(Path.cwd())
+            return 0
+        if args.command == "research":
+            from adalat_agent.agent.workflow import research
+
+            prediction, _ = research(
+                Path.cwd(), config, args.question, args.system, env_file=args.env_file
+            )
+            print(prediction.model_dump_json(indent=2))
+            return 0
+        if args.command == "demo":
+            from adalat_agent.demo.app import build_demo
+
+            app = build_demo(Path.cwd(), config, env_file=args.env_file)
+            app.launch(server_name="127.0.0.1", server_port=args.port, share=False)
+            return 0
         if args.command == "build-index":
             from adalat_agent.retrieval.store import build_indexes
 
@@ -129,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
             print("README corpus tables generated from saved statistics")
             return 0
     except (OSError, ValueError, ValidationError, YAMLError, httpx.HTTPError) as exc:
-        label = "Configuration error" if args.command == "check-config" else "Corpus error"
+        label = "Configuration error" if args.command == "check-config" else "Command failed"
         print(f"{label}: {exc}", file=sys.stderr)
         return 1
 

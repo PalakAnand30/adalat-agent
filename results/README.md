@@ -29,5 +29,15 @@ corpus hashes, the frozen test hash, git commit, tokens, cost, and latency.
 Do not substitute a mutable API alias for an unavailable provider revision;
 record that reproducibility limitation explicitly.
 
+Phase 3 adds `model_access.json` (non-inference readiness checks) and
+`phase3_smoke/`. Smoke predictions, provisional dev questions, traces, manifests,
+and their hashes are committed exceptions to the general prediction/trace
+ignore policy. They contain derived judgment excerpts with the CC BY 4.0
+attribution in `DATA_SOURCES.md`. Response caches remain ignored. Failed runs
+are retained; `latest_live.json` and `latest_fixture.json` select the report's
+inputs. `report-agent` reproduces the smoke tables without model calls, corpus
+files, or secrets. Scripted fixture tokens are explicitly labelled fixture
+usage, never measured model inference. Interactive demo artifacts remain local.
+
 `metrics.json`, `report.md`, `error_examples.md`, and charts will be generated
 after real runs and human calibration. Unexecuted table cells say `not run`.

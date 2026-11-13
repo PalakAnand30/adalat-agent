@@ -29,7 +29,10 @@ raw and processed data ignored by default.
 Committed derived metadata, citation aliases, and source records carry this
 CC BY 4.0 attribution. Full PDFs and extracted paragraphs remain local. The
 metadata's HTML subject summaries are used for keyword selection; editorial
-headnotes are not exposed as judgment-body evidence. Small committed test
+headnotes are not exposed as judgment-body evidence. Phase 3 commits derived
+paragraph excerpts in provisional smoke traces for reproducible debugging,
+under the same CC BY 4.0 attribution above. These traces retain paragraph IDs;
+the selected-document manifest identifies their source judgments. Small committed test
 fixtures are authored synthetic examples, not real case extracts.
 
 ## Optional sources: not used

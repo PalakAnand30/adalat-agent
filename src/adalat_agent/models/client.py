@@ -1,0 +1,398 @@
+"""One model interface, explicit Groq/Ollama adapters, and cached measured responses."""
+
+import json
+import os
+from pathlib import Path
+from time import perf_counter, sleep
+from typing import Protocol
+from urllib.parse import urlsplit
+
+import httpx
+from dotenv import load_dotenv
+
+from adalat_agent.config import ModelConfig
+from adalat_agent.models.budget import (
+    BudgetExceeded,
+    CostLedger,
+    prompt_token_upper_bound,
+    usage_cost,
+)
+from adalat_agent.models.cache import ResponseCache
+from adalat_agent.schemas import Message, ModelResponse, TokenUsage, ToolCall
+
+
+class ModelError(ValueError):
+    """A backend failed without a usable normalized response."""
+
+    def __init__(self, message: str, *, transport_events=None):
+        super().__init__(message)
+        self.transport_events = transport_events or []
+
+
+class ModelClient(Protocol):
+    config: ModelConfig
+    identity: dict
+
+    def prepare(self) -> dict: ...
+    def complete(
+        self,
+        messages: list[Message],
+        tools: list[dict],
+        *,
+        max_output_tokens: int,
+        seed: int,
+        temperature: float,
+        force_finish: bool = False,
+    ) -> ModelResponse: ...
+
+
+def load_env_file(path: Path | None) -> None:
+    if path is not None:
+        if not path.is_file():
+            raise ModelError("The specified environment file does not exist")
+        load_dotenv(path, override=False, encoding="utf-8-sig")
+
+
+def groq_messages(messages: list[Message]) -> list[dict]:
+    result = []
+    for message in messages:
+        value = {"role": message.role, "content": message.content}
+        if message.tool_calls:
+            value["tool_calls"] = [
+                {
+                    "id": call.id,
+                    "type": "function",
+                    "function": {
+                        "name": call.name,
+                        "arguments": call.arguments
+                        if isinstance(call.arguments, str)
+                        else json.dumps(call.arguments, ensure_ascii=False),
+                    },
+                }
+                for call in message.tool_calls
+            ]
+        if message.tool_call_id:
+            value["tool_call_id"] = message.tool_call_id
+        result.append(value)
+    return result
+
+
+def ollama_messages(messages: list[Message]) -> list[dict]:
+    result = []
+    for message in messages:
+        value = {"role": message.role, "content": message.content}
+        if message.tool_calls:
+            calls = []
+            for index, call in enumerate(message.tool_calls):
+                arguments = call.arguments
+                if isinstance(arguments, str):
+                    try:
+                        arguments = json.loads(arguments)
+                    except ValueError:
+                        arguments = {"_invalid_arguments": arguments}
+                calls.append(
+                    {
+                        "type": "function",
+                        "function": {
+                            "index": index,
+                            "name": call.name,
+                            "arguments": arguments,
+                        },
+                    }
+                )
+            value["tool_calls"] = calls
+        if message.tool_name:
+            value["tool_name"] = message.tool_name
+        result.append(value)
+    return result
+
+
+class HTTPModelClient:
+    """No automatic paid retries. The caller controls loop and validation retries."""
+
+    def __init__(
+        self,
+        config: ModelConfig,
+        cache: ResponseCache,
+        ledger: CostLedger,
+        *,
+        http: httpx.Client | None = None,
+        use_cache: bool = True,
+    ):
+        self.config, self.cache, self.ledger = config, cache, ledger
+        self.use_cache = use_cache
+        self.base_url = os.environ.get(config.base_url_env or "", config.base_url).rstrip("/")
+        parsed = urlsplit(self.base_url)
+        if parsed.username or parsed.password:
+            raise ModelError("Use an API-key environment variable, not credentials in a base URL")
+        self.http = http or httpx.Client(timeout=config.request_timeout_seconds, trust_env=False)
+        self.identity: dict = {}
+
+    def _headers(self) -> dict:
+        if self.config.backend == "groq":
+            secret = os.environ.get(self.config.api_key_env or "")
+            if not secret:
+                raise ModelError("GROQ_API_KEY is missing; export it or pass --env-file .env")
+            return {"Authorization": f"Bearer {secret}"}
+        return {}
+
+    def _get_json(self, suffix: str, *, method: str = "GET", body: dict | None = None) -> dict:
+        try:
+            response = self.http.request(
+                method, self.base_url + suffix, headers=self._headers(), json=body
+            )
+        except httpx.HTTPError as exc:
+            raise ModelError(f"{self.config.backend} model preflight connection failed") from exc
+        if response.status_code != 200:
+            raise ModelError(
+                f"{self.config.backend} model preflight returned HTTP {response.status_code}"
+            )
+        return response.json()
+
+    def prepare(self) -> dict:
+        if self.config.backend == "groq":
+            rows = self._get_json("/models").get("data", [])
+            model = next((row for row in rows if row.get("id") == self.config.model_id), None)
+            if model is None:
+                raise ModelError(
+                    f"Configured model is absent from Groq catalogue: {self.config.model_id}"
+                )
+            self.identity = {
+                "backend": "groq",
+                "model_id": self.config.model_id,
+                "revision": self.config.revision,
+                "catalogue_created": model.get("created"),
+                "base_url": self.base_url,
+                "tool_protocol": self.config.tool_protocol,
+            }
+        else:
+            rows = self._get_json("/api/tags").get("models", [])
+            model = next(
+                (
+                    row
+                    for row in rows
+                    if self.config.model_id in (row.get("name"), row.get("model"))
+                ),
+                None,
+            )
+            if model is None:
+                raise ModelError(f"Local model is not installed: {self.config.model_id}")
+            digest = model.get("digest")
+            if not digest or self.config.revision and digest != self.config.revision:
+                raise ModelError(
+                    "Local model digest is absent or differs from the configured revision"
+                )
+            shown = self._get_json("/api/show", method="POST", body={"model": self.config.model_id})
+            if self.config.tool_protocol == "native" and "tools" not in shown.get(
+                "capabilities", []
+            ):
+                raise ModelError(
+                    "Local model does not advertise native tools; choose JSON protocol explicitly"
+                )
+            self.identity = {
+                "backend": "ollama",
+                "model_id": self.config.model_id,
+                "revision": digest,
+                "base_url": self.base_url,
+                "tool_protocol": self.config.tool_protocol,
+                "details": shown.get("details", {}),
+            }
+        return self.identity
+
+    def _request(self, messages, tools, max_output_tokens, seed, temperature, force_finish):
+        if self.config.backend == "groq":
+            body = {
+                "model": self.config.model_id,
+                "messages": groq_messages(messages),
+                "max_tokens": max_output_tokens,
+                "temperature": temperature,
+                "seed": seed,
+                **self.config.request_options,
+            }
+            if self.config.tool_protocol == "native":
+                body["tools"] = tools
+                body["tool_choice"] = (
+                    {"type": "function", "function": {"name": "finish"}} if force_finish else "auto"
+                )
+            else:
+                body["response_format"] = {"type": "json_object"}
+            return "/chat/completions", body
+        body = {
+            "model": self.config.model_id,
+            "messages": ollama_messages(messages),
+            "stream": False,
+            "options": {
+                "num_predict": max_output_tokens,
+                "num_ctx": self.config.context_window,
+                "seed": seed,
+                "temperature": temperature,
+            },
+            **self.config.request_options,
+        }
+        if self.config.tool_protocol == "native":
+            body["tools"] = tools
+        else:
+            body["format"] = "json"
+        return "/api/chat", body
+
+    def complete(
+        self, messages, tools, *, max_output_tokens, seed, temperature, force_finish=False
+    ):
+        if max_output_tokens < 1:
+            raise ModelError("Model output allowance must be positive")
+        if not self.identity:
+            self.prepare()
+        suffix, body = self._request(
+            messages, tools, max_output_tokens, seed, temperature, force_finish
+        )
+        cache_identity = {**self.identity, "context_window": self.config.context_window}
+        key = self.cache.key(cache_identity, body)
+        start = perf_counter()
+        cached = self.cache.get(key) if self.use_cache else None
+        if cached:
+            response, _ = cached
+            # Logical tokens still count against the episode budget; no new API
+            # charge is incurred. Preserve original generation latency separately.
+            return response.model_copy(
+                update={
+                    "cache_hit": True,
+                    "cache_key": key,
+                    "latency_seconds": perf_counter() - start,
+                    "charged_cost_usd": 0.0,
+                    "nominal_cost_usd": usage_cost(response.usage, self.config),
+                    "transport_events": [],
+                }
+            )
+        bound = prompt_token_upper_bound(
+            [message.model_dump() for message in messages],
+            tools if self.config.tool_protocol == "native" else [],
+        )
+        if bound + max_output_tokens > self.config.context_window:
+            raise ModelError(
+                "Conservative prompt bound exceeds model context; finish or reduce evidence"
+            )
+        reservation = self.ledger.reserve(bound, max_output_tokens, self.config)
+        if self.config.backend == "ollama":
+            try:
+                models = self._get_json("/api/tags").get("models", [])
+                if not any(
+                    row.get("digest") == self.identity["revision"]
+                    and self.config.model_id in (row.get("name"), row.get("model"))
+                    for row in models
+                ):
+                    raise ModelError("Local model digest changed during the run")
+            except ModelError:
+                self.ledger.failed(reservation, definitely_rejected=True)
+                raise
+        transport_events = []
+        try:
+            # A 429 rejects inference. Retry only these definite rejections,
+            # bounded to three attempts; never retry ambiguous paid failures.
+            for attempt in range(3):
+                raw_response = self.http.post(
+                    self.base_url + suffix, headers=self._headers(), json=body
+                )
+                event = {
+                    "attempt": attempt + 1,
+                    "http_status": raw_response.status_code,
+                    "rate_limits": {
+                        k: v
+                        for k, v in raw_response.headers.items()
+                        if k.startswith("x-ratelimit-") or k == "retry-after"
+                    },
+                }
+                transport_events.append(event)
+                if raw_response.status_code != 429 or attempt == 2:
+                    break
+                try:
+                    delay = float(raw_response.headers.get("retry-after", "60"))
+                except ValueError:
+                    delay = 60.0
+                # Very large/invalid Retry-After values remain explicit errors.
+                if not 0 <= delay <= 60:
+                    break
+                event["retry_wait_seconds"] = max(1.0, delay)
+                sleep(event["retry_wait_seconds"])
+        except httpx.HTTPError as exc:
+            self.ledger.failed(reservation, definitely_rejected=False)
+            raise ModelError(
+                f"{self.config.backend} inference connection failed; billing is uncertain",
+                transport_events=transport_events,
+            ) from exc
+        if raw_response.status_code != 200:
+            self.ledger.failed(
+                reservation, definitely_rejected=raw_response.status_code in (401, 403, 404, 429)
+            )
+            # Error bodies can contain rejected generations. Record the bounded
+            # provider code for diagnosis while keeping their full text out of logs.
+            try:
+                code = raw_response.json().get("error", {}).get("code")
+                if isinstance(code, str) and len(code) < 100:
+                    transport_events[-1]["provider_error_code"] = code
+            except (ValueError, AttributeError):
+                pass
+            raise ModelError(
+                f"{self.config.backend} inference returned HTTP {raw_response.status_code}; "
+                "response body omitted",
+                transport_events=transport_events,
+            )
+        try:
+            raw = raw_response.json()
+            message, usage, model_id, fingerprint = self._normalize(raw)
+        except (ValueError, KeyError, TypeError, IndexError) as exc:
+            self.ledger.failed(reservation, definitely_rejected=False)
+            raise ModelError(
+                "Model response lacked valid tool/message or measured token-usage fields",
+                transport_events=transport_events,
+            ) from exc
+        cost = usage_cost(usage, self.config)
+        elapsed = perf_counter() - start
+        response = ModelResponse(
+            message=message,
+            usage=usage,
+            model_id=model_id,
+            revision=self.identity["revision"],
+            fingerprint=fingerprint,
+            latency_seconds=elapsed,
+            original_latency_seconds=elapsed,
+            cache_key=key,
+            nominal_cost_usd=cost,
+            charged_cost_usd=cost,
+            transport_events=transport_events,
+        )
+        try:
+            self.ledger.settle(reservation, cost)
+        except BudgetExceeded as exc:
+            # A provider-side usage surprise must still retain observed tokens,
+            # cost and raw response, even though the episode must stop.
+            exc.response = self.cache.put(key, response, raw)
+            raise
+        return self.cache.put(key, response, raw)
+
+    def _normalize(self, raw):
+        if self.config.backend == "groq":
+            value = raw["choices"][0]["message"]
+            usage = TokenUsage(
+                input_tokens=raw["usage"]["prompt_tokens"],
+                output_tokens=raw["usage"]["completion_tokens"],
+            )
+        else:
+            if not raw.get("done"):
+                raise ValueError("Non-streaming local response was incomplete")
+            value = raw["message"]
+            usage = TokenUsage(
+                input_tokens=raw["prompt_eval_count"], output_tokens=raw["eval_count"]
+            )
+        calls = [
+            ToolCall(
+                id=call.get("id") or f"call-{index}",
+                name=call["function"]["name"],
+                arguments=call["function"].get("arguments"),
+            )
+            for index, call in enumerate(value.get("tool_calls") or [])
+        ]
+        message = Message(role="assistant", content=value.get("content") or "", tool_calls=calls)
+        model_id = raw["model"]
+        if model_id != self.config.model_id:
+            raise ValueError("Provider returned a different model identity")
+        return message, usage, model_id, raw.get("system_fingerprint")

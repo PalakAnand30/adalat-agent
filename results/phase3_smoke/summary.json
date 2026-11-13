@@ -1,0 +1,71 @@
+{
+  "live_skipped_systems": {
+    "S3": "Local model is not installed: llama3.1:8b"
+  },
+  "purpose": "provisional dev plumbing check; no answer-quality scoring",
+  "systems": {
+    "S1": {
+      "abstentions": 3,
+      "cache_hits": 1,
+      "estimated_new_call_usd": 0.0020224,
+      "fixture_episodes": 3,
+      "input_tokens": 1610,
+      "live_episodes": 3,
+      "live_statuses": {
+        "finished": 3
+      },
+      "mean_latency_seconds": 0.5259497362809876,
+      "output_tokens": 431,
+      "usage_complete": true
+    },
+    "S2": {
+      "abstentions": 3,
+      "cache_hits": 1,
+      "estimated_new_call_usd": 0.008612,
+      "fixture_episodes": 3,
+      "input_tokens": 12305,
+      "live_episodes": 3,
+      "live_statuses": {
+        "finished": 1,
+        "validation_error": 2
+      },
+      "mean_latency_seconds": 5.8284763336802525,
+      "output_tokens": 980,
+      "usage_complete": true
+    },
+    "S3": {
+      "fixture_episodes": 3,
+      "live_episodes": 0,
+      "live_statuses": {}
+    },
+    "S4": {
+      "abstentions": 3,
+      "cache_hits": 0,
+      "estimated_new_call_usd": 0.0198608,
+      "fixture_episodes": 3,
+      "input_tokens": 22521,
+      "live_episodes": 3,
+      "live_statuses": {
+        "budget_exhausted": 2,
+        "model_error": 1
+      },
+      "mean_latency_seconds": 67.42094356931436,
+      "output_tokens": 461,
+      "usage_complete": false
+    },
+    "S5": {
+      "abstentions": 3,
+      "cache_hits": 0,
+      "estimated_new_call_usd": 0.031312,
+      "fixture_episodes": 3,
+      "input_tokens": 35520,
+      "live_episodes": 3,
+      "live_statuses": {
+        "budget_exhausted": 3
+      },
+      "mean_latency_seconds": 101.64342098628792,
+      "output_tokens": 724,
+      "usage_complete": true
+    }
+  }
+}

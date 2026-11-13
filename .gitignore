@@ -30,4 +30,5 @@ results/cache/
 results/predictions/
 results/traces/
 results/private/
+results/interactive/
 *.log

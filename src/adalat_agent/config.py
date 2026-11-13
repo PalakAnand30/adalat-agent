@@ -5,7 +5,7 @@ Validation catches misspelled settings and invalid budgets before paid work.
 """
 
 from pathlib import Path
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt, model_validator
@@ -188,12 +188,34 @@ class ModelConfig(Config):
     input_usd_per_million_tokens: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None
     output_usd_per_million_tokens: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None
     pricing_source: str
-    availability: Literal["requires_account_verification", "requires_local_installation"]
+    availability: Literal[
+        "requires_account_verification", "requires_local_installation", "catalogue_verified"
+    ]
+    tool_protocol: Literal["native", "json"] = "native"
+    context_window: PositiveInt = 16384
+    request_timeout_seconds: PositiveInt = 120
+    request_options: dict[str, Any] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def check_credentials(self) -> Self:
         if self.backend == "groq" and not self.api_key_env:
             raise ValueError("The API backend needs an API-key environment variable name")
+        reserved = {
+            "model",
+            "messages",
+            "tools",
+            "max_tokens",
+            "max_completion_tokens",
+            "seed",
+            "temperature",
+            "stream",
+            "options",
+            "tool_choice",
+        }
+        if reserved & self.request_options.keys():
+            raise ValueError(
+                "request_options cannot override identities, messages, or budget controls"
+            )
         return self
 
 

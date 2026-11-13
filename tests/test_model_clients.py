@@ -1,0 +1,216 @@
+"""Mock HTTP transports verify both wire protocols, usage and cost accounting."""
+
+import json
+
+import httpx
+import pytest
+
+from adalat_agent.config import load_configs
+from adalat_agent.models.budget import BudgetExceeded, CostLedger
+from adalat_agent.models.cache import ResponseCache
+from adalat_agent.models.client import HTTPModelClient, ModelError
+from adalat_agent.schemas import Message
+from adalat_agent.tools.schemas import tool_definitions
+
+
+def make_client(
+    tmp_path, monkeypatch, backend="groq", *, missing_usage=False, protocol="native", cap=10
+):
+    config = getattr(load_configs().models, "large" if backend == "groq" else "small")
+    config = config.model_copy(update={"tool_protocol": protocol})
+    requests = []
+    monkeypatch.setenv("GROQ_API_KEY", "test-secret-not-for-cache")
+    state = {"digest": "sha256:original"}
+
+    def respond(request):
+        requests.append(request)
+        if request.url.path.endswith("/models"):
+            data = {"data": [{"id": config.model_id, "created": 123}]}
+        elif request.url.path == "/api/tags":
+            data = {"models": [{"name": config.model_id, "digest": state["digest"]}]}
+        elif request.url.path == "/api/show":
+            data = {"capabilities": ["tools"], "details": {"family": "synthetic"}}
+        else:
+            body = json.loads(request.content)
+            assert body["model"] == config.model_id
+            call = {
+                "id": "call-1",
+                "function": {
+                    "name": "finish",
+                    "arguments": {
+                        "answer": "Unknown",
+                        "citations": [],
+                        "abstain": True,
+                        "abstain_reason": "Missing evidence",
+                    },
+                },
+            }
+            if backend == "groq":
+                call["function"]["arguments"] = json.dumps(call["function"]["arguments"])
+            message = {"role": "assistant", "tool_calls": [call], "content": None}
+            data = (
+                {
+                    "model": config.model_id,
+                    "choices": [{"message": message}],
+                    "usage": {"prompt_tokens": 100, "completion_tokens": 20},
+                    "system_fingerprint": "test-fp",
+                }
+                if backend == "groq"
+                else {
+                    "model": config.model_id,
+                    "done": True,
+                    "message": message,
+                    "prompt_eval_count": 100,
+                    "eval_count": 20,
+                }
+            )
+            if missing_usage:
+                data.pop("usage" if backend == "groq" else "eval_count")
+        return httpx.Response(200, json=data)
+
+    ledger = CostLedger(cap)
+    client = HTTPModelClient(
+        config,
+        ResponseCache(tmp_path),
+        ledger,
+        http=httpx.Client(transport=httpx.MockTransport(respond)),
+    )
+    return client, ledger, requests, state
+
+
+def complete(client):
+    return client.complete(
+        [Message(role="user", content="Why bail?")],
+        tool_definitions(),
+        max_output_tokens=100,
+        seed=42,
+        temperature=0.0,
+    )
+
+
+@pytest.mark.parametrize("backend", ["groq", "ollama"])
+def test_wire_usage_cache_and_identity(tmp_path, monkeypatch, backend):
+    client, ledger, requests, _ = make_client(tmp_path, monkeypatch, backend)
+    client.prepare()
+    result = complete(client)
+    assert result.usage.total == 120
+    assert result.message.tool_calls[0].name == "finish"
+    count = len(requests)
+    cached = complete(client)
+    assert cached.cache_hit and len(requests) == count
+    assert cached.charged_cost_usd == 0
+    assert ledger.known_charges == result.charged_cost_usd
+    assert ledger.uncertain_liability == 0
+    assert "test-secret-not-for-cache" not in next(tmp_path.glob("*.json")).read_text()
+    if backend == "groq":
+        assert result.charged_cost_usd == pytest.approx((100 * 0.8 + 20 * 4) / 1e6)
+        assert result.fingerprint == "test-fp"
+    else:
+        assert result.revision == "sha256:original"
+        assert result.charged_cost_usd == 0
+
+
+@pytest.mark.parametrize("backend", ["groq", "ollama"])
+def test_missing_usage_is_never_reported_as_zero(tmp_path, monkeypatch, backend):
+    client, ledger, _, _ = make_client(tmp_path, monkeypatch, backend, missing_usage=True)
+    with pytest.raises(ModelError, match="measured token-usage"):
+        complete(client)
+    assert not list(tmp_path.glob("*.json")) and ledger.known_charges == 0
+    if backend == "groq":
+        assert ledger.uncertain_liability > 0
+
+
+def test_cost_cap_blocks_inference_before_post(tmp_path, monkeypatch):
+    client, _, requests, _ = make_client(tmp_path, monkeypatch, cap=0.000001)
+    with pytest.raises(BudgetExceeded, match="max_cost_usd"):
+        complete(client)
+    assert all(request.method == "GET" for request in requests)
+
+
+def test_unexpected_provider_usage_is_retained_even_when_budget_guard_stops(tmp_path, monkeypatch):
+    client, ledger, _, _ = make_client(tmp_path, monkeypatch)
+    client.prepare()
+    original = client.http
+
+    def respond(request):
+        raw = original.send(request).json()
+        raw["usage"]["prompt_tokens"] = 1_000_000
+        return httpx.Response(200, json=raw)
+
+    client.http = httpx.Client(transport=httpx.MockTransport(respond))
+    with pytest.raises(BudgetExceeded) as error:
+        complete(client)
+    observed = error.value.response
+    assert observed.usage.input_tokens == 1_000_000
+    assert observed.charged_cost_usd == ledger.known_charges
+    assert list(tmp_path.glob("*.json"))
+
+
+def test_local_digest_checked_before_inference(tmp_path, monkeypatch):
+    client, _, requests, state = make_client(tmp_path, monkeypatch, "ollama")
+    client.prepare()
+    state["digest"] = "changed"
+    with pytest.raises(ModelError, match="digest changed"):
+        complete(client)
+    assert not any(request.url.path == "/api/chat" for request in requests)
+
+
+@pytest.mark.parametrize("backend", ["groq", "ollama"])
+def test_json_protocol_request(tmp_path, monkeypatch, backend):
+    client, _, requests, _ = make_client(tmp_path, monkeypatch, backend, protocol="json")
+    complete(client)
+    body = json.loads(requests[-1].content)
+    assert "tools" not in body
+    assert (
+        body.get("response_format") == {"type": "json_object"}
+        if backend == "groq"
+        else body.get("format") == "json"
+    )
+
+
+def test_missing_credentials_no_http_call(tmp_path, monkeypatch):
+    client, _, requests, _ = make_client(tmp_path, monkeypatch)
+    monkeypatch.delenv("GROQ_API_KEY")
+    with pytest.raises(ModelError, match="missing"):
+        complete(client)
+    assert not requests
+
+
+def test_only_rate_rejections_retry_with_bounded_wait(tmp_path, monkeypatch):
+    client, ledger, _, _ = make_client(tmp_path, monkeypatch)
+    client.prepare()
+    original = client.http
+    waits, requests = [], []
+    monkeypatch.setattr("adalat_agent.models.client.sleep", waits.append)
+
+    def respond(request):
+        requests.append(request)
+        if len(requests) < 3:
+            return httpx.Response(429, headers={"retry-after": "2"})
+        return original.send(request)
+
+    client.http = httpx.Client(transport=httpx.MockTransport(respond))
+    result = complete(client)
+    assert waits == [2.0, 2.0] and len(requests) == 3
+    assert [e["http_status"] for e in result.transport_events] == [429, 429, 200]
+    assert ledger.known_charges == result.charged_cost_usd and ledger.uncertain_liability == 0
+
+
+@pytest.mark.parametrize("status", [400, 429, 500])
+def test_failed_inference_accounting(tmp_path, monkeypatch, status):
+    client, ledger, _, _ = make_client(tmp_path, monkeypatch)
+    client.prepare()
+    monkeypatch.setattr("adalat_agent.models.client.sleep", lambda duration: None)
+    requests = []
+
+    def respond(request):
+        requests.append(request)
+        return httpx.Response(status)
+
+    client.http = httpx.Client(transport=httpx.MockTransport(respond))
+    with pytest.raises(ModelError) as error:
+        complete(client)
+    assert len(requests) == (3 if status == 429 else 1)
+    assert error.value.transport_events[-1]["http_status"] == status
+    assert (ledger.uncertain_liability > 0) == (status != 429)
+    assert ledger.known_charges == 0 and not list(tmp_path.glob("*.json"))

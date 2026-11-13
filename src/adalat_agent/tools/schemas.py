@@ -1,0 +1,71 @@
+"""Exactly five tools; schemas are used for native calling and strict JSON fallback."""
+
+from typing import Literal, Self
+
+from pydantic import ConfigDict, Field, model_validator
+
+from adalat_agent.retrieval.schemas import SearchQuery
+from adalat_agent.schemas import Contract, FinalAnswer
+
+
+class SearchJudgments(SearchQuery):
+    """Search paragraphs with the fixed hybrid index; all filters are optional."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+
+
+class ReadDocument(Contract):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    doc_id: str = Field(min_length=1)
+    start_para: int = Field(ge=1)
+    end_para: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def check_range(self) -> Self:
+        if self.end_para < self.start_para or self.end_para - self.start_para + 1 > 15:
+            raise ValueError("Read an ascending range of at most 15 paragraphs")
+        return self
+
+
+class GetCitations(Contract):
+    doc_id: str = Field(min_length=1)
+    direction: Literal["cites", "cited_by"]
+
+
+class LookupCase(Contract):
+    query: str = Field(min_length=1, max_length=1000)
+
+
+class Finish(FinalAnswer):
+    """End the episode with a cited answer or a reasoned abstention."""
+
+
+SCHEMAS = {
+    "search_judgments": SearchJudgments,
+    "read_document": ReadDocument,
+    "get_citations": GetCitations,
+    "lookup_case": LookupCase,
+    "finish": Finish,
+}
+DESCRIPTIONS = {
+    "search_judgments": "Hybrid search: paragraph IDs, metadata and snippets. Read for context.",
+    "read_document": "Read inclusive paragraph ordinals from one document; at most 15 per call.",
+    "get_citations": "Find linked cases and citing paragraphs. Read the targets for holdings.",
+    "lookup_case": "Find cases by name or reporter citation, returning matches or not in corpus.",
+    "finish": "End with a cited answer, or abstain with a reason when evidence is insufficient.",
+}
+
+
+def tool_definitions(disabled: set[str] | None = None, *, finish_only: bool = False) -> list[dict]:
+    return [
+        {
+            "type": "function",
+            "function": {
+                "name": name,
+                "description": DESCRIPTIONS[name],
+                "parameters": schema.model_json_schema(),
+            },
+        }
+        for name, schema in SCHEMAS.items()
+        if name not in (disabled or set()) and (not finish_only or name == "finish")
+    ]
