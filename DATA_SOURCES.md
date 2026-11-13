@@ -62,3 +62,11 @@ the Llama 3.1 Community License. Groq serves the larger model remotely. Do not
 commit model weights, secrets, or cached responses by default. Record any new
 data source and its licence before using it; synthetic test fixtures must be
 labelled as synthetic and require no third-party attribution.
+
+Phase 4's draft questions and evidence quotes are derived from this same
+CC BY 4.0 corpus. Private candidate plans retain document IDs, paragraph IDs,
+exact excerpt offsets, and the frozen corpus hash. Human review exports show
+full support paragraphs, case names and original PDF page ranges. Keep these
+local with the held-out questions; the public generation manifests contain
+aggregate counts and provenance only. Any later release of derived questions
+must retain the corpus attribution above and identify model-assisted drafting.

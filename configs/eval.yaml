@@ -10,6 +10,15 @@ testset:
   test_path: data/testset/test.jsonl
   dev_size: 20
   test_size: 60
+  generation:
+    prompt_version: testset-v1
+    candidates_per_seed: 2
+    draft_multiplier: 2
+    max_seeds_per_batch: 2
+    source_characters_per_seed: 1500
+    draft_output_tokens: 2048
+    check_output_tokens: 768
+    retrieval_k: 8
   question_types:
     - single_document_fact
     - multi_document_comparison

@@ -201,6 +201,42 @@ def test_json_protocol_request(tmp_path, monkeypatch, backend):
     )
 
 
+@pytest.mark.parametrize("backend", ["groq", "ollama"])
+def test_structured_data_uses_shared_cache_without_registering_extra_tools(
+    tmp_path, monkeypatch, backend
+):
+    client, ledger, requests, _ = make_client(tmp_path, monkeypatch, backend, protocol="json")
+    schema = {
+        "type": "object",
+        "properties": {"label": {"type": "string"}},
+        "required": ["label"],
+        "additionalProperties": False,
+    }
+    kwargs = {"max_output_tokens": 100, "seed": 42, "temperature": 0.0}
+    messages = [Message(role="user", content="Classify this record")]
+    response = client.complete_structured(messages, schema, **kwargs)
+    cached = client.complete_structured(messages, schema, **kwargs)
+    assert cached.cache_hit and cached.charged_cost_usd == 0
+    assert ledger.known_charges == response.charged_cost_usd
+    body = json.loads(requests[-1].content)
+    assert "tools" not in body and len(tool_definitions()) == 5
+    sent = body["response_format"]["json_schema"]["schema"] if backend == "groq" else body["format"]
+    assert sent == schema
+
+
+def test_interrupt_reserves_unknown_billing(tmp_path, monkeypatch):
+    client, ledger, _, _ = make_client(tmp_path, monkeypatch)
+    client.prepare()
+
+    def interrupt(request):
+        raise KeyboardInterrupt()
+
+    client.http = httpx.Client(transport=httpx.MockTransport(interrupt))
+    with pytest.raises(KeyboardInterrupt):
+        complete(client)
+    assert ledger.uncertain_liability > 0 and ledger._reserved == 0
+
+
 def test_native_finish_uses_one_tool_when_provider_validation_is_disabled(tmp_path, monkeypatch):
     client, _, requests, _ = make_client(tmp_path, monkeypatch)
     client.config.request_options["disable_tool_validation"] = True

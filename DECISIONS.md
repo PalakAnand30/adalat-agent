@@ -622,3 +622,39 @@ reproduces from saved predictions and hashed traces without API calls. Formal
 test questions, scoring, judge calibration and comparative results remain not
 run. Phase 4 must generate review files and stop for Palak's manual checkpoint
 before any test split is frozen or used.
+
+## 2026-11-13 — Grounded, source-reserved question candidates and manual verification
+
+Phase 4 plans a twofold candidate pool, balanced across question type and
+proposed split before generation. Reserve source documents for dev or test with
+seed 42; documents exposed in public Phase 3 smoke traces are assigned to dev.
+Comparisons use cases from the same legal area; tracing uses actual in-corpus
+edges. Source paragraphs are sampled for legal content and supplied as bounded,
+offset-labelled excerpts. Full paragraphs remain in the human review export.
+Source reservation is stricter than a random question split and reduces source
+overlap between dev and test; cases can still recur within a split, a limitation
+for later interpretation.
+
+The configured larger model drafts two narrow questions per source seed.
+Require literal evidence quotes per gold point, existing support IDs, both
+documents for comparison/tracing, and duplicate screening. A separate fresh
+model call checks point support and question relevance. This critic uses the
+same model and is not calibrated ground truth. Unanswerable controls mix
+post-window developments (without asserting they occurred) and missing facts
+in named cases. Hybrid retrieval looks for counter-evidence, with relevant
+bounded windows for screening and full retrieved paragraphs for human review.
+Retrieval cannot establish absence; Palak must confirm unanswerability.
+
+Use cached structured data generation through the same ModelClient, without
+adding a sixth agent tool. Print cost/call/token bounds and require --confirm;
+carry measured and uncertain charges across resumptions under the evaluation
+cost cap. Keep candidates, traces, reserved source IDs and review files ignored;
+commit aggregate manifests and code. Append journals, hash artifacts, and refuse
+resumption after code/config/corpus changes. Preserve review edits when exporting
+again. Model screening never sets verified=true.
+
+The importer requires every candidate decision, reviewer attribution, explicit
+support/absence confirmation, and enough items in every split/type. Flagged rows
+require an edit decision with explanatory notes. Only the completed human CSV
+can produce balanced verified splits and freeze their hashes. Stop after export
+at checkpoint 1; do not run the importer or evaluation on Palak's behalf.

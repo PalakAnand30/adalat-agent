@@ -82,10 +82,52 @@ def main(argv: list[str] | None = None) -> int:
     demo.add_argument("--config-dir", type=Path, default=Path("configs"))
     demo.add_argument("--env-file", type=Path)
     demo.add_argument("--port", type=int, default=7860)
+    draft = commands.add_parser(
+        "draft-testset", help="Draft/screen candidates, export and stop for human review"
+    )
+    draft.add_argument("--config-dir", type=Path, default=Path("configs"))
+    draft.add_argument("--env-file", type=Path)
+    draft.add_argument("--confirm", action="store_true")
+    draft.add_argument("--resume", help="Resume a saved generation run ID")
+    draft.add_argument(
+        "--max-calls", type=int, help="Stop after this many logical calls in this session"
+    )
+    reviewed = commands.add_parser(
+        "import-testset-review", help="Import completed human review and freeze verified splits"
+    )
+    reviewed.add_argument("--config-dir", type=Path, default=Path("configs"))
     args = parser.parse_args(argv)
 
     try:
         config = load_configs(args.config_dir)
+        if args.command == "draft-testset":
+            from adalat_agent.testset.workflow import generate
+
+            if args.max_calls is not None and args.max_calls < 1:
+                raise ValueError("--max-calls must be positive")
+            result = generate(
+                Path.cwd(),
+                config,
+                confirm=args.confirm,
+                env_file=args.env_file,
+                resume=args.resume,
+                max_calls=args.max_calls,
+            )
+            return 0 if result["status"] in ("awaiting_human_review", "not run") else 2
+        if args.command == "import-testset-review":
+            from adalat_agent.agent.workflow import close_resources
+            from adalat_agent.testset.review import import_review
+            from adalat_agent.tools.runtime import CorpusTools
+
+            if not Path(config.eval.checkpoints.testset_review).is_file():
+                raise ValueError("STOP: complete review/testset_review_done.csv before importing")
+            corpus, _ = CorpusTools.from_project(Path.cwd(), config)
+            try:
+                import_review(Path.cwd(), config, corpus)
+            finally:
+                close_resources({}, corpus)
+            print("Verified splits written; test hash frozen. Evaluation has not been run.")
+            return 0
         if args.command == "model-status":
             from adalat_agent.agent.workflow import model_status
             from adalat_agent.data.io import json_text

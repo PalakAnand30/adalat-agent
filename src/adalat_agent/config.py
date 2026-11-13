@@ -235,6 +235,17 @@ class ModelsConfig(Config):
         return self
 
 
+class GenerationConfig(Config):
+    prompt_version: str = "testset-v1"
+    candidates_per_seed: Literal[2] = 2
+    draft_multiplier: Literal[2] = 2
+    max_seeds_per_batch: int = Field(default=2, ge=1, le=2)
+    source_characters_per_seed: int = Field(default=1500, ge=800, le=1800)
+    draft_output_tokens: int = Field(default=2048, ge=512, le=2048)
+    check_output_tokens: int = Field(default=768, ge=256, le=1024)
+    retrieval_k: int = Field(default=8, ge=4, le=20)
+
+
 class TestsetConfig(Config):
     dev_path: str
     test_path: str
@@ -245,6 +256,7 @@ class TestsetConfig(Config):
             "single_document_fact", "multi_document_comparison", "citation_tracing", "unanswerable"
         ]
     ]
+    generation: GenerationConfig = Field(default_factory=GenerationConfig)
 
     @model_validator(mode="after")
     def check_balance(self) -> Self:

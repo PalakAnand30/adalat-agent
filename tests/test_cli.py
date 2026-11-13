@@ -34,3 +34,9 @@ def test_missing_config_directory_exits_with_an_actionable_error(tmp_path, capsy
 def test_invalid_search_count_is_rejected_before_loading_a_model(capsys):
     assert main(["search", "bail", "--k", "0", "--config-dir", str(ROOT / "configs")]) == 1
     assert "greater than or equal to 1" in capsys.readouterr().err
+
+
+def test_human_checkpoint_blocks_import_before_loading_models(capsys, monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    assert main(["import-testset-review", "--config-dir", str(ROOT / "configs")]) == 1
+    assert "STOP: complete" in capsys.readouterr().err

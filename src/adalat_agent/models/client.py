@@ -36,6 +36,7 @@ class ModelClient(Protocol):
     identity: dict
 
     def prepare(self) -> dict: ...
+    def complete_structured(self, messages, schema, *, max_output_tokens, seed, temperature): ...
     def complete(
         self,
         messages: list[Message],
@@ -308,8 +309,27 @@ class HTTPModelClient:
             body["format"] = action_schema(tools)
         return "/api/chat", body
 
+    def complete_structured(self, messages, schema, *, max_output_tokens, seed, temperature):
+        """Generate data without registering an additional application tool."""
+        return self.complete(
+            messages,
+            [],
+            max_output_tokens=max_output_tokens,
+            seed=seed,
+            temperature=temperature,
+            response_schema=schema,
+        )
+
     def complete(
-        self, messages, tools, *, max_output_tokens, seed, temperature, force_finish=False
+        self,
+        messages,
+        tools,
+        *,
+        max_output_tokens,
+        seed,
+        temperature,
+        force_finish=False,
+        response_schema=None,
     ):
         if max_output_tokens < 1:
             raise ModelError("Model output allowance must be positive")
@@ -318,6 +338,17 @@ class HTTPModelClient:
         suffix, body = self._request(
             messages, tools, max_output_tokens, seed, temperature, force_finish
         )
+        if response_schema is not None:
+            if self.config.tool_protocol != "json":
+                raise ModelError("Structured data generation requires JSON protocol")
+            if self.config.backend == "groq":
+                body["response_format"]["json_schema"] = {
+                    "name": "research_data",
+                    "strict": True,
+                    "schema": response_schema,
+                }
+            else:
+                body["format"] = response_schema
         cache_identity = {**self.identity, "context_window": self.config.context_window}
         key = self.cache.key(cache_identity, body)
         start = perf_counter()
@@ -388,6 +419,9 @@ class HTTPModelClient:
                 # time. A small cushion avoids spending the final attempt early.
                 event["retry_wait_seconds"] = min(60.0, max(1.0, delay + 1.0))
                 sleep(event["retry_wait_seconds"])
+        except KeyboardInterrupt:
+            self.ledger.failed(reservation, definitely_rejected=False)
+            raise
         except httpx.HTTPError as exc:
             self.ledger.failed(reservation, definitely_rejected=False)
             raise ModelError(

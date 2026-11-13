@@ -15,7 +15,7 @@ evaluation. Neither human checkpoint has been completed.
 Phase 3's live smoke check passes its plumbing gate with complete usage
 accounting and no provider errors. Many episodes abstain, and local-model
 budget exits remain in the saved results. Answer quality has not been evaluated.
-Next is Phase 4 question generation and human review before freezing the test set.
+Phase 4 provides candidate generation and human review before freezing the test set.
 
 ## Development setup
 
@@ -96,6 +96,29 @@ Stop after exporting test-set review until Palak's completed
 `review/judge_calibration_done.csv` before trusting judge scores. See
 [review instructions](review/README.md). These are future runtime
 requirements; configuration alone does not implement them.
+
+## Candidate generation and review
+
+```sh
+uv run --locked adalat-agent draft-testset
+uv run --locked adalat-agent draft-testset --env-file .env --confirm
+# After an interruption, use the saved run ID:
+uv run --locked adalat-agent draft-testset --resume RUN_ID --env-file .env --confirm
+```
+
+The first command prints a conservative call/token/cost preflight without
+inference. The confirmed command drafts a balanced pool, checks literal evidence
+quotes, runs independent support screening, and searches for counter-evidence
+to unanswerable questions. All candidates remain unverified. Source documents
+are reserved for dev or test before generation; smoke-test sources stay on the
+dev side. Full support paragraphs appear in `review/testset_review.md`.
+
+**Stop for human checkpoint 1.** Follow [the review procedure](review/README.md),
+review every CSV row, and save `review/testset_review_done.csv`. Only then run
+`adalat-agent import-testset-review` to build verified splits and freeze the
+test hash. No evaluation runs automatically. Generation manifests in
+`results/testset_generation/` contain aggregate counts and provenance; draft
+questions, reserved sources, traces and review edits remain ignored locally.
 
 ## Corpus
 
