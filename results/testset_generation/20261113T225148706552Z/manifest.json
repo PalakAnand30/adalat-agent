@@ -1,21 +1,27 @@
 {
   "artifacts": {
-    "calls.jsonl": "c8b8178f6d4d0c64ce6c24345ee97646bd7b6a4ea2be406c350da21c6ff09cff",
-    "candidates.jsonl": "f71d6bb5b46b2e51c7831829f1538a2e7154b51cf4b8ee47d8f00c1ba702cc9d",
-    "checks.jsonl": "dbfb208cff229abc9ca9617e5477844149363f06cd54695796f367e5e5ee7177",
+    "calls.jsonl": "cd35c50f6d90d0d5bac9e1436cbd23c6216ac063f4687db7aa2ca3307cae2229",
+    "candidates.jsonl": "1f156a033db4e7c9d1211f6745ce52cf93952c50b67326ee741909e8fa09b9d4",
+    "checks.jsonl": "52c85d0adf5bb49ae861fc6e4b10f0c19faacc7e1c45e665a828d0d5ade160e3",
     "partitions.json": "a7e4973d3da5ee2df1b11ef99915086864015fb3bc931961529d2d8e729584f0",
     "plan.jsonl": "8071b546e99bdd5f1f9f8af272fcce9ba014819f30e653d21b4d70d0afcfb147"
   },
   "automatic_pass_counts": {
-    "dev:single_document_fact": 9
+    "dev:citation_tracing": 5,
+    "dev:multi_document_comparison": 7,
+    "dev:single_document_fact": 9,
+    "dev:unanswerable": 5
   },
-  "calls": 12,
-  "candidate_count": 10,
+  "calls": 57,
+  "candidate_count": 36,
   "candidate_counts": {
-    "dev:single_document_fact": 10
+    "dev:citation_tracing": 10,
+    "dev:multi_document_comparison": 10,
+    "dev:single_document_fact": 10,
+    "dev:unanswerable": 6
   },
-  "candidates_sha256": "f71d6bb5b46b2e51c7831829f1538a2e7154b51cf4b8ee47d8f00c1ba702cc9d",
-  "checked_count": 10,
+  "candidates_sha256": "1f156a033db4e7c9d1211f6745ce52cf93952c50b67326ee741909e8fa09b9d4",
+  "checked_count": 36,
   "config": {
     "agent": {
       "budgets": {
@@ -314,7 +320,7 @@
     "generation": "60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c",
     "manifest_sha256": "20d4d50091aaa2bbce8c4b692beabc9e62e0fcd1bc2fe2cffa0d261fed6c8e8a"
   },
-  "known_charges_usd": 0.0218856,
+  "known_charges_usd": 0.09927440000000004,
   "manifest_path": "results/testset_generation/20261113T225148706552Z/manifest.json",
   "model_identity": {
     "backend": "groq",
@@ -373,14 +379,59 @@
     "data/testset/generation/20261113T225148706552Z/traces/check-0007.jsonl": "e09347fc2df4801abc9f09169c9bb0fedc4e418f6d63aca40a6c7035121044f1",
     "data/testset/generation/20261113T225148706552Z/traces/check-0009.jsonl": "6c0b0087b9470907305e98e7734892a44834ade5b9ff30642c477252f459115d",
     "data/testset/generation/20261113T225148706552Z/traces/check-0011.jsonl": "1cae1f9edb36cef3c51626873edcb8fe8d671f017af709e99a381f3ae253d93e",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0014.jsonl": "26261b9a2d2396a79713bdca0bf79b6becb426b37c1426be94914b855bfa2ab0",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0016.jsonl": "8ba6224739f7379b8bb7cec498a03e93bb14d398ce5bd0b5d1dcd475057fdadf",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0018.jsonl": "915735759e970b1e847336d7c25c5bb677652cea266e141ebebd07ad2df6120d",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0020.jsonl": "e7e8347b5f9defb3d085de7d5542cf047c49e1eb716668103eb5fa8d6f75e977",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0022.jsonl": "4887fa1b9b162276d93551f637c47baa156efb5a29caa8e4127e33342546529d",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0023.jsonl": "c7e133a238acbed25f8e9690204c5dccc99f5aa7db71625de4efdb25d6f54a8a",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0025.jsonl": "13ab9b838bb96f497139716daa34355f44be484aa10d9a1bf7d5c150a1690603",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0027.jsonl": "f9d73da9b60036ba6565483a034d364823f9a4eb1cef3f1139fbf92932be7dc5",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0028.jsonl": "f4fd29370727331e7d3a37ed809762c96c1deb1f9b0910da99dbaf1169d3e5be",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0031.jsonl": "05776c9d9f237eacf881f7c76a64e1f58f8489507e0f77b2e67489d391df7ecc",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0032.jsonl": "54938891704ba215c521735c1a120fea44e7a2ef4c2be464e9d2c5d100b3aeab",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0035.jsonl": "21a315c901fde9041019c0f54939cd4e71ac9f8e0bd99f28f25719cae8a3aa69",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0037.jsonl": "4f828868f9dcee58da0a11cd1bf742566332c66defe07d104727d2de4e5b0fb0",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0039.jsonl": "fd24772499259e28bc104e44b0bd1c0c634009c29cf4103abd6a67e73254a7e1",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0040.jsonl": "3e926663d2046be049b0e105e78a687c66a068eb5131abd1e8f8b4e3425d094b",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0042.jsonl": "18d7f3f25250bcda16ac136e59ee6b16a67b980468a38470b6f80b737cd785f8",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0044.jsonl": "37afe7a671ad8ebee3185ddb4cce871d2ab5413e11cd2d307e12e418ee0db54b",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0045.jsonl": "c60fc4e5c6865778732e66742397ea072815fd0d94816338d3f7a1aad8d93720",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0047.jsonl": "11ea49c2512bd8a4be530ce6f955296dc1401916aa8ea392eaac73d55e8fc774",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0049.jsonl": "821021d78ee277d2f9c21c297423bf46b1cb62de7bfd2c64a8e39be18d13aa67",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0050.jsonl": "dc3afaf330498e05c26f45f6dab9ae0fc6b5a0bb397e5378db286a26d4b1bbfa",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0052.jsonl": "fde7da788f97ce7ab7c4109c13ba90b70c4372f428e233177ef7a087cabe3f8a",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0053.jsonl": "fc77c4c441d6b7f3e71eafdfe8e3d944978255c71f3078a27b44874937eaa208",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0055.jsonl": "313a588eaa11898b0349436293bfddc4056e99b6269b040b438833d42dd48f19",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0056.jsonl": "ef83a518bce4c03f31696d24cae0ba3951ef6a81200dadb8310a831efaf542a9",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0001.jsonl": "b6672367e572c7deb70db190f120f522b54487c3227b50305bb47687f7b89968",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0003.jsonl": "3988909a73d811872549c204fabece1f346d66629066851f73d5743cbc8f7005",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0005.jsonl": "fa175998f305dad42a4ec67f19e7ea06a0e353e8521bcace5ff8ac68fa95f27d",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0006.jsonl": "c78b27e601d92ea38876446835798875c4706697aad0ee5fd3081d1e99a456b8",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0008.jsonl": "576af8c1049e7dfd4be1ed1916a6dbd442f5c698c5d9123b1295ed01a51af930",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0010.jsonl": "484360cd5913dbb4f68ca02c1776933e746bdc1a8a1c31a945ad5bc3257d24ef",
-    "data/testset/generation/20261113T225148706552Z/traces/draft-0012.jsonl": "3b0967ee5ca1f531faf051a52f6614f4f31ea75cd00085ff73249b53ca3851f9"
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0012.jsonl": "3b0967ee5ca1f531faf051a52f6614f4f31ea75cd00085ff73249b53ca3851f9",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0013.jsonl": "bb8b347f33862ca90a97fbde941a6c8eb047396bd5f62a784a198d467ec12810",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0015.jsonl": "61210fc47e4751321f5931bb607940681c5c304927b121d6da3ba44e75cc346f",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0017.jsonl": "89267912f2354366db0df9ee9cd3267ba3ef14823850960d59a69f02b417c5d9",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0019.jsonl": "ff68c37427d60e04ae525bb3aac02298eb74c8844ae83a74480056a83196fdb1",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0021.jsonl": "33e3b35436e899ad5305606dbc22886bdae3f50247425a0a2649c82cd7965b95",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0024.jsonl": "9a7a6b6fde79001884518b14e5b41e34ccce417fc07a51adef4ed3571d7196d2",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0026.jsonl": "093270052c540e388185340132ef30cba9f66b0d816023e61b72d6fc1b5bcb87",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0029.jsonl": "458ea51256362f54e8fab237cf7f5c8e693f0ae7dfe3662a1e2472b47c980207",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0030.jsonl": "4141b702c0902f11049e45ee88fc0d41dcca6178fd84c805eba13ad2bda75c30",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0033.jsonl": "0b34bf96f461266846442fc91dc1d44f97cc20f8128c30b671bd49fa5cb3bb68",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0034.jsonl": "24815dc8cdf03c7984a24bcd75886cf8c2e57da6ae79da14200d467f1c8f76fe",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0036.jsonl": "cf6799c7adfb799fb9fbdae6a6c9944c3c5ad56f18296f62553b0883795ebddb",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0038.jsonl": "305a907d643607825843ec4331f67e854dfad2ce8590315a74ffded8081cecf8",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0041.jsonl": "62a5fd2826b8357c72637c04c7fa274b72ad2e3d435a9d9aeeae2bb789fc7cd2",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0043.jsonl": "d53ccf3bf5125ba334a48741269badde95cf49c720146a2f3c0c3b03360e0357",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0046.jsonl": "01cdf948b796989d1db7802efc1501d99a168937ff6d8066a8d2e64fadba526f",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0048.jsonl": "e19985763337f3f849db31fd726c3bbc15c2e7dbae7e2c36687e7ead1470717d",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0051.jsonl": "c023c44c4052405eff2ccd8be7bdb69698c34b01596faac1cde5e04f00c2bb0f",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0054.jsonl": "d487d96f51f185576386605a3e45aa117eaecccfe536a7066ebe9a96dca118d2",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0057.jsonl": "79ef5ef20fb2c9b88d5dfa58bf9eda779f26f3911f55fa0d0da94cf34d485c74"
   },
-  "uncertain_cost_liability_usd": 0.0168624,
-  "updated_at": "2026-11-13T23:46:47.386077+00:00"
+  "uncertain_cost_liability_usd": 0.0605928,
+  "updated_at": "2026-11-14T00:04:19.339850+00:00"
 }

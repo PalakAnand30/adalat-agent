@@ -719,3 +719,18 @@ this driver. The generator's cumulative cost ledger remains authoritative.
 This orchestration does not alter the generation fingerprint or select answers
 by their evaluation performance. Tests prevent repeated retries of the same
 stage. All questions remain unverified pending the human checkpoint.
+
+## 2026-11-14 — Owner pauses generation after account daily-quota rejection
+
+The active run `20261113T225148706552Z` reached Groq's organization-level daily
+token quota. Preserve the partial review exports, all candidates and screening
+records, API cache, failed attempts, measured charges and uncertain reservations.
+Palak chose to resume later without upgrading. Stop inference; do not rotate
+credentials, switch the generation model or fabricate replacement questions.
+The run can resume with the same sources, prompts, model and cumulative budget.
+
+The complete candidate pool has not been generated, so human checkpoint 1 is
+not ready for final import. No working completed-review file or formal split
+was created, and the test hash remains null. Partial review notes may be added
+to the CSV and will be preserved on resumption. The public owner-pause snapshot
+records progress from saved artifacts; no answer-quality results are claimed.

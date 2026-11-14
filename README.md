@@ -99,6 +99,9 @@ requirements; configuration alone does not implement them.
 
 ## Candidate generation and review
 
+Generation is paused for account quota recovery. The current review exports are
+a partial preview; resume the saved run before completing the review checkpoint.
+
 ```sh
 uv run --locked adalat-agent draft-testset
 uv run --locked adalat-agent draft-testset --env-file .env --confirm
