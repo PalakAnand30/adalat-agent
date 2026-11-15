@@ -1,0 +1,21 @@
+{
+  "candidate_count": 130,
+  "checked_count": 130,
+  "http_status": 429,
+  "human_checkpoint_ready": false,
+  "known_new_call_list_price_usd": 0.36839599999999983,
+  "provider_reported_tokens_requested": 1888,
+  "provider_reported_tokens_used": 198745,
+  "quota_tokens_per_day": 200000,
+  "recorded_at": "2026-11-15T13:47:15.271906+00:00",
+  "remaining_candidates": 30,
+  "resume_command": "uv run --locked adalat-agent draft-testset --resume 20261113T225148706552Z --env-file .env --confirm",
+  "retry_after_seconds_for_one_request": 274.0,
+  "run_id": "20261113T225148706552Z",
+  "source_error_cache_key": "error-8758c08d28c5d9c43823e848bccd3f39a4de07c74eb6ea849616c58cb129f97b",
+  "source_trace_path": "data/testset/generation/20261113T225148706552Z/traces/draft-0195.jsonl",
+  "stop_reason": "provider_daily_token_quota",
+  "target_candidates": 160,
+  "test_split_frozen": false,
+  "unknown_billing_reservation_usd": 0.0850264
+}

@@ -746,3 +746,17 @@ traces and uncertain reservations. Quota and unrelated errors remain ineligible.
 Tests cover capacity recognition and the shared retry ceiling. The generation
 fingerprint and question criteria remain unchanged, including after proposed
 test questions started being drafted.
+
+## 2026-11-15 — Preserve the partial pool at the next daily-quota boundary
+
+The resumed run completed all fact, comparison and tracing candidates before
+Groq rejected the first remaining test unanswerable batch at its daily token
+quota. The existing no-upgrade preference remains in force. Stop inference
+and retain the exact sources, prompts, model and cumulative spending state for
+the next resume. The data-derived `quota_stop_20261115.json` snapshot records
+progress and provider quota metadata without exposing held-out question text.
+
+Verify all private artifact hashes and trace hashes, CSV/check/candidate ID
+agreement, and full available support text in the Markdown export. Generation
+is still incomplete, so checkpoint 1 is not ready for final import. No completed
+review file, verified split or frozen test hash has been created.
