@@ -59,7 +59,7 @@ uv run --locked adalat-agent draft-testset --resume RUN_ID --env-file .env --con
 The generator preserves review edits on resumption and refuses to overwrite a
 completed review file. A partial generation is not ready for final import.
 
-For a provider-rejected JSON response, the optional recovery driver permits
+For rejected JSON or an explicit temporary over-capacity response, the driver permits
 only one additional attempt per failed stage and keeps the same cumulative
 spending cap. It does not retry quota failures:
 

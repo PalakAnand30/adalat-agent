@@ -48,3 +48,32 @@ def test_recovery_does_not_retry_quota_or_other_provider_errors(tmp_path):
         + "\n"
     )
     assert not driver["retryable"](tmp_path, {"private_dir": "."})
+
+
+def test_recovery_allows_one_explicit_temporary_capacity_response(tmp_path):
+    driver = runpy.run_path(Path(__file__).resolve().parents[1] / "scripts/resume_testset.py")
+    row = {"status": "error", "stage": "draft", "ids": ["seed"], "trace_path": "trace.jsonl"}
+    (tmp_path / "calls.jsonl").write_text(json.dumps(row) + "\n")
+    (tmp_path / "trace.jsonl").write_text(
+        json.dumps(
+            {
+                "kind": "generation_error",
+                "data": {"transport_events": [{"http_status": 503, "error_cache_key": "capacity"}]},
+            }
+        )
+        + "\n"
+    )
+    cache = tmp_path / "results/cache"
+    cache.mkdir(parents=True)
+    (cache / "capacity.json").write_text(
+        json.dumps(
+            {
+                "raw_response": {
+                    "error": {"message": "Model is currently over capacity. Please back off."}
+                }
+            }
+        )
+    )
+    assert driver["retryable"](tmp_path, {"private_dir": "."})
+    (tmp_path / "calls.jsonl").write_text((json.dumps(row) + "\n") * 2)
+    assert not driver["retryable"](tmp_path, {"private_dir": "."})

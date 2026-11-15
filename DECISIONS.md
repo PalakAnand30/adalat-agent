@@ -734,3 +734,15 @@ not ready for final import. No working completed-review file or formal split
 was created, and the test hash remains null. Partial review notes may be added
 to the CSV and will be preserved on resumption. The public owner-pause snapshot
 records progress from saved artifacts; no answer-quality results are claimed.
+
+## 2026-11-15 — Resume unchanged generation and back off on explicit capacity errors
+
+Palak resumed Phase 4 after quota recovery. Keep the same source reservation,
+prompts, model, cache and cumulative cost ledger. Groq returned temporary HTTP
+503 over-capacity responses on separate batches. Extend only the external
+recovery driver to recognize that explicit response, wait before retrying, and
+permit at most one additional attempt per stage. Retain all failed-response
+traces and uncertain reservations. Quota and unrelated errors remain ineligible.
+Tests cover capacity recognition and the shared retry ceiling. The generation
+fingerprint and question criteria remain unchanged, including after proposed
+test questions started being drafted.

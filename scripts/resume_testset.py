@@ -1,4 +1,4 @@
-"""Explicit, bounded recovery from provider-rejected JSON; never edits candidates."""
+"""Bounded recovery from rejected JSON or temporary capacity; never edits candidates."""
 
 import argparse
 import json
@@ -22,11 +22,19 @@ def retryable(root, run):
     events = [json.loads(line) for line in (root / last["trace_path"]).read_text().splitlines()]
     errors = [e for e in events if e["kind"] == "generation_error"]
     transport = errors[-1]["data"].get("transport_events", []) if errors else []
-    return bool(
-        transport
-        and transport[-1].get("http_status") == 400
-        and transport[-1].get("provider_error_code") == "json_validate_failed"
-    )
+    if not transport:
+        return False
+    event = transport[-1]
+    if event.get("http_status") == 400:
+        return event.get("provider_error_code") == "json_validate_failed"
+    if event.get("http_status") == 503 and event.get("error_cache_key"):
+        cache = root / run.get("config", {}).get("models", {}).get("cache_dir", "results/cache")
+        response = json.loads((cache / (event["error_cache_key"] + ".json")).read_text())
+        raw = response.get("raw_response", {})
+        error = raw.get("error", {}) if isinstance(raw, dict) else {}
+        message = error.get("message", "") if isinstance(error, dict) else ""
+        return "over capacity" in message.lower()
+    return False
 
 
 def main():
@@ -47,7 +55,7 @@ def main():
         flush=True,
     )
     if not args.confirm:
-        print("No calls made. Pass --confirm to resume with bounded invalid-JSON recovery.")
+        print("No calls made. Pass --confirm to resume with bounded provider recovery.")
         return 0
     for _ in range(run["estimate"]["max_calls"] + 1):
         run = json.loads(path.read_text())
@@ -55,14 +63,14 @@ def main():
             print("STOP: human review required. No splits frozen.")
             return 0
         if not retryable(root, run):
-            print("Stopped: failure is not eligible for another bounded JSON retry.")
+            print("Stopped: failure is not eligible for another bounded provider retry.")
             return 2
         print(
             f"Resuming {args.run_id}: drafted={run.get('candidate_count', 0)}, "
             f"checked={run.get('checked_count', 0)}",
             flush=True,
         )
-        time.sleep(10)
+        time.sleep(30)
         result = subprocess.run(
             [
                 sys.executable,
