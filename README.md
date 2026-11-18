@@ -95,12 +95,15 @@ Stop after exporting test-set review until Palak's completed
 `review/testset_review_done.csv` exists and validates. Stop again for
 `review/judge_calibration_done.csv` before trusting judge scores. See
 [review instructions](review/README.md). These are future runtime
-requirements; configuration alone does not implement them.
+requirements for evaluation and judge calibration; configuration alone does not
+implement those later phases. The test-set review importer already enforces
+the completed-review checkpoint.
 
 ## Candidate generation and review
 
-Generation is paused for account quota recovery. The current review exports are
-a partial preview; resume the saved run before completing the review checkpoint.
+Generation and automatic screening are complete. The full review exports are
+ready for manual annotation; all candidates remain unverified until that review
+is completed and imported. Do not run evaluation or freeze a split yet.
 
 ```sh
 uv run --locked adalat-agent draft-testset

@@ -760,3 +760,23 @@ Verify all private artifact hashes and trace hashes, CSV/check/candidate ID
 agreement, and full available support text in the Markdown export. Generation
 is still incomplete, so checkpoint 1 is not ready for final import. No completed
 review file, verified split or frozen test hash has been created.
+
+## Phase 4 — Full candidate pool ready for the human checkpoint
+
+The saved generation run `20261113T225148706552Z` has finished drafting and
+screening the complete planned pool under the unchanged generation protocol.
+Its status is `awaiting_human_review`. Keep the earlier quota-stop snapshots,
+failed-response traces, cache entries, measured charges and uncertain-billing
+reservations as history. No answer-quality results are inferred from screening.
+
+The data-derived `review_checkpoint.json` records the balanced candidate counts,
+export hashes and pending verification state. Verify every private artifact
+hash and trace hash, candidate/check/review ID agreement, reserved source
+separation, and full available gold/counter-evidence paragraphs in the Markdown
+export. Automatic pass is not human verification; flagged drafts remain visible
+for explicit rejection or correction with notes.
+
+Stop at AGENTS.md section 7.3. Palak must review every row, correct answer points,
+confirm support or corpus unanswerability, and save the completed review file.
+Do not import splits, freeze a test hash, run evaluation or fill human decisions
+on her behalf. Both formal splits remain absent and the global test hash null.

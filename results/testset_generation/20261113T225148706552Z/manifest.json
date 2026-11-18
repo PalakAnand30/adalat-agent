@@ -1,8 +1,8 @@
 {
   "artifacts": {
-    "calls.jsonl": "50909d2269fe6da71f082e64471ec824bcc859b6f5a00ad781b11362bc552be7",
-    "candidates.jsonl": "cfb39f19fda849e0729d1310ff2bf8df7f4b8d95fd2c46b4cddba578a677c482",
-    "checks.jsonl": "f3c3a7dab6c1f9492eaf64b330fb1369a1f88b14df7aea9544cd84dd5cabb26e",
+    "calls.jsonl": "b9f32814bd30a9ee9634a3ecbbf04551562fe2649c1fea3c2fb765a34d17c2f1",
+    "candidates.jsonl": "2068191e8f0ffdcda235120f4ae86ef8f67072a454111132a08a1074c02d837c",
+    "checks.jsonl": "a91244aee2d473640e05984107ba4bb8711003751e888b0dda311ebf24311d3d",
     "partitions.json": "a7e4973d3da5ee2df1b11ef99915086864015fb3bc931961529d2d8e729584f0",
     "plan.jsonl": "8071b546e99bdd5f1f9f8af272fcce9ba014819f30e653d21b4d70d0afcfb147"
   },
@@ -13,10 +13,11 @@
     "dev:unanswerable": 8,
     "test:citation_tracing": 17,
     "test:multi_document_comparison": 20,
-    "test:single_document_fact": 20
+    "test:single_document_fact": 20,
+    "test:unanswerable": 27
   },
-  "calls": 195,
-  "candidate_count": 130,
+  "calls": 244,
+  "candidate_count": 160,
   "candidate_counts": {
     "dev:citation_tracing": 10,
     "dev:multi_document_comparison": 10,
@@ -24,10 +25,11 @@
     "dev:unanswerable": 10,
     "test:citation_tracing": 30,
     "test:multi_document_comparison": 30,
-    "test:single_document_fact": 30
+    "test:single_document_fact": 30,
+    "test:unanswerable": 30
   },
-  "candidates_sha256": "cfb39f19fda849e0729d1310ff2bf8df7f4b8d95fd2c46b4cddba578a677c482",
-  "checked_count": 130,
+  "candidates_sha256": "2068191e8f0ffdcda235120f4ae86ef8f67072a454111132a08a1074c02d837c",
+  "checked_count": 160,
   "config": {
     "agent": {
       "budgets": {
@@ -326,7 +328,7 @@
     "generation": "60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c",
     "manifest_sha256": "20d4d50091aaa2bbce8c4b692beabc9e62e0fcd1bc2fe2cffa0d261fed6c8e8a"
   },
-  "known_charges_usd": 0.36839599999999983,
+  "known_charges_usd": 0.4505039999999999,
   "manifest_path": "results/testset_generation/20261113T225148706552Z/manifest.json",
   "model_identity": {
     "backend": "groq",
@@ -378,7 +380,7 @@
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.11.15"
   },
-  "status": "partial",
+  "status": "awaiting_human_review",
   "traces_sha256": {
     "data/testset/generation/20261113T225148706552Z/traces/check-0002.jsonl": "9227ab4141f0741f0a0fbd35014be9c5a86290d737f6a05aa396d420520c1ba3",
     "data/testset/generation/20261113T225148706552Z/traces/check-0004.jsonl": "a1671c3a511628bab958b99b0bc9f9c6297e2d6c90ab3138dc7ad3f3894fa7ff",
@@ -485,6 +487,39 @@
     "data/testset/generation/20261113T225148706552Z/traces/check-0190.jsonl": "bb80688dc472929e430cc46bedf1b53c599b603f0daeb53b3827e5effe21ad7c",
     "data/testset/generation/20261113T225148706552Z/traces/check-0192.jsonl": "9c35f2655d580da2dd5ff4257b492c4e55453438534a74f9f1a61645a5ba3509",
     "data/testset/generation/20261113T225148706552Z/traces/check-0194.jsonl": "1e45d7b4f1b968a93eda793150fed8caff6b8b340e836a6cc4f2e6fd7e51fa6a",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0197.jsonl": "ca46c22cbfce64dabbe2909f904214a02b94f341c6d64cc9eb3265a9d7f6dbcb",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0198.jsonl": "bed9d7544d70d29ecbb10adb74d9c5ddc6558e8c5c2b5df649fed02f911d4d73",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0200.jsonl": "2a98f9f185b838344657924ba9da16b9daabf37e3ce8e4fcda8d0f92fbd271d2",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0201.jsonl": "49deab477bae61b3a0b2655891c913bdf1e6c594df5614d3b1ba4d2c70afc31a",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0203.jsonl": "c75966e783d79ded23c114e977683b240fdbe926d8a1b2388959668af9dbf43e",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0204.jsonl": "449723e2d5f80f67b6b9b5c86111fd3a011e8dfd3d9df37b6e2e0d3e2aaeb12c",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0206.jsonl": "ce85412e97ac12b270571634e7d64db4082f8f0f9c684efbd9a892161700ed7b",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0207.jsonl": "b9cec5ae857fd18da0c90882bb63a1bc68d3b311564f1dd3de8f817c158c9507",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0209.jsonl": "d8f07042750052ffabba6c803f2eaf79525600f4d32752e9149e7aca26b45351",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0210.jsonl": "8a54127da2bed89946f7b95963215dbc7de1138142eba94ebb53c839fdc5fb4f",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0211.jsonl": "b163bb68b4250899f2211642c821b843ad6bb13df1ac82bc7229072b3d5abe2f",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0213.jsonl": "61f88c7a49642324d98d409e63e1fc9bcfbacbbd5137efc0922d105a008ac347",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0214.jsonl": "aaf2d2b0a6d056021822c92c0764d489e41468a16910d2e9f359d3f7275cb994",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0215.jsonl": "60df9d89a00dbc4295552da2ed6669a3cdde9a00dec8b722c3281cbb4a83ae0c",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0217.jsonl": "298f2ce5961ff2961a3859880fadb84e7df421f4cb633c4a445783a61f108ddd",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0218.jsonl": "2819011adc506de39638a1ad4041583623a392bba1ebf98137ccafb1e4bc20fe",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0220.jsonl": "55f77424ff729cc04557d0a44910d2214d9b14bce829f552bcecfd04949ff9f7",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0221.jsonl": "4d179394996c5f2d5c1a47c91ce8e4668a382b4357d593572179ab0aa6d095a7",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0222.jsonl": "f57295ab0dd270f4af5e5aecf8f464d8c69e4265cebe5f4ab85c9b4bc2f158ae",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0225.jsonl": "98a828086cfc14dc1040b11d3df32e143791cb861ec7241d89087cc7cb86a5fc",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0226.jsonl": "9ebc0b6bd2c6b539f97441f0c0047b8e549a99220934932f1d7ffcff20cdc850",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0228.jsonl": "b54b1fe5f9a1077ea1098a139b75f8d286f9b20c9fa607072f292de30c58aad1",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0229.jsonl": "f4e1307df7f3d3ab35c3ab977659f349eef1fc7dce685a20e7fbc4d376494794",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0231.jsonl": "8e156e5a96bf063807012135665a0043d072dc1177380c616ce9634d2cff67f3",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0232.jsonl": "243b2cb4df82b7f56120fc2ba5a61a04cbba301c4034b4b3b6377c06f5056242",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0234.jsonl": "65079e70f873f28ea4834ff07d5bc1f2ce95d3d8ce42268c4ad69688ee7dcfbc",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0235.jsonl": "fe4fc67ba298749cd31f0df333fde55b0171b29ac82c7e7cc11ef6c424714835",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0237.jsonl": "eeda1772c2b337ddab661697dc4e78e68df6f82e6e392a80081b4f61db6c6c43",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0238.jsonl": "274c4e6583ff226a6a2b2caa77e8d5930783526eaae0def97831687aafa1fa37",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0240.jsonl": "5566146ba4071af9f4a4e79379314d56946714b603fc7b1768229bcfd76c0010",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0241.jsonl": "fd20f66699d0406f89a4a32c372ce0f92fbb8b37e99e3361fa993de4d18289c8",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0243.jsonl": "e1a25526fff28ecf4c3717ec8eb54dccbdbaadf50be19b54c6cd4d21b18c2701",
+    "data/testset/generation/20261113T225148706552Z/traces/check-0244.jsonl": "83eef51b8e6b8c7e904c5081d4e2f871b5f63ce22db183df30b5f8cebe1f0646",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0001.jsonl": "b6672367e572c7deb70db190f120f522b54487c3227b50305bb47687f7b89968",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0003.jsonl": "3988909a73d811872549c204fabece1f346d66629066851f73d5743cbc8f7005",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0005.jsonl": "fa175998f305dad42a4ec67f19e7ea06a0e353e8521bcace5ff8ac68fa95f27d",
@@ -574,8 +609,24 @@
     "data/testset/generation/20261113T225148706552Z/traces/draft-0188.jsonl": "f0161dff96ed42678347b28b0e9d6afa3e3b52ebd20d1adb420818153b11d52c",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0191.jsonl": "7984700d012d8de559a14e8545b80222b561be1354a25d613bcb7476ec9227f7",
     "data/testset/generation/20261113T225148706552Z/traces/draft-0193.jsonl": "a34fdf563fd5927370fa7c16ee2da51f6a1061d1524ac964b877fd68a5a1e7da",
-    "data/testset/generation/20261113T225148706552Z/traces/draft-0195.jsonl": "30fc47d0b35e3265fec6b0e762c08cfc786f9d141faf46fe43b49af555ba7ce9"
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0195.jsonl": "30fc47d0b35e3265fec6b0e762c08cfc786f9d141faf46fe43b49af555ba7ce9",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0196.jsonl": "123c82619c2d39e92fb01765950cb3c1bc84299de88b39e9563727bc90fa947f",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0199.jsonl": "ef377ea60246a2bebedb315383850ea6f0ddb757150140b5dd947d9ebae26ad8",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0202.jsonl": "ccf675cf82f803229a684468d3e1e12216551216b4af539e397f007ddfd63b37",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0205.jsonl": "4a716f5120126b92e4fe0a9536acf3d213b89c719906cc1e0d175b2212dfbe5c",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0208.jsonl": "6c0ae14abe36fb4da943bf4ea24c88d754e5c54225becc0c3aa5556223f3a8aa",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0212.jsonl": "ffbf78bcf839b090eb576a8e6678f10f90086688b892d7b6738b36f14fd7884b",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0216.jsonl": "eb6554a4bf070e77f85a228b35a902c6202c966e36ac7cc2343f009336980855",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0219.jsonl": "f820fc21e5e0f83bfe9a751fddb7b4cd655c323cc873b76d1000860357c7700f",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0223.jsonl": "3fba990486a55c2934e595bbd51b848cd0c482c557315f646dad2194f0dafcb6",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0224.jsonl": "f5e17f0f98914fde7e7fd6b2eebef4fd54c3f597a6a5b981ded8e751a7311777",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0227.jsonl": "cbe1e5e731b42401ebce310bfd4b8bf11371808f7621f85a9c5060059890e558",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0230.jsonl": "b42045f3bc4b5664dfff95fdaa70746156d884b76fcdff29a4e731fd578d453d",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0233.jsonl": "70d763e83492f482a8791ce89438fbde8c48e4469e866f49a2363810b641b1a7",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0236.jsonl": "cfa38a81f45281f939a6d165151de277b6e494e0f104d5898a3d9dd264b63c8c",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0239.jsonl": "27efc3df64ae49165f1e64536b9e853222a308c1aeae897302a1ca8fc4d24fee",
+    "data/testset/generation/20261113T225148706552Z/traces/draft-0242.jsonl": "767eb8e4efc33f1fcbe94c51258571c959b2496a812dd9d195bba7c7f2e1f7d8"
   },
-  "uncertain_cost_liability_usd": 0.0850264,
-  "updated_at": "2026-11-15T13:42:07.795326+00:00"
+  "uncertain_cost_liability_usd": 0.1151688,
+  "updated_at": "2026-11-18T12:15:17.332426+00:00"
 }
