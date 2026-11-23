@@ -1,4 +1,4 @@
-"""Lossless review export and a strict, offline human-checkpoint importer."""
+"""Lossless review export and offline import with explicit review provenance."""
 
 import csv
 import json
@@ -17,6 +17,7 @@ EDITABLE = (
     "support_confirmed",
     "unanswerable_confirmed",
     "reviewer",
+    "review_method",
     "review_notes",
 )
 FIELDS = (
@@ -34,6 +35,7 @@ FIELDS = (
     "support_confirmed",
     "unanswerable_confirmed",
     "reviewer",
+    "review_method",
     "review_notes",
 )
 
@@ -100,7 +102,7 @@ def export_review(root, run, corpus):
             **{k: "" for k in EDITABLE[3:]},
         }
         if row["id"] in old:
-            row.update({k: old[row["id"]][k] for k in EDITABLE})
+            row.update({k: old[row["id"]].get(k, "") for k in EDITABLE})
         rows.append(row)
         markdown.extend(
             [
@@ -151,7 +153,9 @@ def export_review(root, run, corpus):
     return rows
 
 
-def import_review(root, config, corpus):
+def import_review(root, config, corpus, *, review_method="human"):
+    if review_method not in ("human", "ai"):
+        raise ValueError("review_method must be human or ai")
     done = root / config.eval.checkpoints.testset_review
     if not done.is_file():
         raise ValueError(f"STOP: human checkpoint pending. Complete {done} first.")
@@ -191,6 +195,15 @@ def import_review(root, config, corpus):
             raise ValueError(f"Missing or invalid review decision: {row['id']}")
         if decision == "reject":
             continue
+        # Old review exports predate the method column and default to human.
+        # An AI-labelled CSV requires explicit opt-in and can never silently
+        # satisfy the human checkpoint through the default import command.
+        row_method = (row.get("review_method") or "human").strip().lower()
+        if row_method != review_method:
+            raise ValueError(
+                f"Review method mismatch for {row['id']}: CSV={row_method}, "
+                f"import={review_method}; use the matching --review-method"
+            )
         if not row["reviewer"].strip():
             raise ValueError(f"Reviewer name required: {row['id']}")
         original = originals[row["id"]]
@@ -213,7 +226,7 @@ def import_review(root, config, corpus):
         answerable = seed["type"] != "unanswerable"
         confirmation = "support_confirmed" if answerable else "unanswerable_confirmed"
         if row[confirmation].strip().lower() != "yes":
-            raise ValueError(f"Manual {confirmation}=yes required: {row['id']}")
+            raise ValueError(f"{review_method} review {confirmation}=yes required: {row['id']}")
         for para_id in support:
             if (
                 para_id not in corpus.paragraphs
@@ -240,7 +253,8 @@ def import_review(root, config, corpus):
                 answerable=answerable,
                 split=seed["split"],
                 verified=True,
-                notes=f"Reviewed by {row['reviewer']}: {row['review_notes']}",
+                verification_method=review_method,
+                notes=(f"{review_method} review by {row['reviewer']}: {row['review_notes']}"),
             )
         )
     chosen = []
@@ -269,13 +283,22 @@ def import_review(root, config, corpus):
     for split, path in paths.items():
         write_jsonl(path, [r.model_dump() for r in chosen if r.split == split])
     manifest["test_set"].update(
-        sha256=sha256_file(paths["test"]), frozen_at=datetime.now(UTC).isoformat()
+        sha256=sha256_file(paths["test"]),
+        frozen_at=datetime.now(UTC).isoformat(),
+        verification_method=review_method,
     )
-    manifest["human_checkpoints"]["testset_review"] = {
+    review_record = {
         "status": "completed",
+        "review_method": review_method,
+        "human_verified": review_method == "human",
         "review_sha256": sha256_file(done),
         "generation_run": run["run_id"],
         "verified_counts": dict(Counter(r.split for r in chosen)),
+    }
+    manifest["testset_review"] = review_record
+    manifest["human_checkpoints"]["testset_review"] = {
+        **review_record,
+        "status": "completed" if review_method == "human" else "replaced_by_ai_review",
     }
     manifest["dev_set"] = {
         "path": config.eval.testset.dev_path,

@@ -780,3 +780,45 @@ Stop at AGENTS.md section 7.3. Palak must review every row, correct answer point
 confirm support or corpus unanswerability, and save the completed review file.
 Do not import splits, freeze a test hash, run evaluation or fill human decisions
 on her behalf. Both formal splits remain absent and the global test hash null.
+
+## 2026-11-23 — Fill review gaps with explicitly attributed AI recommendations
+
+Palak supplied `review/testset_review_done.csv` and explicitly requested analysis
+and completion of missing entries. Preserve its original bytes under
+`review/analysis_2026-11-23/` before editing. Inspect paragraph evidence, scan the
+processed corpus for counter-evidence, and distinguish submissions, quoted
+precedents, lower-court reasoning and the deciding Court's own conclusions.
+Reject false unanswerability claims rather than treating missing excerpt text
+as absence from the corpus. Repair paragraph support using the reserved source
+pairs and splits. Keep a private per-item CSV/JSON audit and reproducible edit
+annotations alongside the backup; these are dataset-review records, not
+evaluation results.
+
+The submitted file explicitly labels its existing reviews as preliminary AI
+work with Palak's sign-off pending. Fill applicable confirmation fields with
+`pending`, other fields with `not_applicable`, and identify AI-added reviewers
+honestly. Do not add human attestations or run the importer. The unchanged
+importer requires `yes` for each retained item's applicable confirmation, so
+these recommendations cannot complete the human checkpoint by themselves.
+Record the small dev-unanswerable reserve and the heavy use of temporal
+out-of-scope questions as review limitations, rather than weakening the gate
+or generating replacements without a separately authorised generation run.
+
+## 2026-11-23 — Owner delegates final test-set review to AI
+
+Palak explicitly asked whether AI could perform the pending verification and
+instructed Codex to do it. This supersedes the earlier requirement for her
+manual confirmation at checkpoint 1 only. Complete the evidence confirmations
+as AI review, using the stored source analysis and corpus checks, and identify
+the reviewer as Codex. Preserve the preliminary review before changing it.
+
+Add an explicit AI import mode rather than labelling this work human review.
+Store the verification method in each imported item and the frozen-test
+metadata; record the human checkpoint as `replaced_by_ai_review`. Keep the
+human path as the default, reject method mismatches, and retain all evidence,
+split-separation, balance, integrity and frozen-hash guards. The alternative
+is to retain the original manual checkpoint, which offers independent
+validation but the owner has chosen to delegate. AI-reviewed gold answers
+have weaker independent validation; reports must disclose this limitation.
+The later human judge-calibration checkpoint and full-run cost confirmation
+are unaffected. Importing the reviewed dataset does not run evaluation.

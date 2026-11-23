@@ -9,13 +9,15 @@ verification against the original judgments.
 
 Corpus processing, hybrid retrieval, both model adapters, the bounded agent,
 baselines, and a minimal Gradio demo are implemented. The smoke checks below
-track backend validation separately from the future human-reviewed answer
-evaluation. Neither human checkpoint has been completed.
+track backend validation separately from the planned answer evaluation.
+At the owner's request, the test-set review uses AI verification instead of
+the original human checkpoint. The dataset is explicitly labelled AI-reviewed,
+not human-verified. Human calibration of the scoring judge remains required.
 
 Phase 3's live smoke check passes its plumbing gate with complete usage
 accounting and no provider errors. Many episodes abstain, and local-model
 budget exits remain in the saved results. Answer quality has not been evaluated.
-Phase 4 provides candidate generation and human review before freezing the test set.
+Phase 4 provides candidate generation, recorded review and frozen splits.
 
 ## Development setup
 
@@ -97,13 +99,18 @@ Stop after exporting test-set review until Palak's completed
 [review instructions](review/README.md). These are future runtime
 requirements for evaluation and judge calibration; configuration alone does not
 implement those later phases. The test-set review importer already enforces
-the completed-review checkpoint.
+the completed-review checkpoint. Owner-authorised AI review uses the explicit
+`--review-method ai` alternative described below and does not complete a human
+checkpoint.
 
 ## Candidate generation and review
 
-Generation and automatic screening are complete. The full review exports are
-ready for manual annotation; all candidates remain unverified until that review
-is completed and imported. Do not run evaluation or freeze a split yet.
+Generation and automatic screening are complete. The current review was
+completed by AI at the owner's request. The imported splits record
+`verification_method: ai`; the manifest records that human test-set review was
+replaced, rather than completed. This reduces independent validation of the
+benchmark's gold answers and unanswerability labels. Report that limitation
+with any eventual evaluation results.
 
 ```sh
 uv run --locked adalat-agent draft-testset
@@ -119,10 +126,13 @@ to unanswerable questions. All candidates remain unverified. Source documents
 are reserved for dev or test before generation; smoke-test sources stay on the
 dev side. Full support paragraphs appear in `review/testset_review.md`.
 
-**Stop for human checkpoint 1.** Follow [the review procedure](review/README.md),
-review every CSV row, and save `review/testset_review_done.csv`. Only then run
-`adalat-agent import-testset-review` to build verified splits and freeze the
-test hash. No evaluation runs automatically. Generation manifests in
+The default workflow stops for human checkpoint 1: follow
+[the review procedure](review/README.md), review every CSV row, and save
+`review/testset_review_done.csv`. The default importer requires human review.
+For the owner-authorised AI alternative, record `review_method=ai` in the CSV
+and run `adalat-agent import-testset-review --review-method ai`. This freezes
+the splits with explicit AI provenance and leaves human verification unclaimed.
+Neither import path runs evaluation automatically. Generation manifests in
 `results/testset_generation/` contain aggregate counts and provenance; draft
 questions, reserved sources, traces and review edits remain ignored locally.
 

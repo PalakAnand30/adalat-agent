@@ -1,14 +1,40 @@
 {
+  "dev_set": {
+    "path": "data/testset/dev.jsonl",
+    "sha256": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5"
+  },
+  "human_checkpoints": {
+    "judge_calibration": "pending",
+    "testset_review": {
+      "generation_run": "20261113T225148706552Z",
+      "human_verified": false,
+      "review_method": "ai",
+      "review_sha256": "49a3ed3df5a59e9f7d288b45e74957f0c8846c581c9e448e5e0d01bf770c15ed",
+      "status": "replaced_by_ai_review",
+      "verified_counts": {
+        "dev": 20,
+        "test": 60
+      }
+    }
+  },
+  "runs": [],
   "schema_version": 1,
   "status": "not run",
   "test_set": {
+    "frozen_at": "2026-11-23T19:25:49.121767+00:00",
     "path": "data/testset/test.jsonl",
-    "sha256": null,
-    "frozen_at": null
+    "sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c",
+    "verification_method": "ai"
   },
-  "runs": [],
-  "human_checkpoints": {
-    "testset_review": "pending",
-    "judge_calibration": "pending"
+  "testset_review": {
+    "generation_run": "20261113T225148706552Z",
+    "human_verified": false,
+    "review_method": "ai",
+    "review_sha256": "49a3ed3df5a59e9f7d288b45e74957f0c8846c581c9e448e5e0d01bf770c15ed",
+    "status": "completed",
+    "verified_counts": {
+      "dev": 20,
+      "test": 60
+    }
   }
 }

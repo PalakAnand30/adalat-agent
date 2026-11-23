@@ -1,0 +1,57 @@
+{
+  "corpus_sha256": "b2e5034ad07a41e9d7c501d522fb07fc3014dff90eb3d63720f280715a3653ce",
+  "evaluation_status": "not run",
+  "git_commit": "dc4286f2c3543251be749f87029393e61cfeb2fc",
+  "human_checkpoint_1": "replaced_by_ai_review",
+  "human_judge_calibration": "pending",
+  "human_verified": false,
+  "limitations": [
+    "Most retained unanswerable drafts ask about 2025, outside the corpus date window; this may make abstention artificially easy.",
+    "Several comparison questions juxtapose unrelated facts rather than require synthesis; question quality still needs human assessment.",
+    "Negative evidence from a processed corpus is subject to OCR and extraction omissions.",
+    "Adequate pool counts are AI recommendations only, not verified evaluation-set counts."
+  ],
+  "private_ai_review_record": "review/testset_review_ai.json",
+  "private_ai_review_sha256": "97b0cd71338c6b2e5b9af9b90bd2de05096be4f2fb97bec8c0250e0c983eaf34",
+  "recorded_at": "2026-11-23T19:26:30.919124+00:00",
+  "retained_candidates": 142,
+  "review_csv_sha256": "49a3ed3df5a59e9f7d288b45e74957f0c8846c581c9e448e5e0d01bf770c15ed",
+  "review_decisions": {
+    "accept": 48,
+    "edit": 94,
+    "reject": 18
+  },
+  "review_method": "ai",
+  "reviewed_candidates": 160,
+  "selected_splits": {
+    "dev": {
+      "by_type": {
+        "citation_tracing": 5,
+        "multi_document_comparison": 5,
+        "single_document_fact": 5,
+        "unanswerable": 5
+      },
+      "items": 20,
+      "sha256": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
+      "verification_method": "ai"
+    },
+    "test": {
+      "by_type": {
+        "citation_tracing": 15,
+        "multi_document_comparison": 15,
+        "single_document_fact": 15,
+        "unanswerable": 15
+      },
+      "items": 60,
+      "sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c",
+      "verification_method": "ai"
+    }
+  },
+  "stage": "testset_review_and_freeze",
+  "status": "completed",
+  "uncommitted_code_hashes": {
+    "src/adalat_agent/cli.py": "6de3a90ccddd69be4bd2cfcee9edcbc9716806aca0413287424983beaf80413b",
+    "src/adalat_agent/schemas.py": "e710faeafcfbc6733cb1f6eeb775725b94296f759625490b68e2357ac216c464",
+    "src/adalat_agent/testset/review.py": "d368c99927fc45c81157692c4da79038afa96d27071a25f7a529970f54a6a72c"
+  }
+}

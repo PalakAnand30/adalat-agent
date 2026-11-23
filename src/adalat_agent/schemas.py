@@ -90,6 +90,9 @@ class TestItem(Contract):
     answerable: bool
     split: Literal["dev", "test"]
     verified: bool
+    # Historical/unreviewed records may omit this. New review imports always
+    # state who verified them; verified=True alone does not mean human review.
+    verification_method: Literal["human", "ai"] | None = None
     notes: str
 
     @model_validator(mode="after")

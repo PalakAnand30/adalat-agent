@@ -96,9 +96,15 @@ def main(argv: list[str] | None = None) -> int:
         "--max-calls", type=int, help="Stop after this many logical calls in this session"
     )
     reviewed = commands.add_parser(
-        "import-testset-review", help="Import completed human review and freeze verified splits"
+        "import-testset-review", help="Import completed review and freeze labelled splits"
     )
     reviewed.add_argument("--config-dir", type=Path, default=Path("configs"))
+    reviewed.add_argument(
+        "--review-method",
+        choices=("human", "ai"),
+        default="human",
+        help="AI review must be explicitly selected and does not complete a human checkpoint",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -127,10 +133,13 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("STOP: complete review/testset_review_done.csv before importing")
             corpus, _ = CorpusTools.from_project(Path.cwd(), config)
             try:
-                import_review(Path.cwd(), config, corpus)
+                import_review(Path.cwd(), config, corpus, review_method=args.review_method)
             finally:
                 close_resources({}, corpus)
-            print("Verified splits written; test hash frozen. Evaluation has not been run.")
+            print(
+                f"{args.review_method.capitalize()}-reviewed splits written; test hash frozen. "
+                "Evaluation has not been run."
+            )
             return 0
         if args.command == "model-status":
             from adalat_agent.agent.workflow import model_status

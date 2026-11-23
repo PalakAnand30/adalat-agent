@@ -258,15 +258,58 @@ def test_only_completed_review_freezes_balanced_splits(generation):
     complete_reviews(root)
     manifest = import_review(root, config, corpus)
     assert manifest["test_set"]["sha256"] == sha256_file(root / config.eval.testset.test_path)
+    assert manifest["human_checkpoints"]["testset_review"]["status"] == "completed"
+    assert manifest["testset_review"]["human_verified"] is True
     for split, path in (
         ("dev", config.eval.testset.dev_path),
         ("test", config.eval.testset.test_path),
     ):
         rows = [json.loads(line) for line in (root / path).read_text().splitlines()]
         assert len(rows) == 4 and all(r["verified"] and r["split"] == split for r in rows)
+        assert all(r["verification_method"] == "human" for r in rows)
         assert len({r["type"] for r in rows}) == 4
     with pytest.raises(ValueError, match="already frozen"):
         import_review(root, config, corpus)
+
+
+def test_ai_review_requires_opt_in_and_preserves_human_checkpoint(generation):
+    root, config, corpus = generation
+    generate(root, config, confirm=True)
+    rows = complete_reviews(root)
+    for row in rows:
+        row["review_method"] = "ai"
+        row["reviewer"] = "Synthetic AI reviewer"
+    save_review(root, rows)
+    with pytest.raises(ValueError, match="Review method mismatch"):
+        import_review(root, config, corpus)
+    assert not (root / config.eval.testset.test_path).exists()
+    manifest = import_review(root, config, corpus, review_method="ai")
+    assert manifest["testset_review"]["review_method"] == "ai"
+    assert manifest["testset_review"]["human_verified"] is False
+    assert manifest["human_checkpoints"]["testset_review"]["status"] == "replaced_by_ai_review"
+    assert manifest["test_set"]["verification_method"] == "ai"
+    for path in (config.eval.testset.dev_path, config.eval.testset.test_path):
+        items = [json.loads(line) for line in (root / path).read_text().splitlines()]
+        assert all(r["verified"] and r["verification_method"] == "ai" for r in items)
+
+
+@pytest.mark.parametrize("problem", ["pending_confirmation", "mixed_methods"])
+def test_ai_review_keeps_evidence_confirmation_and_method_guards(generation, problem):
+    root, config, corpus = generation
+    generate(root, config, confirm=True)
+    rows = complete_reviews(root)
+    for row in rows:
+        row["review_method"] = "ai"
+    if problem == "pending_confirmation":
+        rows[0]["support_confirmed"] = "pending"
+        rows[0]["unanswerable_confirmed"] = "pending"
+    else:
+        rows[0]["review_method"] = "human"
+    save_review(root, rows)
+    with pytest.raises(ValueError):
+        import_review(root, config, corpus, review_method="ai")
+    assert not (root / config.eval.testset.test_path).exists()
+    assert json.loads((root / config.eval.manifest_path).read_text())["test_set"]["sha256"] is None
 
 
 @pytest.mark.parametrize(

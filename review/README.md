@@ -14,6 +14,25 @@ threshold, revise only on dev answers and calibrate on fresh items.
 Review files are ignored by default to avoid leaking the held-out test set.
 Do not create empty completed files to bypass the checkpoints.
 
+## Owner-authorised AI review
+
+Palak has explicitly delegated the current test-set review to AI. AI evidence
+confirmations are recorded as `yes` with `review_method=ai` and an AI reviewer
+name. They are not Palak's attestations. `not_applicable` marks unused fields.
+Preserve the original review and evidence-analysis artifacts for comparison.
+
+```sh
+uv run --locked adalat-agent import-testset-review --review-method ai
+```
+
+The importer requires the selected method to match each retained CSV row.
+Every imported item records its verification method; the manifest records
+human checkpoint 1 as `replaced_by_ai_review`, not completed. AI review can
+share errors with question generation or judging, so eventual findings must
+describe the benchmark as AI-reviewed. The original human-verification
+requirement is not met by this alternative. Human judge calibration remains
+required and has not been delegated.
+
 ## Test-set review procedure
 
 Generation and independent model screening produce unverified candidates, never
