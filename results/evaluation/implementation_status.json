@@ -3,16 +3,16 @@
   "dataset_review": "ai; independent human validation not performed",
   "fixture_episodes": 100,
   "fixture_inference_calls": 0,
-  "fixture_manifest_sha256": "899f819298db47e6b9d3a3309c8056cab5cbbfb548498dbeeafc0dafa6255cda",
-  "fixture_run_id": "20261123T235622713594Z",
+  "fixture_manifest_sha256": "f8e09d5bd04e4ec4a5aee5ffbee6fd70b2f45a042f8bf5ff4930b96d0d074836",
+  "fixture_run_id": "20261123T203737467796Z",
   "fixture_status_counts": {
     "finished": 100
   },
   "formatting": "passed",
   "judge_calibration": "pending human checkpoint",
   "lint": "passed",
-  "live_evaluation": "not run",
-  "local_model_installation": "available tag installed; current revision pinned and verified",
+  "live_evaluation": "initial metadata preflight stopped before inference; preserved in results/manifest.json",
+  "local_model_installation": "installed; original runtime revision confirmed by /api/tags",
   "local_server": "started for Phase 5; actual inference not yet validated",
   "offline_tests": "passed; .venv/bin/pytest -q --tb=short",
   "phase": "5",
@@ -22,5 +22,5 @@
     "results/evaluation/preflight_live_test.json"
   ],
   "settings_freeze": "not yet selected on live dev results",
-  "status": "runner_validated_awaiting_live_cost_confirmation"
+  "status": "dev_run_approved_ready_to_restart_after_metadata_pin_correction"
 }

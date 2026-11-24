@@ -875,3 +875,16 @@ provided its exact revision is explicit and stable across dev and test.
 Rerun the offline harness with the new configuration. This installation is not
 evidence of successful inference; the backend performs live metadata/revision
 checks before admitting evaluation calls.
+
+## 2026-11-24 — Correct filesystem hash versus backend model identity
+
+The first live preflight rejected the temporary local-model pin before any
+inference. Direct metadata from the configured Ollama endpoint reports the
+original Phase 3 identity, while the local manifest file has a different byte
+hash. The previous entry incorrectly treated those identifiers as equivalent.
+Restore the original `/api/tags` digest as the model revision and record the
+filesystem hash separately. The backend-reported revision, rather than a
+guessed transformation of a local file hash, is the identity enforced by the
+client. Preserve the rejected preflight with its empty prediction history and
+zero known API charges. The original current-code fixture run matches this
+restored configuration; verify its fingerprint before reusing that check.

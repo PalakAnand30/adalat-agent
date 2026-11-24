@@ -13,7 +13,7 @@
   "max_model_calls": 760,
   "mode": "live",
   "phase5_spending_cap_usd": 10.0,
-  "protocol_sha256": "1de1336bb796717a54dee59b0403a06aab8e8084404da762e8c0519e44e38ff2",
+  "protocol_sha256": "017e26508653d2c0d0fe965d6e9a64734eb7830022fcf5d8d8a92c59518c4324",
   "remaining_spending_cap_usd": 10.0,
   "session_episode_limit": null,
   "split": "dev",
