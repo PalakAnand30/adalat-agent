@@ -938,3 +938,27 @@ enough daily-token capacity for the remaining run. A separate local-only rerun
 would duplicate completed work and warm caches outside the scheduled run;
 retain the current schedule instead. The existing dev authorization and its
 stricter cumulative spending cap remain valid on resume.
+
+## 2026-11-24 — Owner-authorized use of both existing API credentials
+
+Palak explicitly requested switching between the two credentials already in
+the environment. This supersedes the earlier decision to retain a single key.
+Both accepted a real pending dev request on recheck. This does not establish
+independent quotas: Groq documents organization-scoped limits at
+https://console.groq.com/docs/rate-limits.
+
+Use an operational script to alternate credentials between resumed episodes.
+Select the secret in process memory under the configured environment-variable
+name, preserving the existing model configuration and exact scientific source
+fingerprint. Every session still uses the original checked runner, seeded
+schedule, append-only predictions, shared response cache and cumulative cost
+ledger. Record the wrapper hash and credential labels in a separate append-only
+journal. This allows audit of the operational change without altering or merging
+historical predictions. No credential value is persisted in that journal.
+
+Only definitive authentication/quota rejections permit trying the other key
+after an episode error. Retain the interrupted attempt and reuse its cached
+successful steps. Other failures stop for inspection. If neither key accepts
+requests, stop rather than loop indefinitely. Additional keys in one organization
+do not increase its quota. The existing approval covers continued dev inference
+under its original cap; test inference still requires its own confirmation.
