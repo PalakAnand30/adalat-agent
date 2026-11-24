@@ -1,5 +1,7 @@
 seed: 42
 max_cost_usd: 10.0
+# Phase 5 shares this cap across live dev/test runs, retries and resumptions.
+# Known charges plus unresolved request reservations count towards the cap.
 require_confirm: true
 require_frozen_test_hash: true
 require_verified_items: true

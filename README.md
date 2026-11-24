@@ -136,6 +136,61 @@ Neither import path runs evaluation automatically. Generation manifests in
 `results/testset_generation/` contain aggregate counts and provenance; draft
 questions, reserved sources, traces and review edits remain ignored locally.
 
+## Phase 5 evaluation
+
+The runner checks both frozen dataset hashes before preflight and before and
+after each episode. Model requests receive only the question and system-visible
+corpus evidence, never the gold answers or support labels. Every live run
+retains the AI/human review provenance of its input dataset.
+
+Print a conservative call/token/cost bound without loading models or making
+API calls. Live inference needs an explicit cost confirmation:
+
+```sh
+uv run --locked adalat-agent evaluate --split dev
+uv run --locked adalat-agent evaluate --split dev --env-file .env --confirm
+```
+
+For an offline contract exercise, `evaluate --split dev --fixture` uses scripted
+actions with the cached corpus/index and embedding assets. Its outputs are
+labelled fixtures, stored separately, and cannot unlock formal test inference.
+
+The runner randomises question and system order with the configured seed.
+Predictions and traces are append-only. It stops on provider/tool errors or
+cost exhaustion, preserving failed attempts. Resume without duplicating
+successful episodes; retry recorded errors only when explicitly selected:
+
+```sh
+uv run --locked adalat-agent evaluate --split dev --resume RUN_ID --env-file .env --confirm
+uv run --locked adalat-agent evaluate --split dev --resume RUN_ID --retry-errors --env-file .env --confirm
+uv run --locked adalat-agent report-evaluation RUN_ID
+```
+
+The report reproduces operational diagnostics from saved predictions and
+exports a private `dev_review.csv` with answers and full evidence for dev-only
+inspection. Exact citation overlap is a debugging signal; correctness and
+faithfulness remain unscored until the later judge calibration. Error retries
+retain their original costs and traces. The shared Phase 5 ledger reserves
+request costs before sending and keeps unresolved reservations as potential
+charges after a crash. Local hardware/electricity and provider cache discounts
+are excluded from configured list-price estimates.
+
+Tune settings on dev only and rerun dev after any change. A complete live run
+of all systems using the selected settings is required before freezing:
+
+```sh
+uv run --locked adalat-agent freeze-eval-settings --dev-run RUN_ID --rationale "Retain settings after inspecting dev answers and failure traces."
+uv run --locked adalat-agent evaluate --split test
+uv run --locked adalat-agent evaluate --split test --env-file .env --confirm
+```
+
+Test inference checks the frozen code, configurations, corpus/index, model
+identities and lockfile against that dev run. Changed settings cannot resume an
+old run. Settings cannot be replaced after freezing; fixtures cannot select
+them. A cost bound above the remaining spending cap does not authorise a cap
+increase: the run stops before a request would exceed the shared cap. The
+following phase still requires human calibration of the scoring judge.
+
 ## Corpus
 
 Build the focused English corpus with unsigned downloads from the public AWS
@@ -268,7 +323,8 @@ with `uv run --locked python scripts/check_retrieval_alignment.py` when the
 local corpus, model, and index are available.
 
 The query freeze has its own hash in `results/retrieval_sanity/queries_manifest.json`.
-The later answer-evaluation test split remains unfrozen. Diagnostic runs save
+The retrieval query freeze is separate from the frozen answer-evaluation split.
+Diagnostic runs save
 append-only ranking files and manifests under `results/retrieval_sanity/runs/`.
 See the [saved diagnostic report](results/retrieval_sanity/report.md) for the
 protocol and limitations. From a clean clone, `report-retrieval` regenerates the
@@ -356,8 +412,8 @@ not correctness or citation-accuracy measurements. Fixture episodes make no
 model calls. Recreate their tables from a clean clone with `report-agent`,
 without credentials, corpus files, or new API calls. Live checks include the
 installed local model; terminal abstention does not imply a correct answer.
-Formal test evaluation remains gated by
-the later human review and test freeze.
+Formal test evaluation requires the reviewed dataset and a settings freeze
+selected on a complete live dev run.
 
 ## Results
 

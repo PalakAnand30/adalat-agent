@@ -31,4 +31,10 @@ results/predictions/
 results/traces/
 results/private/
 results/interactive/
+results/evaluation/**/predictions.jsonl
+results/evaluation/**/traces/
+results/evaluation/**/dev_review.csv
+results/evaluation/**/cost_ledger.jsonl
+results/evaluation/**/episodes.jsonl
+results/evaluation/evaluation.lock
 *.log

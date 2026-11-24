@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-23T22:38:32.975868+00:00",
+  "input_usd_per_million_tokens": 0.8,
+  "method": "Official model documentation inspected in this session; account access checked separately.",
+  "model_id": "qwen/qwen3.8-27b",
+  "note": "Configured public list rates; no provider prefix-cache discounts or local hardware/electricity costs included.",
+  "output_usd_per_million_tokens": 4.0,
+  "source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+}

@@ -1,0 +1,651 @@
+{
+  "attempts": 100,
+  "created_at": "2026-11-23T23:56:22.713848+00:00",
+  "cumulative_phase5_known_charges_usd": 0.0,
+  "cumulative_phase5_uncertain_liability_usd": 0.0,
+  "dataset_hashes": {
+    "dev": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
+    "test": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+  },
+  "episodes": 100,
+  "global_manifest_path": "results/manifest.json",
+  "known_charges_at_start_usd": 0.0,
+  "last_setup_latency_seconds": 4.378597375005484,
+  "ledger_bytes": 0,
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "manifest_path": "results/evaluation/fixture/20261123T235622713594Z/manifest.json",
+  "mode": "fixture",
+  "model_readiness": {
+    "large": {
+      "account_input_limit_applied": false,
+      "backend": "fixture",
+      "model_id": "fixture-large",
+      "revision": "scripted-contract-v1"
+    },
+    "small": {
+      "account_input_limit_applied": false,
+      "backend": "fixture",
+      "model_id": "fixture-small",
+      "revision": "scripted-contract-v1"
+    }
+  },
+  "operational_status_counts": {
+    "finished": 100
+  },
+  "predictions_bytes": 138656,
+  "predictions_sha256": "e4f0fae252f60c4d84536ced32c91a9e8648653b3e374d2f03dc90ee1ddf24d9",
+  "preflight": {
+    "cost_upper_bound_usd": 0.0,
+    "cumulative_known_charges_usd": 0.0,
+    "cumulative_uncertain_liability_usd": 0.0,
+    "dataset_hashes": {
+      "dev": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
+      "test": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+    },
+    "episodes": 100,
+    "inference_calls": 0,
+    "label": "Conservative bounds, not measured usage; local hardware costs excluded",
+    "max_combined_tokens": 2281920,
+    "max_model_calls": 760,
+    "mode": "fixture",
+    "phase5_spending_cap_usd": 10.0,
+    "protocol_sha256": "1de1336bb796717a54dee59b0403a06aab8e8084404da762e8c0519e44e38ff2",
+    "remaining_spending_cap_usd": 10.0,
+    "session_episode_limit": null,
+    "split": "dev",
+    "systems": {
+      "S1": {
+        "cost_upper_bound_usd": 0.0,
+        "episodes": 20,
+        "input_usd_per_million_tokens": 0.8,
+        "max_combined_tokens": 180960,
+        "max_model_calls": 20,
+        "model_id": "fixture-large",
+        "output_usd_per_million_tokens": 4.0
+      },
+      "S2": {
+        "cost_upper_bound_usd": 0.0,
+        "episodes": 20,
+        "input_usd_per_million_tokens": 0.8,
+        "max_combined_tokens": 180960,
+        "max_model_calls": 20,
+        "model_id": "fixture-large",
+        "output_usd_per_million_tokens": 4.0
+      },
+      "S3": {
+        "cost_upper_bound_usd": 0.0,
+        "episodes": 20,
+        "input_usd_per_million_tokens": 0.0,
+        "max_combined_tokens": 640000,
+        "max_model_calls": 240,
+        "model_id": "fixture-small",
+        "output_usd_per_million_tokens": 0.0
+      },
+      "S4": {
+        "cost_upper_bound_usd": 0.0,
+        "episodes": 20,
+        "input_usd_per_million_tokens": 0.8,
+        "max_combined_tokens": 640000,
+        "max_model_calls": 240,
+        "model_id": "fixture-large",
+        "output_usd_per_million_tokens": 4.0
+      },
+      "S5": {
+        "cost_upper_bound_usd": 0.0,
+        "episodes": 20,
+        "input_usd_per_million_tokens": 0.8,
+        "max_combined_tokens": 640000,
+        "max_model_calls": 240,
+        "model_id": "fixture-large",
+        "output_usd_per_million_tokens": 4.0
+      }
+    },
+    "test_settings_frozen": false,
+    "upper_bound_fits_remaining_cap": true
+  },
+  "protocol": {
+    "config": {
+      "agent": {
+        "budgets": {
+          "max_output_tokens_per_call": 2048,
+          "max_read_paragraphs": 15,
+          "max_steps": 12,
+          "max_tool_result_characters": 2500,
+          "max_total_tokens": 32000,
+          "truncation_marker": "[TRUNCATED: tool result exceeds configured character limit]",
+          "validation_error_retries": 1
+        },
+        "disclaimer": "This is a research prototype, not legal advice.",
+        "prompt_version": "agent-v6",
+        "seed": 42,
+        "temperature": 0.0,
+        "tools": [
+          "search_judgments",
+          "read_document",
+          "get_citations",
+          "lookup_case",
+          "finish"
+        ],
+        "trace_dir": "results/traces"
+      },
+      "data": {
+        "paths": {
+          "download_manifest": "data/download_manifest.jsonl",
+          "processed": "data/processed",
+          "raw": "data/raw",
+          "stats": "results/corpus_stats.json"
+        },
+        "processing": {
+          "max_decoded_page_bytes": 20000000,
+          "max_pdf_pages": 400,
+          "min_alphabetic_fraction": 0.6,
+          "min_extracted_characters": 1500,
+          "paragraph_id_format": "{doc_id}#p{number}",
+          "require_body_marker": true
+        },
+        "selection": {
+          "areas": {
+            "bail_personal_liberty": [
+              "bail",
+              "personal liberty",
+              "preventive detention"
+            ],
+            "motor_accident_compensation": [
+              "motor accident",
+              "motor vehicles act",
+              "loss of dependency"
+            ]
+          },
+          "language": "english",
+          "required_context": {
+            "motor_accident_compensation": [
+              "compensation",
+              "claims tribunal",
+              "loss of dependency"
+            ]
+          },
+          "seed": 42,
+          "target_documents": 500,
+          "year_from": 2010,
+          "year_to": 2024
+        },
+        "source": {
+          "bucket": "indian-supreme-court-judgments",
+          "documentation_url": "https://github.com/vanga/indian-supreme-court-judgments/blob/main/README.md",
+          "licence": "CC-BY-4.0",
+          "region": "ap-south-1",
+          "registry_url": "https://registry.opendata.aws/indian-supreme-court-judgments/",
+          "unsigned": true
+        }
+      },
+      "eval": {
+        "bootstrap": {
+          "confidence_level": 0.95,
+          "resamples": 1000,
+          "seed": 42
+        },
+        "calibration": {
+          "minimum_kappa": 0.6,
+          "rubric_version": "judge-v1-draft",
+          "sample_size": 40
+        },
+        "checkpoints": {
+          "judge_calibration": "review/judge_calibration_done.csv",
+          "testset_review": "review/testset_review_done.csv"
+        },
+        "manifest_path": "results/manifest.json",
+        "max_cost_usd": 10.0,
+        "prediction_mode": "append_only",
+        "require_confirm": true,
+        "require_frozen_test_hash": true,
+        "require_verified_items": true,
+        "seed": 42,
+        "systems": {
+          "S1": {
+            "disabled_tools": [],
+            "kind": "closed_book",
+            "model": "large"
+          },
+          "S2": {
+            "disabled_tools": [],
+            "kind": "single_shot_rag",
+            "model": "large"
+          },
+          "S3": {
+            "disabled_tools": [],
+            "kind": "agent",
+            "model": "small"
+          },
+          "S4": {
+            "disabled_tools": [],
+            "kind": "agent",
+            "model": "large"
+          },
+          "S5": {
+            "disabled_tools": [
+              "get_citations"
+            ],
+            "kind": "agent",
+            "model": "large"
+          }
+        },
+        "testset": {
+          "dev_path": "data/testset/dev.jsonl",
+          "dev_size": 20,
+          "generation": {
+            "candidates_per_seed": 1,
+            "check_output_tokens": 512,
+            "draft_multiplier": 2,
+            "draft_output_tokens": 1000,
+            "max_seeds_per_batch": 2,
+            "prompt_version": "testset-v4",
+            "retrieval_k": 8,
+            "source_characters_per_seed": 1500
+          },
+          "question_types": [
+            "single_document_fact",
+            "multi_document_comparison",
+            "citation_tracing",
+            "unanswerable"
+          ],
+          "test_path": "data/testset/test.jsonl",
+          "test_size": 60
+        }
+      },
+      "models": {
+        "cache_dir": "results/cache",
+        "judge": "large",
+        "large": {
+          "api_key_env": "GROQ_API_KEY2",
+          "availability": "catalogue_verified",
+          "backend": "groq",
+          "base_url": "https://api.groq.com/openai/v1",
+          "base_url_env": null,
+          "context_window": 131072,
+          "input_usd_per_million_tokens": 0.8,
+          "max_input_tokens": 7000,
+          "model_id": "qwen/qwen3.8-27b",
+          "output_usd_per_million_tokens": 4.0,
+          "pricing_source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+          "request_options": {
+            "reasoning_effort": "none",
+            "reasoning_format": "hidden"
+          },
+          "request_timeout_seconds": 120,
+          "revision": null,
+          "tool_protocol": "json"
+        },
+        "small": {
+          "api_key_env": null,
+          "availability": "catalogue_verified",
+          "backend": "ollama",
+          "base_url": "http://localhost:11434",
+          "base_url_env": "OLLAMA_BASE_URL",
+          "context_window": 16384,
+          "input_usd_per_million_tokens": 0.0,
+          "max_input_tokens": null,
+          "model_id": "llama3.1:8b",
+          "output_usd_per_million_tokens": 0.0,
+          "pricing_source": "local_inference_no_api_fee",
+          "request_options": {},
+          "request_timeout_seconds": 180,
+          "revision": "3fc95d284915704cf140b825abf5150af0d32fde95f55c081c9602d49d4547c0",
+          "tool_protocol": "json"
+        }
+      },
+      "retrieval": {
+        "bm25": {
+          "b": 0.75,
+          "epsilon": 0.25,
+          "implementation": "rank_bm25",
+          "k1": 1.5
+        },
+        "dense": {
+          "batch_size": 32,
+          "device": "cpu",
+          "index_type": "IndexFlatIP",
+          "max_sequence_tokens": 256,
+          "model_cache_dir": "data/models",
+          "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+          "normalize_embeddings": true,
+          "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "threads": 4,
+          "window_overlap_tokens": 32
+        },
+        "fusion": {
+          "candidate_k": 50,
+          "method": "reciprocal_rank_fusion",
+          "rank_constant": 60
+        },
+        "index_dir": "data/indexes",
+        "sanity": {
+          "min_paragraph_words": 60,
+          "queries": 30,
+          "query_words": 12,
+          "recall_at": [
+            1,
+            5,
+            8,
+            10
+          ],
+          "seed": 42
+        },
+        "top_k": 8
+      }
+    },
+    "corpus_artifacts": {
+      "data/processed/citation_links.jsonl": "9f66e38046c1064f0bc57e6e06c550f8c99ac4714480bff4af9191dec3c7721e",
+      "data/processed/documents.jsonl": "b2e5034ad07a41e9d7c501d522fb07fc3014dff90eb3d63720f280715a3653ce",
+      "data/processed/paragraphs.jsonl": "787e45e20bfc74f073396dadb48ebbafa4ff98ede9687e1540faea2b9d220679",
+      "results/citation_aliases.jsonl": "aaa02b82982ae6103522f2aa2d9fa3655779c9d1f61b92b5e57514c124fc2b5d",
+      "results/corpus_manifest.json": "d8ca858167ca120e904b7a26f2864dfbfc63d538dc1332bc0ca0ec74beca554d"
+    },
+    "datasets": {
+      "dev": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
+      "test": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+    },
+    "index_pointer": {
+      "generation": "60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c",
+      "manifest_sha256": "20d4d50091aaa2bbce8c4b692beabc9e62e0fcd1bc2fe2cffa0d261fed6c8e8a"
+    },
+    "lock_sha256": "57e01a7297f7bdd3c9c6f5710bc009a11cc2b05500ecf9d0ff67ffcf06d7cdb0",
+    "source_sha256": {
+      "src/adalat_agent/__init__.py": "de49f28e8e81c06410f2ab1da2ef3b138d742231685eac5dfcb0b99891a62a0d",
+      "src/adalat_agent/__main__.py": "29bc85e57c552e7c04a6cbb4347e6e3c2b373c61c4b1d838d9928c2a2c073857",
+      "src/adalat_agent/agent/__init__.py": "c9ccf2c9f7ab21a23753938c81a2b82b1eca6c2fe822b7e1879b152c9572597b",
+      "src/adalat_agent/agent/loop.py": "9af53cbf45ab0123b42a4e6686693dd680878775a083d8a23422fea79901eb4e",
+      "src/adalat_agent/agent/prompts.py": "90c52609064ce8763ae16171fc654a3bbebe4ed80868b4722cf0bf9c6981a2af",
+      "src/adalat_agent/agent/trace.py": "9b4a388b37929c354ac6069611a92abf77cc6d59cda56660e5a202fffaa0582d",
+      "src/adalat_agent/agent/workflow.py": "f705f1d09712327ce2b3c64f999faddcde38d065405fe5192ba88b48d035364f",
+      "src/adalat_agent/baselines/__init__.py": "dae1798a43075a1014f39e8b55a26c47c8dd5f188feaa41193be00062ce4be61",
+      "src/adalat_agent/baselines/systems.py": "5e07ec3453dea83792197ef83276ad0f941b71550b0af82dfc0c9f0d13f60b82",
+      "src/adalat_agent/cli.py": "cd6a5ee73128cfbaedf9cd59c7a159942457255c59d4cb6d970cc6b1116989ee",
+      "src/adalat_agent/config.py": "b8cd69669f3359e11a0d22984745c8d1e6c250fdf6ed360a92624f6d8f904cb2",
+      "src/adalat_agent/data/__init__.py": "228fb694dd456c70bfa837ff3918a9b683686e6a02b90b7c6eb1f2155b674189",
+      "src/adalat_agent/data/citations.py": "826a5f9bc6d3fa51efc3f4375ec744ad72193572f350fdb084a4e4825f6d6197",
+      "src/adalat_agent/data/download.py": "4197ea0ecfcca5a6490cc1853c14a8c11180aa99a981554a3d1acf25a94d86cc",
+      "src/adalat_agent/data/io.py": "7113e13dfe903935398ebfb21970c4eefe27a0c0971cb9464dd229c7a3b30a33",
+      "src/adalat_agent/data/metadata.py": "27613057a417467327e8031d0dde4be6a5538641ec3632ac5d56a7c17a64739e",
+      "src/adalat_agent/data/parse.py": "9e84f73a034c99946f8e07588d6057f51b0cebccc0c0d6739c46d732697e74d5",
+      "src/adalat_agent/data/pipeline.py": "144fa7d47294d7a9a69a98f1fdc4abf24ce5734c1076e187087216415293b140",
+      "src/adalat_agent/data/schemas.py": "e1a346dc4bbe25c760780c9121488a9aa9806cef72618f0fe030041e13fde629",
+      "src/adalat_agent/data/validate.py": "fe236b36ff69d45907da58a39a49246025f7945358e91159c55cc3e16721dde7",
+      "src/adalat_agent/demo/__init__.py": "817b1ed1f210e107ac74e4709317a7e2a049338fa1fe0632791fc6c1da4edbf0",
+      "src/adalat_agent/demo/app.py": "1b84c498cbd082730aeb4386153fa81cfb6bed2df704747aa57f0a8822db359d",
+      "src/adalat_agent/eval/__init__.py": "e9dc7665162e3996792c4a457fdf93e6f1f2a5df98d1b1bf2f64b02e242b5c70",
+      "src/adalat_agent/eval/bootstrap.py": "2dba3dc37505b181d8463512cd2b08efc7d56a98fe4a717d2eae83ccca2f853b",
+      "src/adalat_agent/eval/contracts.py": "3bb2f050b56e520774947a147ed01ac51823e2c6e554eaadae1451fd44ddea0b",
+      "src/adalat_agent/eval/diagnostics.py": "aae6bc2e99850388ea89efb27e46fe2a921870b378429daee727c1651e7525ff",
+      "src/adalat_agent/eval/ledger.py": "9d4e1d77781f7ab2250b8a67be5eafa5674cce9369676a9536f63820593d5a32",
+      "src/adalat_agent/eval/protocol.py": "321c85c57817f60f5e2c6966f1e531d262212d9b5428b1ae757a675d0a373ffd",
+      "src/adalat_agent/eval/runner.py": "6f4e6a9c2facdd62f259d66aa69ee61e8de718592c042407caf487d79ee32dee",
+      "src/adalat_agent/models/__init__.py": "a71467fbc4b95bb6ae86888e57de478cceccc514573cf5f75eb88587e373bf5d",
+      "src/adalat_agent/models/budget.py": "73a91e9c9478592f2f3688b0cb6e91d8ee4aaf58cf176511d872f95f79deb03c",
+      "src/adalat_agent/models/cache.py": "dc9c0ca26254754708353efc644930c5a8a7579d76d9443c0fbb2129206006a7",
+      "src/adalat_agent/models/client.py": "fd9fbcf857546cd169810fcfcd1c67d2aefb053f45be165ab01672d7daea8e3d",
+      "src/adalat_agent/models/fixture.py": "427aab063798da8fc94dd761c047d0270c027b5c21cafcc4e7d058446d28e1e9",
+      "src/adalat_agent/reporting/__init__.py": "0b43275eb0c6d70407f026a9e2ca3103ee26696b13c0a2f123b8ad1bf09be74c",
+      "src/adalat_agent/reporting/agent.py": "be3159a48ade892eae33e475c5819c1d8cb04601b28706cf1660ca416a3d5547",
+      "src/adalat_agent/reporting/corpus.py": "6bcd232af64b052b98a58fa04809979f4478edcd00327f57aa60d155d06f2e8c",
+      "src/adalat_agent/reporting/retrieval.py": "6c85ae1a4f269068189061947b65ee046ae21ed3b4bc68206bcd21a28826eea1",
+      "src/adalat_agent/retrieval/__init__.py": "4ca3983ba02376891ccf52fbcbcd5989b78f0d8ea861e85e9f423f0722c7b2e5",
+      "src/adalat_agent/retrieval/core.py": "069a87e8ad5daef60d54f0591e79f750a0f8c6740361740e2ab9c11223ee2abd",
+      "src/adalat_agent/retrieval/embedding_worker.py": "ab6bef4caed1f6790705848a2c8f9d7383d3c3ef90a6ac07f6dea7da08d56b54",
+      "src/adalat_agent/retrieval/embeddings.py": "96833383ddf6db2cdccfa7977e9947ea6cce09a92c3e44b15e3cfb83ddd74ec6",
+      "src/adalat_agent/retrieval/provenance.py": "af1566a559156a3140caf745cff74aef4e92d1584f91991ad42e75fd5ee23f80",
+      "src/adalat_agent/retrieval/sanity.py": "5d84b50c1b6e26be2a39ae3bd2aa1b23b2dbacd407621ebce9aa9e956ae5e8cf",
+      "src/adalat_agent/retrieval/schemas.py": "70612f26288142c32ce1a37886b4f6ecca893871faff93b2493afd7b045ee9ad",
+      "src/adalat_agent/retrieval/store.py": "4b2b497c2d4b07754f01d6b970bfb77333d098402d9b9e05ee333ec927da188b",
+      "src/adalat_agent/schemas.py": "e710faeafcfbc6733cb1f6eeb775725b94296f759625490b68e2357ac216c464",
+      "src/adalat_agent/testset/__init__.py": "fa16a27988b87f3f2b125859d50a949f60d041b5c87a4c7167bd29b0b72f5126",
+      "src/adalat_agent/testset/contracts.py": "53837fb6806e6706942230f47257853cc4aedb6cdef2d91fa000d0fb4be825c8",
+      "src/adalat_agent/testset/prompts.py": "3d42bb8af3e0208cf4f3c312987ba50be37b6e9108556b4d987da2dd6e9248dc",
+      "src/adalat_agent/testset/review.py": "d368c99927fc45c81157692c4da79038afa96d27071a25f7a529970f54a6a72c",
+      "src/adalat_agent/testset/sampling.py": "11ba0cdebc1b597f4eb8479883ffdfba859bc4ad81d7ea4cfad92077e882c967",
+      "src/adalat_agent/testset/workflow.py": "5c627cdea5cf2aafaa8e59d44201f392402a6ece8255c3b1aff44f5b10efd1df",
+      "src/adalat_agent/tools/__init__.py": "ce51730b024a6b233a2a6352422d3e372192648f4ca6b6a3132a0fef5e84a4f5",
+      "src/adalat_agent/tools/runtime.py": "f3a2e5560a216e9ae7714b4817f3399e12ae20395d165d25dda5f14961eaed5d",
+      "src/adalat_agent/tools/schemas.py": "15a91eb9720a7c6b8003b10a60627677203c90b30724f6b9bf9a63df0fc875f7"
+    }
+  },
+  "protocol_sha256": "1de1336bb796717a54dee59b0403a06aab8e8084404da762e8c0519e44e38ff2",
+  "purpose": "fixture_contract_only",
+  "review_provenance": {
+    "generation_run": "20261113T225148706552Z",
+    "human_verified": false,
+    "review_method": "ai",
+    "review_sha256": "49a3ed3df5a59e9f7d288b45e74957f0c8846c581c9e448e5e0d01bf770c15ed",
+    "status": "completed",
+    "verified_counts": {
+      "dev": 20,
+      "test": 60
+    }
+  },
+  "run_id": "20261123T235622713594Z",
+  "runtime": {
+    "code_sha256": {
+      "src/adalat_agent/retrieval/__init__.py": "4ca3983ba02376891ccf52fbcbcd5989b78f0d8ea861e85e9f423f0722c7b2e5",
+      "src/adalat_agent/retrieval/core.py": "069a87e8ad5daef60d54f0591e79f750a0f8c6740361740e2ab9c11223ee2abd",
+      "src/adalat_agent/retrieval/embedding_worker.py": "ab6bef4caed1f6790705848a2c8f9d7383d3c3ef90a6ac07f6dea7da08d56b54",
+      "src/adalat_agent/retrieval/embeddings.py": "96833383ddf6db2cdccfa7977e9947ea6cce09a92c3e44b15e3cfb83ddd74ec6",
+      "src/adalat_agent/retrieval/provenance.py": "af1566a559156a3140caf745cff74aef4e92d1584f91991ad42e75fd5ee23f80",
+      "src/adalat_agent/retrieval/sanity.py": "5d84b50c1b6e26be2a39ae3bd2aa1b23b2dbacd407621ebce9aa9e956ae5e8cf",
+      "src/adalat_agent/retrieval/schemas.py": "70612f26288142c32ce1a37886b4f6ecca893871faff93b2493afd7b045ee9ad",
+      "src/adalat_agent/retrieval/store.py": "4b2b497c2d4b07754f01d6b970bfb77333d098402d9b9e05ee333ec927da188b"
+    },
+    "dependencies": {
+      "faiss-cpu": "1.16.0",
+      "gradio": "6.32.0",
+      "httpx": "0.28.1",
+      "huggingface-hub": "2.4.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.3",
+      "python-dotenv": "1.2.4",
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "5.7.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.15.0",
+      "transformers": "5.22.2"
+    },
+    "git_commit": "6c5505aaff39b55ef7daf01614b1b0a6d0a21e87",
+    "git_dirty": true,
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.11.15",
+    "python_source_sha256": {
+      "src/adalat_agent/__init__.py": "de49f28e8e81c06410f2ab1da2ef3b138d742231685eac5dfcb0b99891a62a0d",
+      "src/adalat_agent/__main__.py": "29bc85e57c552e7c04a6cbb4347e6e3c2b373c61c4b1d838d9928c2a2c073857",
+      "src/adalat_agent/agent/__init__.py": "c9ccf2c9f7ab21a23753938c81a2b82b1eca6c2fe822b7e1879b152c9572597b",
+      "src/adalat_agent/agent/loop.py": "9af53cbf45ab0123b42a4e6686693dd680878775a083d8a23422fea79901eb4e",
+      "src/adalat_agent/agent/prompts.py": "90c52609064ce8763ae16171fc654a3bbebe4ed80868b4722cf0bf9c6981a2af",
+      "src/adalat_agent/agent/trace.py": "9b4a388b37929c354ac6069611a92abf77cc6d59cda56660e5a202fffaa0582d",
+      "src/adalat_agent/agent/workflow.py": "f705f1d09712327ce2b3c64f999faddcde38d065405fe5192ba88b48d035364f",
+      "src/adalat_agent/baselines/__init__.py": "dae1798a43075a1014f39e8b55a26c47c8dd5f188feaa41193be00062ce4be61",
+      "src/adalat_agent/baselines/systems.py": "5e07ec3453dea83792197ef83276ad0f941b71550b0af82dfc0c9f0d13f60b82",
+      "src/adalat_agent/cli.py": "cd6a5ee73128cfbaedf9cd59c7a159942457255c59d4cb6d970cc6b1116989ee",
+      "src/adalat_agent/config.py": "b8cd69669f3359e11a0d22984745c8d1e6c250fdf6ed360a92624f6d8f904cb2",
+      "src/adalat_agent/data/__init__.py": "228fb694dd456c70bfa837ff3918a9b683686e6a02b90b7c6eb1f2155b674189",
+      "src/adalat_agent/data/citations.py": "826a5f9bc6d3fa51efc3f4375ec744ad72193572f350fdb084a4e4825f6d6197",
+      "src/adalat_agent/data/download.py": "4197ea0ecfcca5a6490cc1853c14a8c11180aa99a981554a3d1acf25a94d86cc",
+      "src/adalat_agent/data/io.py": "7113e13dfe903935398ebfb21970c4eefe27a0c0971cb9464dd229c7a3b30a33",
+      "src/adalat_agent/data/metadata.py": "27613057a417467327e8031d0dde4be6a5538641ec3632ac5d56a7c17a64739e",
+      "src/adalat_agent/data/parse.py": "9e84f73a034c99946f8e07588d6057f51b0cebccc0c0d6739c46d732697e74d5",
+      "src/adalat_agent/data/pipeline.py": "144fa7d47294d7a9a69a98f1fdc4abf24ce5734c1076e187087216415293b140",
+      "src/adalat_agent/data/schemas.py": "e1a346dc4bbe25c760780c9121488a9aa9806cef72618f0fe030041e13fde629",
+      "src/adalat_agent/data/validate.py": "fe236b36ff69d45907da58a39a49246025f7945358e91159c55cc3e16721dde7",
+      "src/adalat_agent/demo/__init__.py": "817b1ed1f210e107ac74e4709317a7e2a049338fa1fe0632791fc6c1da4edbf0",
+      "src/adalat_agent/demo/app.py": "1b84c498cbd082730aeb4386153fa81cfb6bed2df704747aa57f0a8822db359d",
+      "src/adalat_agent/eval/__init__.py": "e9dc7665162e3996792c4a457fdf93e6f1f2a5df98d1b1bf2f64b02e242b5c70",
+      "src/adalat_agent/eval/bootstrap.py": "2dba3dc37505b181d8463512cd2b08efc7d56a98fe4a717d2eae83ccca2f853b",
+      "src/adalat_agent/eval/contracts.py": "3bb2f050b56e520774947a147ed01ac51823e2c6e554eaadae1451fd44ddea0b",
+      "src/adalat_agent/eval/diagnostics.py": "aae6bc2e99850388ea89efb27e46fe2a921870b378429daee727c1651e7525ff",
+      "src/adalat_agent/eval/ledger.py": "9d4e1d77781f7ab2250b8a67be5eafa5674cce9369676a9536f63820593d5a32",
+      "src/adalat_agent/eval/protocol.py": "321c85c57817f60f5e2c6966f1e531d262212d9b5428b1ae757a675d0a373ffd",
+      "src/adalat_agent/eval/runner.py": "6f4e6a9c2facdd62f259d66aa69ee61e8de718592c042407caf487d79ee32dee",
+      "src/adalat_agent/models/__init__.py": "a71467fbc4b95bb6ae86888e57de478cceccc514573cf5f75eb88587e373bf5d",
+      "src/adalat_agent/models/budget.py": "73a91e9c9478592f2f3688b0cb6e91d8ee4aaf58cf176511d872f95f79deb03c",
+      "src/adalat_agent/models/cache.py": "dc9c0ca26254754708353efc644930c5a8a7579d76d9443c0fbb2129206006a7",
+      "src/adalat_agent/models/client.py": "fd9fbcf857546cd169810fcfcd1c67d2aefb053f45be165ab01672d7daea8e3d",
+      "src/adalat_agent/models/fixture.py": "427aab063798da8fc94dd761c047d0270c027b5c21cafcc4e7d058446d28e1e9",
+      "src/adalat_agent/reporting/__init__.py": "0b43275eb0c6d70407f026a9e2ca3103ee26696b13c0a2f123b8ad1bf09be74c",
+      "src/adalat_agent/reporting/agent.py": "be3159a48ade892eae33e475c5819c1d8cb04601b28706cf1660ca416a3d5547",
+      "src/adalat_agent/reporting/corpus.py": "6bcd232af64b052b98a58fa04809979f4478edcd00327f57aa60d155d06f2e8c",
+      "src/adalat_agent/reporting/retrieval.py": "6c85ae1a4f269068189061947b65ee046ae21ed3b4bc68206bcd21a28826eea1",
+      "src/adalat_agent/retrieval/__init__.py": "4ca3983ba02376891ccf52fbcbcd5989b78f0d8ea861e85e9f423f0722c7b2e5",
+      "src/adalat_agent/retrieval/core.py": "069a87e8ad5daef60d54f0591e79f750a0f8c6740361740e2ab9c11223ee2abd",
+      "src/adalat_agent/retrieval/embedding_worker.py": "ab6bef4caed1f6790705848a2c8f9d7383d3c3ef90a6ac07f6dea7da08d56b54",
+      "src/adalat_agent/retrieval/embeddings.py": "96833383ddf6db2cdccfa7977e9947ea6cce09a92c3e44b15e3cfb83ddd74ec6",
+      "src/adalat_agent/retrieval/provenance.py": "af1566a559156a3140caf745cff74aef4e92d1584f91991ad42e75fd5ee23f80",
+      "src/adalat_agent/retrieval/sanity.py": "5d84b50c1b6e26be2a39ae3bd2aa1b23b2dbacd407621ebce9aa9e956ae5e8cf",
+      "src/adalat_agent/retrieval/schemas.py": "70612f26288142c32ce1a37886b4f6ecca893871faff93b2493afd7b045ee9ad",
+      "src/adalat_agent/retrieval/store.py": "4b2b497c2d4b07754f01d6b970bfb77333d098402d9b9e05ee333ec927da188b",
+      "src/adalat_agent/schemas.py": "e710faeafcfbc6733cb1f6eeb775725b94296f759625490b68e2357ac216c464",
+      "src/adalat_agent/testset/__init__.py": "fa16a27988b87f3f2b125859d50a949f60d041b5c87a4c7167bd29b0b72f5126",
+      "src/adalat_agent/testset/contracts.py": "53837fb6806e6706942230f47257853cc4aedb6cdef2d91fa000d0fb4be825c8",
+      "src/adalat_agent/testset/prompts.py": "3d42bb8af3e0208cf4f3c312987ba50be37b6e9108556b4d987da2dd6e9248dc",
+      "src/adalat_agent/testset/review.py": "d368c99927fc45c81157692c4da79038afa96d27071a25f7a529970f54a6a72c",
+      "src/adalat_agent/testset/sampling.py": "11ba0cdebc1b597f4eb8479883ffdfba859bc4ad81d7ea4cfad92077e882c967",
+      "src/adalat_agent/testset/workflow.py": "5c627cdea5cf2aafaa8e59d44201f392402a6ece8255c3b1aff44f5b10efd1df",
+      "src/adalat_agent/tools/__init__.py": "ce51730b024a6b233a2a6352422d3e372192648f4ca6b6a3132a0fef5e84a4f5",
+      "src/adalat_agent/tools/runtime.py": "f3a2e5560a216e9ae7714b4817f3399e12ae20395d165d25dda5f14961eaed5d",
+      "src/adalat_agent/tools/schemas.py": "15a91eb9720a7c6b8003b10a60627677203c90b30724f6b9bf9a63df0fc875f7"
+    },
+    "uv_lock_sha256": "57e01a7297f7bdd3c9c6f5710bc009a11cc2b05500ecf9d0ff67ffcf06d7cdb0"
+  },
+  "settings_freeze": null,
+  "split": "dev",
+  "status": "complete",
+  "systems": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "task_ids": [
+    "seed-008-single_document_fact-1",
+    "seed-004-single_document_fact-1",
+    "seed-003-single_document_fact-1",
+    "seed-009-single_document_fact-1",
+    "seed-006-single_document_fact-1",
+    "seed-014-multi_document_comparison-1",
+    "seed-016-multi_document_comparison-1",
+    "seed-013-multi_document_comparison-1",
+    "seed-015-multi_document_comparison-1",
+    "seed-012-multi_document_comparison-1",
+    "seed-025-citation_tracing-1",
+    "seed-029-citation_tracing-1",
+    "seed-021-citation_tracing-1",
+    "seed-026-citation_tracing-1",
+    "seed-030-citation_tracing-1",
+    "seed-033-unanswerable-1",
+    "seed-037-unanswerable-1",
+    "seed-031-unanswerable-1",
+    "seed-035-unanswerable-1",
+    "seed-039-unanswerable-1"
+  ],
+  "traces_sha256": {
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-003-single_document_fact-1-a1.jsonl": "323e406ff7cd606c1803a9245fd449430710a88eedcd94a8575f158506ab03cf",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-004-single_document_fact-1-a1.jsonl": "3ca4704d1956c66b83c728629433b7c710c8d7acf6fcce4dc37dd53e0d89911a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-006-single_document_fact-1-a1.jsonl": "5fc52a73c6be70cde2459dc085170234f6a54fc3e21e6ead1c05297f8e3ff208",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-008-single_document_fact-1-a1.jsonl": "6c3a36c8d7eb19dec672169f5d9ca2aff0752ce7b1e8bf77e13573aed00f41a9",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-009-single_document_fact-1-a1.jsonl": "edc7b12fbc903650e2551ec617a5fcb6c345caf35609e1896a0a790f4f06c7ac",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-012-multi_document_comparison-1-a1.jsonl": "bc2786ca6ff081bf265c6ff2d8d2f8f0e9f2e27aa5701149fd4d78dc70c2069e",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-013-multi_document_comparison-1-a1.jsonl": "99f6591aa417aa68f09af116cf44cdd65ea666bfb744280822b7b636964b83b7",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-014-multi_document_comparison-1-a1.jsonl": "e2403e0238e25a2acb7d466dcfae78170ee9ef06056f14b461fee3eff72fdf79",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-015-multi_document_comparison-1-a1.jsonl": "d65eb1a44242c04c19888901666c121538ee9e3e124521c4ba4adc99b84fcf72",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-016-multi_document_comparison-1-a1.jsonl": "8e4423941f5cedaac51b4883e7fbe7678d9b673e5214b6584f5921b3205acee5",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-021-citation_tracing-1-a1.jsonl": "853d964011daeaf561705a6c8a57f27512b41071b710778f96ef7cf23115a9c3",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-025-citation_tracing-1-a1.jsonl": "aec6131ad50e2c46bf3d23f6886945dede9828098832152460d0f357637ed2d5",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-026-citation_tracing-1-a1.jsonl": "6be51cbe5ce96a6d34b1e14c8fca372673a62aca73630c1c6c49f9d61ee8a1e6",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-029-citation_tracing-1-a1.jsonl": "9fdb08b55cee192ca38e6e5d958736dfbe26713ffeaddf73b57c96aab4379189",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-030-citation_tracing-1-a1.jsonl": "e6221f857531f1d03ca99f5a00b96208bc68c29c2710e4d0567c5a48c04e075a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-031-unanswerable-1-a1.jsonl": "a6ea10fa8d9fcc6f26ea0d760fe25e24087d4d538fdf7b0db61e905d9162a5eb",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-033-unanswerable-1-a1.jsonl": "415a4e795e689c3400c1ccd6ad87f25fa3d9aef88220191fdb99c0e4ecee4d93",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-035-unanswerable-1-a1.jsonl": "7e4390126ebf610bd4de8f48bdf7c6e532c22b2291e96e242e33dc8ea9800225",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-037-unanswerable-1-a1.jsonl": "0ffb3142aa603dd82ebf717663a79232b1cfcbe36cc789098a39e68f108dd158",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S1-seed-039-unanswerable-1-a1.jsonl": "0b3ddc0e6ff48a538ed9ba8676f740b0673c79312e2ab1c7878c8a79c16941ac",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-003-single_document_fact-1-a1.jsonl": "f8999f321a9b015eef8d5eb9aaa4ba87f6bf091496584409e1c4a15888c97856",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-004-single_document_fact-1-a1.jsonl": "4d49b6a1742197e7f9b976be06a1216337ffc67aba837ab5e9a6b5dffdd1904f",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-006-single_document_fact-1-a1.jsonl": "3055336abcc516f02da57c7f7aa27e076d35687bf8fc1f2b6b3c604892275691",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-008-single_document_fact-1-a1.jsonl": "c3fcf85a654b9a161c70d42364e7cc79870bf316f414a1a2c04cee30656b13a5",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-009-single_document_fact-1-a1.jsonl": "00ef6fad73e6c7a47782f78386c961fabe18dbb0188c70a7e5e964b07fe63636",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-012-multi_document_comparison-1-a1.jsonl": "49e6a45e1130f66080f29de0a8480a1cf75b9c91dd53bbf68fb446a9a80ee2c8",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-013-multi_document_comparison-1-a1.jsonl": "1be8bffaa1fa599746ebc6782c183ae361e8243d87e6097084c8cf70a885bb6f",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-014-multi_document_comparison-1-a1.jsonl": "022b1819d1580f7cf8aed2822ef4173011b8f5cd415aa3952f7cbd3168e50227",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-015-multi_document_comparison-1-a1.jsonl": "032868538a60cd672fb9f749c3fb2fd6cc95dee72e12901ff43ad1b57a5f1e3d",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-016-multi_document_comparison-1-a1.jsonl": "19dd7b458ced5419132f0da673119a210c6ab5c8d7978aa74fc8efce14bc3749",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-021-citation_tracing-1-a1.jsonl": "8335b2a942eada9931797b1a837c439fc3a4c39e773b77a810ed30bb9c8e3455",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-025-citation_tracing-1-a1.jsonl": "188187150a0c34c7c6ab17a04c47e612f489f6dfca2ebb481bbe6da3c27637dd",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-026-citation_tracing-1-a1.jsonl": "46319dc5ede070e4515279b013d125b355daa64133fce68357764c4b889801ad",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-029-citation_tracing-1-a1.jsonl": "98245d2af998612486cfcc4d58dac4302bf4770766e2a0372aa3bdcad71bd6ce",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-030-citation_tracing-1-a1.jsonl": "cbb452919834c695b26cda7e06b48faf22d73bef1f4b211c26ffe3467fa4a792",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-031-unanswerable-1-a1.jsonl": "60c2ca74f22bd5a05fa080eb39d177ac097dec016f4bca29cb49f770d9ab3285",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-033-unanswerable-1-a1.jsonl": "22b2b64041a57d5c6714057baa0b9d1d07355cc79c9e0074c7a10a305838045c",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-035-unanswerable-1-a1.jsonl": "5546432fd534fc27dd61f8030ecb9861c587206a223423c9705ea45545acbfed",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-037-unanswerable-1-a1.jsonl": "0ed5d7791df6f4bac9cfe528f0713234dfe01a6c5420f50c58cf7a86658baea2",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S2-seed-039-unanswerable-1-a1.jsonl": "059da60555134f4eeadcb1b47ee2bc6dc44453b49e9bb5b3771b8730ee5d9b03",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-003-single_document_fact-1-a1.jsonl": "0a3a0895ee45ab885b3ecdf1832db8d8d6d6a486166a4806d2ffbd40134c64ee",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-004-single_document_fact-1-a1.jsonl": "746210785d15895f07dac516d9990a87eacbb76bb2283795d50c552242c3cb87",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-006-single_document_fact-1-a1.jsonl": "122c551162d7907614bb15c48b6728e3314122499d14c55b142019aaf6507061",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-008-single_document_fact-1-a1.jsonl": "33d04c9a685a5952f1a8f0a4d6a4b05a1043c8e46fe5b15aee5afd00d337971a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-009-single_document_fact-1-a1.jsonl": "d9c2b1b9a4adddff7a3b4624fa7185eae0993313614273108c8e192446c70cf9",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-012-multi_document_comparison-1-a1.jsonl": "4549aa43acd41b4f6554dbab9c81ac176044cdfd59eee68cf42ffb3d194ed8e5",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-013-multi_document_comparison-1-a1.jsonl": "2ac82e4d24c7e3e6e8266cc939a3bbdc6e691c47addb543ee4cffdb8777e849a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-014-multi_document_comparison-1-a1.jsonl": "d0f22b072720b079d45f94511b4c5a7d03490de1c9b72543a0ee8716e91d9329",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-015-multi_document_comparison-1-a1.jsonl": "4960f0c4f0322bd76eeb79b653a586f8f453423ef755a1f133921ea124b32f92",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-016-multi_document_comparison-1-a1.jsonl": "8c46e48a259b1f6ba0dc67cd65fdfac7f5171e15459807ebe2dcebff52806a1d",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-021-citation_tracing-1-a1.jsonl": "2fb7eb81030fd56decaffda2ee17a67b3dbfa36fc792018425a28f4b1fb2e9e4",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-025-citation_tracing-1-a1.jsonl": "ca187d57a38c1b569cc9e47e2bbea8ae7da4e8468f8f160091edd2a9c9466bd4",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-026-citation_tracing-1-a1.jsonl": "c82717b8c931bc84d4900fc3f42164bb55bf1c9d54ca2024b4fa7feb25b9a97a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-029-citation_tracing-1-a1.jsonl": "7ddd20b3722dec2a7929d8deb0c466f2e5be1f72c866fb4aad1ff81473253997",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-030-citation_tracing-1-a1.jsonl": "2900ed842116309e48d7c64a623d0c7f5580f41d5435995040b514c30cc5591a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-031-unanswerable-1-a1.jsonl": "725f8eaf83b4234cd2c4c109447f4cafad2c24ceb02632db9a175906a8a5ebd8",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-033-unanswerable-1-a1.jsonl": "eaf3c08a6ffafb1caa0f07565bbe02d8ebe0c1d8f3be20d2e3eaf8ee8193cfab",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-035-unanswerable-1-a1.jsonl": "e9ed15c4b4113824f6eb7093cbcb19473e60facc69734eed28665f72254f452d",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-037-unanswerable-1-a1.jsonl": "bcb5a9e27388bf763494a1558609b76be8ced6e1b5bfa91849b03618b96e2b73",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S3-seed-039-unanswerable-1-a1.jsonl": "913e623a90a910c3f89a4752ffbbaf131aa778d33cc195b06bb696b91b325a04",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-003-single_document_fact-1-a1.jsonl": "927a9c9f327a24f2e9bddbbd842049eb45c812ee87de0832207befcdd19467ee",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-004-single_document_fact-1-a1.jsonl": "5d28f409c2238ef7389f9a4d219578af3002d44ab2b466ee2c5b415a97a6ae99",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-006-single_document_fact-1-a1.jsonl": "f4330f69ff35530b8655564a3bcc4681882699573da12dc6c19877615eaedc59",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-008-single_document_fact-1-a1.jsonl": "68e184397cb08be82666061c39c1c91517ae54dbff13f40ace6d7f3ba963a95d",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-009-single_document_fact-1-a1.jsonl": "842a6f2d542ce79d5cabbfb8909045dbc71839c7d35ecf09921a7c729250e815",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-012-multi_document_comparison-1-a1.jsonl": "bd4aca6cdebbc3127948b08a5199dec0270c090f29a076035dd7c7454fae4ce6",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-013-multi_document_comparison-1-a1.jsonl": "1c0f98e70e973aa94cbb02a966eb034b3b07d8f8f12d58ab20f6a9332ebd3234",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-014-multi_document_comparison-1-a1.jsonl": "d3ef2321bd1dccc7281ccd7ba9e15a2bd9425335c2d8df9ab35a53ea9d69d003",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-015-multi_document_comparison-1-a1.jsonl": "ef273313f76467f8aafcd278ff79dd4eb5ecec247a2749a62974db81e29ebd9e",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-016-multi_document_comparison-1-a1.jsonl": "01b2d704db89efcc6f2a53d97e919606bb6820cce1e95a5118649048149ed631",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-021-citation_tracing-1-a1.jsonl": "ac5b80a0dd916713743b24098d40b67a3a5efcad664c1faaddaf82f591ff51c1",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-025-citation_tracing-1-a1.jsonl": "e7addde13243aeec3b54aa72e4d853f99603019b8d5632fea5c7610fafee805b",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-026-citation_tracing-1-a1.jsonl": "ee62a8df20190a7212c49d183fb6330e657ffe8021b4bb185ee79976ab16374a",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-029-citation_tracing-1-a1.jsonl": "0eb2953d192912934f0052c1894a536cd96e6741fd0fc6760a61788b6ab9dc8d",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-030-citation_tracing-1-a1.jsonl": "947acc9aeb7ceec31d85aec3cfe95e3d47ab766fb5b998f8b1dd130b29334f92",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-031-unanswerable-1-a1.jsonl": "693b74d4c3afbeb2c79a551b1b89287bf0e54bb50e7f9d2d56692599fdbea6f0",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-033-unanswerable-1-a1.jsonl": "57bc855dab25fdb46689745a119e38c576bd86ad6aaf1d272954a7045ed9ddcf",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-035-unanswerable-1-a1.jsonl": "a7b9a4ac78bf43e1d9888baff932146536dcc0ee75abdd0dc2c4658863486ea6",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-037-unanswerable-1-a1.jsonl": "5d98bb7752ef92b9b00b0c6585dc00168175e3bf07fd85eb5b852a489b0be615",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S4-seed-039-unanswerable-1-a1.jsonl": "e22e7e8649efaa7603cec82b61be4e0f1690878662be54b625d9dee2d4fdaf07",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-003-single_document_fact-1-a1.jsonl": "e5bc1f4e431b400290de717944101029ce017a852a72ea56fa339eb5fbe09d72",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-004-single_document_fact-1-a1.jsonl": "9dd55bfe20c19b9cd4e5f20ca9c250b9987ea5b9da01d5b70ebc7219f8deca97",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-006-single_document_fact-1-a1.jsonl": "f0f90cc5c4f647423bdbf4abd9444adf764f07477974e51be28392402345b16d",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-008-single_document_fact-1-a1.jsonl": "cdafd5b6dadbeed7610905b8f37acd85d1357ea57b05024e819de8ba1fa2ed37",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-009-single_document_fact-1-a1.jsonl": "62544b26e53600dd3e5a1ade01fe0c7a100dae3102a33245f8a626d674eb4f6b",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-012-multi_document_comparison-1-a1.jsonl": "bb921ae92f0595d14825adab22b656c3eddcfb82ae9a1afb731d23542d9fdd82",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-013-multi_document_comparison-1-a1.jsonl": "7023f4d6e3b5026d2268bdbb04e9fc73ab8e0e8ab74ec4e03d25e4a2872548a7",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-014-multi_document_comparison-1-a1.jsonl": "aca52adace202cf15ff107e9b7dbf91d4caa6aa5a62f02a7577b248a1fcb2ff8",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-015-multi_document_comparison-1-a1.jsonl": "2083abed25cb403732c159271b95716eb12554fa58291d2aaba817b3b308a4e4",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-016-multi_document_comparison-1-a1.jsonl": "f41e900bd4022221ccad29bd749b2651a3f8e8a2b531e1e7bbc88de56108d7ed",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-021-citation_tracing-1-a1.jsonl": "61312cccd32448927c9fa0808ddcc501f2d3084d990ec35bd2d9c46ce3d56472",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-025-citation_tracing-1-a1.jsonl": "78129e134a4749ffc2de2b56914c49ad53de4e36449f732e419e6152919f6913",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-026-citation_tracing-1-a1.jsonl": "b6885e284bb270426709d578f1b739bdf99fe1747a1d39da4c60dfd6c6b34b70",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-029-citation_tracing-1-a1.jsonl": "f8ecf662bbb2437384f5117d053093598c2f2c79f026ede5ba8ca11edbfd91a0",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-030-citation_tracing-1-a1.jsonl": "75a7916bde2660fbc1bf375dc6dcd0a7ef1fee6c68a879d17658b1b42b635477",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-031-unanswerable-1-a1.jsonl": "48f12d646d9085f6878a4adbd62417d0aae4c0ba5bd74d5aab4f95432071d9be",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-033-unanswerable-1-a1.jsonl": "73ad81c816f6600a6749de3d49107f29ef8d5aed306525aa65e8bce318abe21c",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-035-unanswerable-1-a1.jsonl": "ccf00a80fce5766973f591fd08798a6c636692d8fb1553273917948db84af35b",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-037-unanswerable-1-a1.jsonl": "9599ef0303217691b7d21a7d3427ca564b5009913396d44e2a3811c68f979fea",
+    "results/evaluation/fixture/20261123T235622713594Z/traces/S5-seed-039-unanswerable-1-a1.jsonl": "667e47160cfe4f22c40ec683eddb4cf5ea2d43f74554663bf8d9dc53aae75755"
+  },
+  "uncertain_liability_at_start_usd": 0.0,
+  "updated_at": "2026-11-23T23:56:32.368917+00:00"
+}

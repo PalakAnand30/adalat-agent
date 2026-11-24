@@ -105,10 +105,68 @@ def main(argv: list[str] | None = None) -> int:
         default="human",
         help="AI review must be explicitly selected and does not complete a human checkpoint",
     )
+    evaluation = commands.add_parser(
+        "evaluate", help="Preflight or resume frozen dev/test evaluation; live calls need --confirm"
+    )
+    evaluation.add_argument("--config-dir", type=Path, default=Path("configs"))
+    evaluation.add_argument("--split", choices=("dev", "test"), default="dev")
+    evaluation.add_argument("--systems", nargs="+", choices=["S1", "S2", "S3", "S4", "S5"])
+    evaluation.add_argument("--confirm", action="store_true")
+    evaluation.add_argument("--fixture", action="store_true")
+    evaluation.add_argument("--env-file", type=Path)
+    evaluation.add_argument("--resume", help="Resume the same run ID without rewriting predictions")
+    evaluation.add_argument("--retry-errors", action="store_true")
+    evaluation.add_argument("--max-episodes", type=int)
+    frozen = commands.add_parser(
+        "freeze-eval-settings", help="Freeze settings selected on a complete live S1–S5 dev run"
+    )
+    frozen.add_argument("--config-dir", type=Path, default=Path("configs"))
+    frozen.add_argument("--dev-run", required=True)
+    frozen.add_argument("--rationale", required=True)
+    diagnostics = commands.add_parser(
+        "report-evaluation", help="Reproduce operational diagnostics and a dev-only review CSV"
+    )
+    diagnostics.add_argument("run_id")
+    diagnostics.add_argument("--config-dir", type=Path, default=Path("configs"))
+    diagnostics.add_argument("--fixture", action="store_true")
     args = parser.parse_args(argv)
 
     try:
         config = load_configs(args.config_dir)
+        if args.command == "evaluate":
+            from adalat_agent.eval.runner import run_evaluation
+
+            result = run_evaluation(
+                Path.cwd(),
+                config,
+                split=args.split,
+                systems=args.systems,
+                confirm=args.confirm,
+                fixture=args.fixture,
+                env_file=args.env_file,
+                resume=args.resume,
+                retry_errors=args.retry_errors,
+                max_episodes=args.max_episodes,
+            )
+            if result.get("stop_detail"):
+                print("Evaluation stopped: " + result["stop_detail"], file=sys.stderr)
+            return 0 if result["status"] in ("complete", "not run") else 2
+        if args.command == "freeze-eval-settings":
+            from adalat_agent.eval.protocol import freeze_settings
+            from adalat_agent.eval.runner import evaluation_lock
+
+            with evaluation_lock(Path.cwd() / "results/evaluation"):
+                freeze_settings(Path.cwd(), config, args.dev_run, args.rationale)
+            print("Evaluation settings frozen from dev only. Test inference is now permitted.")
+            return 0
+        if args.command == "report-evaluation":
+            from adalat_agent.data.io import json_text
+            from adalat_agent.eval.diagnostics import report_evaluation
+
+            print(
+                json_text(report_evaluation(Path.cwd(), config, args.run_id, fixture=args.fixture))
+            )
+            return 0
         if args.command == "draft-testset":
             from adalat_agent.testset.workflow import generate
 

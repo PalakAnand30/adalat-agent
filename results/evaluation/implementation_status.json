@@ -1,0 +1,26 @@
+{
+  "config_and_evaluation_tests": "passed after local-model revision update",
+  "dataset_review": "ai; independent human validation not performed",
+  "fixture_episodes": 100,
+  "fixture_inference_calls": 0,
+  "fixture_manifest_sha256": "899f819298db47e6b9d3a3309c8056cab5cbbfb548498dbeeafc0dafa6255cda",
+  "fixture_run_id": "20261123T235622713594Z",
+  "fixture_status_counts": {
+    "finished": 100
+  },
+  "formatting": "passed",
+  "judge_calibration": "pending human checkpoint",
+  "lint": "passed",
+  "live_evaluation": "not run",
+  "local_model_installation": "available tag installed; current revision pinned and verified",
+  "local_server": "started for Phase 5; actual inference not yet validated",
+  "offline_tests": "passed; .venv/bin/pytest -q --tb=short",
+  "phase": "5",
+  "phase_complete": false,
+  "preflight_paths": [
+    "results/evaluation/preflight_live_dev.json",
+    "results/evaluation/preflight_live_test.json"
+  ],
+  "settings_freeze": "not yet selected on live dev results",
+  "status": "runner_validated_awaiting_live_cost_confirmation"
+}

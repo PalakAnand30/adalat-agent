@@ -822,3 +822,56 @@ validation but the owner has chosen to delegate. AI-reviewed gold answers
 have weaker independent validation; reports must disclose this limitation.
 The later human judge-calibration checkpoint and full-run cost confirmation
 are unaffected. Importing the reviewed dataset does not run evaluation.
+
+## 2026-11-23 — Resumable Phase 5 runner and dev-selected settings freeze
+
+Reuse the existing S1/S2 baseline implementations and bounded S3–S5 episode
+loop. Keep the evaluation harness outside the model transcript: only the
+question reaches a system, never gold points, support IDs, type, answerability
+or review notes. Randomise question and per-question system order with the
+configured seed. Preserve AI verification provenance instead of presenting
+the dataset as human-verified.
+
+Compute preflight bounds jointly from episode tokens, per-call input/output
+limits and prices. Allocate dearer output/input tokens first when maximising
+the monetary bound; summing independent token maxima would overestimate a
+jointly constrained episode. Label all estimates as bounds, never usage.
+Recheck public Groq rates against the model documentation. Require --confirm
+for live inference and keep fixtures in a separate namespace.
+
+Use a write-ahead, fsynced cost ledger shared by Phase 5 live runs, including
+dev, test and retries. Reserve before sending. An unresolved reservation after
+a crash remains an unknown-billing liability; a resume never resets spending.
+An exclusive process lock prevents simultaneous drivers bypassing the cap.
+Keep failed predictions and orphan traces, and append new attempt records for
+explicit retries. Completed episodes are not resampled on resume. Retain
+prefix checksums for predictions and the shared ledger, plus hashes of traces.
+
+Freeze settings only from a complete live dev run of all systems with the same
+source/configuration fingerprint. The freeze includes actual source hashes,
+corpus and citation artifacts, index pointer, lockfile and model identities;
+a prompt-version label alone could miss accidental edits. Check data and code
+before and after episodes, and reject test inference if the selecting dev run
+or frozen settings changed. Do not replace a freeze to enable test-driven tuning.
+
+Phase 5 diagnostics expose operational failures, exact citation overlap and a
+dev-only evidence review CSV. They do not invent answer correctness or
+faithfulness before Phase 6 calibration. Numeric reports must include retries
+and distinguish unknown charges and cache-assisted latency from model-only
+inference. The API alias has no pinned provider revision; preserve returned
+identity/fingerprints and explicitly acknowledge that reproducibility limit.
+
+## 2026-11-23 — Restore the local backend and pin the available tag revision
+
+The local Ollama server was stopped and its model catalogue was empty. Start
+the installed server and pull the configured `llama3.1:8b` tag. The installed
+manifest digest differs from the earlier Phase 3 revision; fail the comparison
+first rather than silently accept it. Before any live Phase 5 run, update the
+small-model revision to the actual installed manifest and record both digests
+in `results/evaluation/local_model_installation.json`. Keep the earlier smoke
+manifests unchanged. An alternative is obtaining the historic manifest and
+all its layers; the available tag is sufficient for the planned new experiment
+provided its exact revision is explicit and stable across dev and test.
+Rerun the offline harness with the new configuration. This installation is not
+evidence of successful inference; the backend performs live metadata/revision
+checks before admitting evaluation calls.

@@ -1,0 +1,12 @@
+{
+  "expected_revision": "3fc95d284915704cf140b825abf5150af0d32fde95f55c081c9602d49d4547c0",
+  "inference_calls": 0,
+  "installed_manifest_sha256": "3fc95d284915704cf140b825abf5150af0d32fde95f55c081c9602d49d4547c0",
+  "model_id": "llama3.1:8b",
+  "phase3_revision": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "readiness_note": "Runner checks live tags/show endpoints; installation does not validate inference.",
+  "recorded_at": "2026-11-23T23:56:22.542848+00:00",
+  "revision_changed_before_phase5_inference": true,
+  "revision_matches": true,
+  "source": "ollama pull llama3.1:8b; installed manifest inspected locally"
+}

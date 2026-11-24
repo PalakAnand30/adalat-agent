@@ -1,0 +1,176 @@
+{
+  "cumulative_phase5_uncertain_liability_usd": 0.0,
+  "mode": "fixture",
+  "note": "Citation overlap is exact gold-set overlap, not semantic citation accuracy. Latencies include caches/retries where recorded; token/cost sums include all recorded attempts. Orphan-request charges come from the durable ledger; unobserved orphan token usage/latency is not imputed. Unknown billing is separate from known provider charges.",
+  "purpose": "dev debugging; no headline answer-quality claims",
+  "run_id": "20261123T203737467796Z",
+  "split": "dev",
+  "status": "complete",
+  "systems": {
+    "S1": {
+      "abstentions": 20,
+      "answerable_abstentions": 15,
+      "attempts": 20,
+      "by_question_type": {
+        "citation_tracing": 5,
+        "multi_document_comparison": 5,
+        "single_document_fact": 5,
+        "unanswerable": 5
+      },
+      "cache_hits_all_attempts": 0,
+      "correctness": "not scored; Phase 6 judge calibration pending",
+      "episodes": 20,
+      "exact_paragraph_precision_answerable": 0.0,
+      "exact_paragraph_recall_answerable": 0.0,
+      "faithfulness": "not scored; Phase 6 judge calibration pending",
+      "input_tokens_all_attempts": 0,
+      "known_new_call_usd_all_attempts": 0.0,
+      "known_usd_including_orphan_requests": 0,
+      "model_calls_all_attempts": 20,
+      "nominal_usd_all_attempts": 0.0,
+      "orphan_attempts_without_prediction": 0,
+      "output_tokens_all_attempts": 0,
+      "p50_seconds_latest_attempt": 0.0009073334949789569,
+      "p95_seconds_latest_attempt": 0.0011706416640663525,
+      "seconds_all_attempts": 0.01940987497800961,
+      "statuses": {
+        "finished": 20
+      },
+      "unanswerable_abstentions": 5,
+      "uncertain_usd_including_orphan_requests": 0,
+      "usage_complete": true
+    },
+    "S2": {
+      "abstentions": 20,
+      "answerable_abstentions": 15,
+      "attempts": 20,
+      "by_question_type": {
+        "citation_tracing": 5,
+        "multi_document_comparison": 5,
+        "single_document_fact": 5,
+        "unanswerable": 5
+      },
+      "cache_hits_all_attempts": 0,
+      "correctness": "not scored; Phase 6 judge calibration pending",
+      "episodes": 20,
+      "exact_paragraph_precision_answerable": 0.0,
+      "exact_paragraph_recall_answerable": 0.0,
+      "faithfulness": "not scored; Phase 6 judge calibration pending",
+      "input_tokens_all_attempts": 0,
+      "known_new_call_usd_all_attempts": 0.0,
+      "known_usd_including_orphan_requests": 0,
+      "model_calls_all_attempts": 20,
+      "nominal_usd_all_attempts": 0.0,
+      "orphan_attempts_without_prediction": 0,
+      "output_tokens_all_attempts": 0,
+      "p50_seconds_latest_attempt": 0.07924999999522697,
+      "p95_seconds_latest_attempt": 0.10043034585396528,
+      "seconds_all_attempts": 1.618296917004045,
+      "statuses": {
+        "finished": 20
+      },
+      "unanswerable_abstentions": 5,
+      "uncertain_usd_including_orphan_requests": 0,
+      "usage_complete": true
+    },
+    "S3": {
+      "abstentions": 2,
+      "answerable_abstentions": 2,
+      "attempts": 20,
+      "by_question_type": {
+        "citation_tracing": 5,
+        "multi_document_comparison": 5,
+        "single_document_fact": 5,
+        "unanswerable": 5
+      },
+      "cache_hits_all_attempts": 0,
+      "correctness": "not scored; Phase 6 judge calibration pending",
+      "episodes": 20,
+      "exact_paragraph_precision_answerable": 0.06666666666666667,
+      "exact_paragraph_recall_answerable": 0.06666666666666667,
+      "faithfulness": "not scored; Phase 6 judge calibration pending",
+      "input_tokens_all_attempts": 0,
+      "known_new_call_usd_all_attempts": 0.0,
+      "known_usd_including_orphan_requests": 0,
+      "model_calls_all_attempts": 60,
+      "nominal_usd_all_attempts": 0.0,
+      "orphan_attempts_without_prediction": 0,
+      "output_tokens_all_attempts": 0,
+      "p50_seconds_latest_attempt": 0.08166643700678833,
+      "p95_seconds_latest_attempt": 0.10035560895339586,
+      "seconds_all_attempts": 1.6280347100109793,
+      "statuses": {
+        "finished": 20
+      },
+      "unanswerable_abstentions": 0,
+      "uncertain_usd_including_orphan_requests": 0,
+      "usage_complete": true
+    },
+    "S4": {
+      "abstentions": 2,
+      "answerable_abstentions": 2,
+      "attempts": 20,
+      "by_question_type": {
+        "citation_tracing": 5,
+        "multi_document_comparison": 5,
+        "single_document_fact": 5,
+        "unanswerable": 5
+      },
+      "cache_hits_all_attempts": 0,
+      "correctness": "not scored; Phase 6 judge calibration pending",
+      "episodes": 20,
+      "exact_paragraph_precision_answerable": 0.06666666666666667,
+      "exact_paragraph_recall_answerable": 0.06666666666666667,
+      "faithfulness": "not scored; Phase 6 judge calibration pending",
+      "input_tokens_all_attempts": 0,
+      "known_new_call_usd_all_attempts": 0.0,
+      "known_usd_including_orphan_requests": 0,
+      "model_calls_all_attempts": 60,
+      "nominal_usd_all_attempts": 0.0,
+      "orphan_attempts_without_prediction": 0,
+      "output_tokens_all_attempts": 0,
+      "p50_seconds_latest_attempt": 0.08101927051029634,
+      "p95_seconds_latest_attempt": 0.1051806291434332,
+      "seconds_all_attempts": 1.6603162890824024,
+      "statuses": {
+        "finished": 20
+      },
+      "unanswerable_abstentions": 0,
+      "uncertain_usd_including_orphan_requests": 0,
+      "usage_complete": true
+    },
+    "S5": {
+      "abstentions": 2,
+      "answerable_abstentions": 2,
+      "attempts": 20,
+      "by_question_type": {
+        "citation_tracing": 5,
+        "multi_document_comparison": 5,
+        "single_document_fact": 5,
+        "unanswerable": 5
+      },
+      "cache_hits_all_attempts": 0,
+      "correctness": "not scored; Phase 6 judge calibration pending",
+      "episodes": 20,
+      "exact_paragraph_precision_answerable": 0.06666666666666667,
+      "exact_paragraph_recall_answerable": 0.06666666666666667,
+      "faithfulness": "not scored; Phase 6 judge calibration pending",
+      "input_tokens_all_attempts": 0,
+      "known_new_call_usd_all_attempts": 0.0,
+      "known_usd_including_orphan_requests": 0,
+      "model_calls_all_attempts": 60,
+      "nominal_usd_all_attempts": 0.0,
+      "orphan_attempts_without_prediction": 0,
+      "output_tokens_all_attempts": 0,
+      "p50_seconds_latest_attempt": 0.07625616699806415,
+      "p95_seconds_latest_attempt": 0.10688217709976017,
+      "seconds_all_attempts": 1.6178604158922099,
+      "statuses": {
+        "finished": 20
+      },
+      "unanswerable_abstentions": 0,
+      "uncertain_usd_including_orphan_requests": 0,
+      "usage_complete": true
+    }
+  }
+}
