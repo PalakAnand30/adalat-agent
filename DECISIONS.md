@@ -888,3 +888,35 @@ guessed transformation of a local file hash, is the identity enforced by the
 client. Preserve the rejected preflight with its empty prediction history and
 zero known API charges. The original current-code fixture run matches this
 restored configuration; verify its fingerprint before reusing that check.
+
+## 2026-11-24 — Dev-only JSON transport and evidence-search adjustment
+
+The initial live dev run reached a repeated Groq `json_validate_failed` response
+for the same comparison episode, including after one explicit cached-step
+retry. Keep the failed generations, unknown-billing reservations and partial
+predictions. Do not keep retrying an identical rejected request or merge those
+predictions into a differently configured run.
+
+Use API JSON-object mode for action records and retain strict Pydantic tool
+validation and its single feedback opportunity. Explicit schema-based data
+generation, including later judge calls, still supplies its own schema. This
+trades provider-enforced action shapes for locally measured validation errors;
+the five tools, argument contracts and episode budgets are unchanged. JSON
+mode and complete request bodies enter cache keys and run fingerprints.
+
+Dev traces also showed repeated searches beyond corpus coverage and premature
+absence claims after failed lookups or partial reads. Prompt version agent-v7
+shares only the actual corpus date range with all systems, including the
+closed-book baseline, and asks agents to check nearby concluding paragraphs
+and shortened case names. This discloses no gold answers or membership list.
+Report that date-window controls are easy and that this protocol adjustment
+was motivated by dev observations, not test outcomes.
+
+Retain schema constraints but omit Pydantic display titles in inline prompts,
+and shorten duplicated wire-format prose. A regression check reserves room
+for a question within the API admission cap before spending. Record a stricter
+operational spending cap for the already-approved dev budget, including prior
+charges and unknown billing. A resume cannot raise that run's cap; this cap is
+separate from scientific settings selection. The new source/configuration
+requires a new dev run and settings freeze; the initial partial run remains
+historical evidence, not a complete baseline.

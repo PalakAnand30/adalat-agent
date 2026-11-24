@@ -7,6 +7,7 @@ and cannot open the test gate. All live runs share a durable Phase 5 spend cap.
 import fcntl
 import hashlib
 import json
+import math
 import random
 from collections import Counter
 from contextlib import contextmanager
@@ -161,6 +162,7 @@ def run_evaluation(
     resume=None,
     retry_errors=False,
     max_episodes=None,
+    spending_cap_usd=None,
 ):
     root = root.resolve()
     if split not in ("dev", "test"):
@@ -176,6 +178,16 @@ def run_evaluation(
     snapshot = protocol_snapshot(root, config, hashes)
     fingerprint = content_hash(snapshot)
     prior, records = checked_run(root, mode, resume) if resume else (None, [])
+    if spending_cap_usd is None:
+        spending_cap_usd = (
+            prior.get("spending_cap_usd", config.eval.max_cost_usd)
+            if prior
+            else config.eval.max_cost_usd
+        )
+    if not math.isfinite(spending_cap_usd) or not 0 < spending_cap_usd <= config.eval.max_cost_usd:
+        raise ValueError("Spending cap must be positive and no greater than configs/eval.yaml")
+    if prior and spending_cap_usd > prior.get("spending_cap_usd", config.eval.max_cost_usd):
+        raise ValueError("Cannot raise a resumed run's original spending cap")
     selected = list(
         (prior["systems"] if prior else config.eval.systems) if systems is None else systems
     )
@@ -221,12 +233,13 @@ def run_evaluation(
         cumulative_known_charges_usd=known,
         cumulative_uncertain_liability_usd=uncertain + sum(active.values()),
         remaining_spending_cap_usd=max(
-            0, config.eval.max_cost_usd - known - uncertain - sum(active.values())
+            0, spending_cap_usd - known - uncertain - sum(active.values())
         ),
         session_episode_limit=max_episodes,
         inference_calls=0,
         test_settings_frozen=(root / FREEZE).exists(),
     )
+    preflight["effective_phase5_spending_cap_usd"] = spending_cap_usd
     preflight["upper_bound_fits_remaining_cap"] = (
         preflight["cost_upper_bound_usd"] <= preflight["remaining_spending_cap_usd"]
     )
@@ -247,7 +260,7 @@ def run_evaluation(
             if prior["status"] == "complete":
                 print("Run is already complete; no model calls or artifact rewrites.", flush=True)
                 return prior
-        ledger = PersistentCostLedger(ledger_path, config.eval.max_cost_usd)
+        ledger = PersistentCostLedger(ledger_path, spending_cap_usd)
         run_id = resume or datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
         directory = root / DIRECTORY / mode / run_id
         if not resume:
@@ -273,7 +286,7 @@ def run_evaluation(
             "known_charges_at_start_usd": ledger.known_charges,
             "uncertain_liability_at_start_usd": ledger.uncertain_liability,
         }
-        run.update(status="running", preflight=preflight)
+        run.update(status="running", preflight=preflight, spending_cap_usd=spending_cap_usd)
         _checkpoint(root, directory, run, records, ledger)
         clients, corpus = {}, None
         try:

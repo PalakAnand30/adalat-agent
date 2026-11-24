@@ -151,6 +151,18 @@ def test_empty_system_selection_cannot_accidentally_start_all_systems(evaluation
         run_evaluation(root, config, fixture=True, systems=[])
 
 
+def test_stricter_spending_cap_is_retained_and_cannot_be_raised_on_resume(evaluation):
+    root, config = evaluation
+    first = run_evaluation(root, config, fixture=True, max_episodes=1, spending_cap_usd=0.5)
+    assert first["spending_cap_usd"] == 0.5
+    with pytest.raises(ValueError, match="Cannot raise"):
+        run_evaluation(root, config, fixture=True, resume=first["run_id"], spending_cap_usd=1)
+    resumed = run_evaluation(root, config, fixture=True, resume=first["run_id"], max_episodes=1)
+    assert resumed["preflight"]["effective_phase5_spending_cap_usd"] == 0.5
+    with pytest.raises(ValueError, match="no greater"):
+        run_evaluation(root, config, spending_cap_usd=config.eval.max_cost_usd + 1)
+
+
 def test_completed_resume_does_not_load_backends_or_rewrite_manifest(evaluation, monkeypatch):
     root, config = evaluation
     run = run_evaluation(root, config, fixture=True)

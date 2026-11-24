@@ -11,6 +11,7 @@ large:
   # Standard rates; reported list-price estimates omit provider prefix-cache discounts.
   availability: catalogue_verified
   tool_protocol: json
+  json_mode: object  # Dev-selected after repeated provider schema-decoder rejections.
   context_window: 131072
   max_input_tokens: 7000  # Account ITPM request limit; conservative admission stops before POST.
   request_timeout_seconds: 120

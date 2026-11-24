@@ -117,6 +117,11 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument("--resume", help="Resume the same run ID without rewriting predictions")
     evaluation.add_argument("--retry-errors", action="store_true")
     evaluation.add_argument("--max-episodes", type=int)
+    evaluation.add_argument(
+        "--spending-cap-usd",
+        type=float,
+        help="Optional stricter shared Phase 5 spending cap; cannot exceed the configured cap",
+    )
     frozen = commands.add_parser(
         "freeze-eval-settings", help="Freeze settings selected on a complete live S1–S5 dev run"
     )
@@ -147,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
                 resume=args.resume,
                 retry_errors=args.retry_errors,
                 max_episodes=args.max_episodes,
+                spending_cap_usd=args.spending_cap_usd,
             )
             if result.get("stop_detail"):
                 print("Evaluation stopped: " + result["stop_detail"], file=sys.stderr)

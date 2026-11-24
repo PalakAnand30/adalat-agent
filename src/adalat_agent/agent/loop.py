@@ -195,10 +195,16 @@ class Episode:
         started = perf_counter() if started_at is None else started_at
         baseline = self.kind != "agent"
         definitions = tool_definitions(self.disabled, finish_only=baseline)
+        # Share public corpus coverage with every system, including S1. This
+        # reveals no case membership, gold support, labels or question answers.
+        years = [document.metadata.year for document in self.corpus.documents.values()]
+        coverage = {"year_from": min(years), "year_to": max(years)} if years else None
         messages = [
             Message(
                 role="system",
-                content=system_prompt(self.kind, self.client.config.tool_protocol, definitions),
+                content=system_prompt(
+                    self.kind, self.client.config.tool_protocol, definitions, coverage=coverage
+                ),
             ),
             Message(role="user", content=self.question),
         ]

@@ -1,17 +1,18 @@
 {
   "config_and_evaluation_tests": "passed after local-model revision update",
   "dataset_review": "ai; independent human validation not performed",
+  "effective_approved_cap_usd": 4.73,
   "fixture_episodes": 100,
   "fixture_inference_calls": 0,
-  "fixture_manifest_sha256": "f8e09d5bd04e4ec4a5aee5ffbee6fd70b2f45a042f8bf5ff4930b96d0d074836",
-  "fixture_run_id": "20261123T203737467796Z",
+  "fixture_manifest_sha256": "72aecd602d2ce8738a69c8d9b72f451a0c663ccd512ad1d56780b4f532c838a7",
+  "fixture_run_id": "20261124T123007961575Z",
   "fixture_status_counts": {
     "finished": 100
   },
   "formatting": "passed",
   "judge_calibration": "pending human checkpoint",
   "lint": "passed",
-  "live_evaluation": "initial metadata preflight stopped before inference; preserved in results/manifest.json",
+  "live_evaluation": "initial dev partial; preserved; revised protocol begins a separate run",
   "local_model_installation": "installed; original runtime revision confirmed by /api/tags",
   "local_server": "started for Phase 5; actual inference not yet validated",
   "offline_tests": "passed; .venv/bin/pytest -q --tb=short",
@@ -21,6 +22,7 @@
     "results/evaluation/preflight_live_dev.json",
     "results/evaluation/preflight_live_test.json"
   ],
+  "prompt_version": "agent-v7",
   "settings_freeze": "not yet selected on live dev results",
-  "status": "dev_run_approved_ready_to_restart_after_metadata_pin_correction"
+  "status": "revised_dev_protocol_validated_approved_for_live_run"
 }

@@ -6,6 +6,7 @@
     "dev": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
     "test": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
   },
+  "effective_phase5_spending_cap_usd": 10.0,
   "episodes": 100,
   "inference_calls": 0,
   "label": "Conservative bounds, not measured usage; local hardware costs excluded",
@@ -13,7 +14,7 @@
   "max_model_calls": 760,
   "mode": "fixture",
   "phase5_spending_cap_usd": 10.0,
-  "protocol_sha256": "1de1336bb796717a54dee59b0403a06aab8e8084404da762e8c0519e44e38ff2",
+  "protocol_sha256": "494e8e196b7f1594501cb675818c5932f42291d4633e32b9a1a9b990a22c3782",
   "remaining_spending_cap_usd": 10.0,
   "session_episode_limit": null,
   "split": "dev",

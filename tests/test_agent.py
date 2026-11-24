@@ -6,10 +6,12 @@ from types import SimpleNamespace
 import pytest
 
 from adalat_agent.agent.loop import Episode, actions_from_message
+from adalat_agent.agent.prompts import system_prompt
 from adalat_agent.agent.trace import TraceWriter
 from adalat_agent.baselines.systems import run_system
 from adalat_agent.config import load_configs
 from adalat_agent.data.schemas import CitationLink, Document, Paragraph
+from adalat_agent.models.budget import prompt_token_upper_bound
 from adalat_agent.models.fixture import FixtureClient
 from adalat_agent.schemas import FinalAnswer, Message, ToolCall
 from adalat_agent.tools.runtime import CorpusTools, ToolValidationError, compact_result
@@ -127,6 +129,34 @@ def test_all_five_tools_and_ablation(corpus):
     assert corpus.execute(abstain()).abstain
     with pytest.raises(ToolValidationError, match="disabled"):
         corpus.execute(action("get_citations", doc_id="a", direction="cites"), {"get_citations"})
+
+
+@pytest.mark.parametrize("kind", ["closed_book", "single_shot_rag", "agent"])
+def test_public_coverage_is_shared_with_every_system(kind):
+    prompt = system_prompt(
+        kind, "json", tool_definitions(), coverage={"year_from": 2010, "year_to": 2024}
+    )
+    assert "2010 through 2024" in prompt
+    assert "abstain without repeatedly searching outside its date range" in prompt
+    assert "gold_answer_points" not in prompt
+
+
+def test_agent_prompt_leaves_room_for_a_question_within_api_admission_cap():
+    project = load_configs()
+    definitions = tool_definitions()
+    before = json.dumps(definitions, sort_keys=True)
+    prompt = system_prompt(
+        "agent", "json", definitions, coverage={"year_from": 2010, "year_to": 2024}
+    )
+    bound = prompt_token_upper_bound(
+        [
+            Message(role="system", content=prompt).model_dump(),
+            Message(role="user", content="q" * 500).model_dump(),
+        ],
+        [],
+    )
+    assert bound <= project.models.large.max_input_tokens
+    assert json.dumps(definitions, sort_keys=True) == before
 
 
 @pytest.mark.parametrize(

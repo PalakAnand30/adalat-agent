@@ -192,6 +192,7 @@ class ModelConfig(Config):
         "requires_account_verification", "requires_local_installation", "catalogue_verified"
     ]
     tool_protocol: Literal["native", "json"] = "native"
+    json_mode: Literal["schema", "object"] = "schema"
     context_window: PositiveInt = 16384
     max_input_tokens: PositiveInt | None = None
     request_timeout_seconds: PositiveInt = 120
@@ -199,6 +200,8 @@ class ModelConfig(Config):
 
     @model_validator(mode="after")
     def check_credentials(self) -> Self:
+        if self.json_mode == "object" and (self.backend != "groq" or self.tool_protocol != "json"):
+            raise ValueError("JSON object mode requires the API backend and JSON tool protocol")
         if self.max_input_tokens is not None and self.max_input_tokens > self.context_window:
             raise ValueError("max_input_tokens must not exceed context_window")
         if self.backend == "groq" and not self.api_key_env:

@@ -151,6 +151,18 @@ uv run --locked adalat-agent evaluate --split dev
 uv run --locked adalat-agent evaluate --split dev --env-file .env --confirm
 ```
 
+An optional `--spending-cap-usd` sets a stricter cumulative Phase 5 cap for a
+particular approval. It includes prior live charges and uncertain reservations,
+cannot exceed the configured cap, and is retained on resume.
+
+The current dev protocol uses JSON-object output for API tool actions after
+repeated provider schema-decoder failures on dev. Tool names, arguments and
+answers still undergo strict Pydantic checks with the existing validation
+feedback limit. Explicit structured-data/judge calls continue to send their
+own schemas. Every system receives the corpus's date range as public metadata;
+this does not provide case membership or gold answers. Temporal out-of-scope
+controls are consequently an easier abstention task than missing-fact questions.
+
 For an offline contract exercise, `evaluate --split dev --fixture` uses scripted
 actions with the cached corpus/index and embedding assets. Its outputs are
 labelled fixtures, stored separately, and cannot unlock formal test inference.

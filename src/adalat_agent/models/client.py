@@ -286,6 +286,10 @@ class HTTPModelClient:
                         "schema": strict_action_schema(tools),
                     },
                 }
+                if self.config.json_mode == "object":
+                    # Pydantic/controller validation remains authoritative;
+                    # this avoids provider schema-decoder failures on actions.
+                    body["response_format"] = {"type": "json_object"}
             return "/chat/completions", body
         body = {
             "model": self.config.model_id,
@@ -342,10 +346,15 @@ class HTTPModelClient:
             if self.config.tool_protocol != "json":
                 raise ModelError("Structured data generation requires JSON protocol")
             if self.config.backend == "groq":
-                body["response_format"]["json_schema"] = {
-                    "name": "research_data",
-                    "strict": True,
-                    "schema": response_schema,
+                # A data-generation/judge request supplies its own schema even
+                # when the agent's action transport uses plain JSON objects.
+                body["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "research_data",
+                        "strict": True,
+                        "schema": response_schema,
+                    },
                 }
             else:
                 body["format"] = response_schema

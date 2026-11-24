@@ -19,12 +19,20 @@ from adalat_agent.tools.schemas import tool_definitions
 
 
 def make_client(
-    tmp_path, monkeypatch, backend="groq", *, missing_usage=False, protocol="native", cap=10
+    tmp_path,
+    monkeypatch,
+    backend="groq",
+    *,
+    missing_usage=False,
+    protocol="native",
+    cap=10,
+    json_mode="schema",
 ):
     config = getattr(load_configs().models, "large" if backend == "groq" else "small")
     config = config.model_copy(
         update={
             "tool_protocol": protocol,
+            "json_mode": json_mode,
             "revision": None,
             "request_options": {},
             **(
@@ -201,11 +209,15 @@ def test_json_protocol_request(tmp_path, monkeypatch, backend):
     )
 
 
-@pytest.mark.parametrize("backend", ["groq", "ollama"])
+@pytest.mark.parametrize(
+    "backend,json_mode", [("groq", "schema"), ("groq", "object"), ("ollama", "schema")]
+)
 def test_structured_data_uses_shared_cache_without_registering_extra_tools(
-    tmp_path, monkeypatch, backend
+    tmp_path, monkeypatch, backend, json_mode
 ):
-    client, ledger, requests, _ = make_client(tmp_path, monkeypatch, backend, protocol="json")
+    client, ledger, requests, _ = make_client(
+        tmp_path, monkeypatch, backend, protocol="json", json_mode=json_mode
+    )
     schema = {
         "type": "object",
         "properties": {"label": {"type": "string"}},
@@ -222,6 +234,19 @@ def test_structured_data_uses_shared_cache_without_registering_extra_tools(
     assert "tools" not in body and len(tool_definitions()) == 5
     sent = body["response_format"]["json_schema"]["schema"] if backend == "groq" else body["format"]
     assert sent == schema
+    if backend == "groq":
+        assert body["response_format"]["type"] == "json_schema"
+
+
+def test_object_action_transport_does_not_reuse_schema_mode_cache(tmp_path, monkeypatch):
+    client, _, requests, _ = make_client(tmp_path, monkeypatch, protocol="json")
+    first = complete(client)
+    client.config.json_mode = "object"
+    second = complete(client)
+    body = json.loads(requests[-1].content)
+    assert body["response_format"] == {"type": "json_object"}
+    assert "tools" not in body and "tool_choice" not in body
+    assert not second.cache_hit and second.cache_key != first.cache_key
 
 
 def test_interrupt_reserves_unknown_billing(tmp_path, monkeypatch):
