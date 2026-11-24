@@ -920,3 +920,21 @@ charges and unknown billing. A resume cannot raise that run's cap; this cap is
 separate from scientific settings selection. The new source/configuration
 requires a new dev run and settings freeze; the initial partial run remains
 historical evidence, not a complete baseline.
+
+## 2026-11-24 — Preserve the dev run at the provider daily quota
+
+The revised live dev run stopped on a definite Groq daily-token-limit rejection.
+Preserve the interrupted episode, all successful episodes, API response caches
+and the cumulative cost ledger. Generate the operational diagnostics and quota
+snapshot from those artifacts; no correctness or faithfulness scores are assigned
+before calibration. The generated `results/evaluation/dev_run_status.json`
+contains the observed quota, progress and remaining-budget preflight.
+
+Keep the same source, settings and seeded schedule for a later explicit retry
+of the interrupted episode. Do not rotate credentials, upgrade the provider
+tier, change model identity or open test inference to bypass the quota. A
+reported retry interval applies to the rejected request and does not promise
+enough daily-token capacity for the remaining run. A separate local-only rerun
+would duplicate completed work and warm caches outside the scheduled run;
+retain the current schedule instead. The existing dev authorization and its
+stricter cumulative spending cap remain valid on resume.

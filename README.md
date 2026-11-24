@@ -138,6 +138,12 @@ questions, reserved sources, traces and review edits remain ignored locally.
 
 ## Phase 5 evaluation
 
+The live dev evaluation is currently incomplete because Groq's daily token
+quota stopped inference. Saved predictions, traces and response caches remain
+available locally. The generated [dev run status](results/evaluation/dev_run_status.json)
+records progress, cumulative spending, the quota response and the exact resume
+command. Settings have not been frozen and test inference has not started.
+
 The runner checks both frozen dataset hashes before preflight and before and
 after each episode. Model requests receive only the question and system-visible
 corpus evidence, never the gold answers or support labels. Every live run

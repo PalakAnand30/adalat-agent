@@ -12,9 +12,11 @@
   "formatting": "passed",
   "judge_calibration": "pending human checkpoint",
   "lint": "passed",
-  "live_evaluation": "initial dev partial; preserved; revised protocol begins a separate run",
+  "live_dev_run_id": "20261124T123404125067Z",
+  "live_dev_status_path": "results/evaluation/dev_run_status.json",
+  "live_evaluation": "revised dev protocol: live run stopped at provider daily token quota; append-only history and retry preserved",
   "local_model_installation": "installed; original runtime revision confirmed by /api/tags",
-  "local_server": "started for Phase 5; actual inference not yet validated",
+  "local_server": "running; actual local inference validated in live dev episodes",
   "offline_tests": "passed; .venv/bin/pytest -q --tb=short",
   "phase": "5",
   "phase_complete": false,
@@ -23,6 +25,6 @@
     "results/evaluation/preflight_live_test.json"
   ],
   "prompt_version": "agent-v7",
-  "settings_freeze": "not yet selected on live dev results",
-  "status": "revised_dev_protocol_validated_approved_for_live_run"
+  "settings_freeze": "not selected; complete live dev run required",
+  "status": "live_dev_partial_provider_daily_token_quota"
 }

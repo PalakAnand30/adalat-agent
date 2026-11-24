@@ -29,6 +29,12 @@
       "run_id": "20261124T121105939857Z",
       "split": "dev",
       "status": "partial"
+    },
+    {
+      "manifest_path": "results/evaluation/live/20261124T123404125067Z/manifest.json",
+      "run_id": "20261124T123404125067Z",
+      "split": "dev",
+      "status": "partial"
     }
   ],
   "schema_version": 1,
