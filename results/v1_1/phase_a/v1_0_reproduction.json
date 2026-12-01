@@ -1,0 +1,20 @@
+{
+  "locked_dependencies_unchanged": true,
+  "new_model_calls": 0,
+  "result": {
+    "dataset_hashes": {
+      "dev": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
+      "test": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+    },
+    "episodes": 400,
+    "human_verified": false,
+    "new_model_calls": 0,
+    "prediction_attempts": 567,
+    "question_metrics_recomputed": 400,
+    "status": "verified",
+    "tables": 9
+  },
+  "source_isolation_verified": true,
+  "status": "passed",
+  "tag": "v1.0"
+}

@@ -69,6 +69,7 @@ results/phase6_history/**/judge_calibration*.csv
 !/results/error_traces/
 !/results/retrieval_sanity/
 !/results/phase7/
+!/results/v1_1/
 /results/phase7/*
 !/results/phase7/analysis.json
 !/results/phase7/failure_tags.jsonl

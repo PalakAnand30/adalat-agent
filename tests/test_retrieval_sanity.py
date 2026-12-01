@@ -145,6 +145,15 @@ def test_reports_reproduce_without_model_or_corpus_files(saved_rankings, monkeyp
     assert (root / "README.md").read_text().endswith("\nKeep conclusion.")
 
 
+def test_retrieval_report_keeps_a_concise_readme_without_table_markers(saved_rankings):
+    root, _ = saved_rankings
+    text = "# Concise project overview\n\nRead the full report for retrieval details.\n"
+    (root / "README.md").write_text(text)
+    assert "Recall@" in report_retrieval(root)
+    assert (root / "README.md").read_text() == text
+    assert (root / "results/retrieval_sanity/report.md").exists()
+
+
 def test_changed_saved_rankings_are_rejected(saved_rankings):
     root, summary = saved_rankings
     with (root / summary["predictions_path"]).open("a") as handle:

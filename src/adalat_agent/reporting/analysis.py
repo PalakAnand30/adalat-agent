@@ -333,7 +333,6 @@ def build(root, config):
     output_paths = [
         root / "results/report.md",
         root / "results/error_examples.md",
-        root / "README.md",
     ]
     output_paths += sorted((root / "results/tables").glob("*"))
     output_paths += sorted((root / "results/charts").glob("*"))

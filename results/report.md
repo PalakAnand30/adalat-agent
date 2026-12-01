@@ -1,4 +1,4 @@
-# Phase 7 research report
+# Legal research evaluation report
 
 **Research prototype, not legal advice. Provisional automated evaluation.**
 
@@ -8,13 +8,19 @@ Headline results use 60 frozen test questions per system. Intervals use 1000 que
 
 ## Findings
 
+On this corpus, single-shot RAG achieved 88.7% of the API agent's overall correctness at about 1/7.3 of its API cost; the paired correctness interval does not establish an overall agent advantage.
+
 On the frozen test set, S4 correctness is 51.7 [39.2, 64.2]% and S2 is 45.8 [32.5, 58.3]%. The paired S4–S2 difference is +5.8 [-1.7, +14.2] percentage points. Its interval includes zero, so this set does not establish a clear overall advantage.
+
+On answerable questions, S4 correctness is 35.6 [23.3, 48.9]% and S2 is 27.8 [15.6, 41.1]%. The 15 unanswerable controls lift overall scores, so answerable-only performance is reported separately.
+
+**Over-abstention:** S2 falsely abstained on 55.6 [42.2, 68.9]% of answerable questions, versus 53.3 [37.8, 68.9]% for S4.
 
 The S4–closed-book S1 correctness difference is +18.3 [+6.7, +30.8] pp. The closed-book condition has no paragraph evidence; its citation scores therefore reflect that evidence-access restriction.
 
 The local agent S3 scores 17.5 [8.3, 27.5]%. The paired S3–S4 difference is -34.2 [-46.7, -23.3] pp. False abstention on answerable questions is 84.4 [73.3, 93.3]% for S3 and 53.3 [37.8, 68.9]% for S4. This comparison changes model family, quantization, backend and hardware as well as size; it does not isolate parameter count.
 
-S4–S5 correctness differs by +5.0 [+0.8, +10.0] pp. S4 successfully used get_citations in 1 of 60 test episodes (1 valid tool result(s)). The ablation changes tool availability and the prompt; sparse realized citation following prevents attributing the full difference to following citation links.
+S4–S5 correctness differs by +5.0 [+0.8, +10.0] pp. S4 successfully used get_citations in 1 of 60 test answers (1 valid tool result(s)). The ablation changes tool availability and the prompt; sparse realized citation following prevents attributing the full difference to following citation links.
 
 S4 known API cost is $0.011536 [0.010008, 0.013034] per question, versus $0.001575 [0.001521, 0.001638] for RAG. Local API charges exclude hardware/electricity, so zero API dollars do not mean zero total cost. Latency is recorded active execution time, including in-call retries and cache reuse, excluding idle waits between attempts; it is not end-to-end wall-clock availability.
 
@@ -103,7 +109,7 @@ Faithfulness is conditional on answers containing factual claims. Denominators d
 | S4_minus_S5 | citation_recall | +1.1 [-2.2, +4.4] | 45 |
 | S4_minus_S5 | faithfulness | -6.4 [-13.3, -0.8] | 22 |
 
-- Phase 6 metrics are preserved byte for byte. Phase 7 recomputes paired citation precision on answerable questions only, matching headline citation precision; the historical Phase 6 paired precision included zero-valued unanswerable rows. Correctness comparisons are unchanged.
+- Paired citation precision is computed on answerable questions only, matching the headline metric; this corrects an earlier version that included unanswerable questions. Correctness comparisons are unchanged.
 - Automated semantic failure adjudication uses saved contexts and verbatim evidence. Cause labels and issue flags are diagnostic hypotheses.
 
 ## Cost, tokens and latency
@@ -117,6 +123,9 @@ Faithfulness is conditional on answers containing factual claims. Denominators d
 | S5 | 0.010631 [0.009387, 0.012017] | 11658.0 [10190.8, 13269.6] | 326.2 [295.7, 359.5] | 53.5 [38.8, 63.3] | 281.9 [168.8, 324.4] | 0.039622 |
 
 Known charges include all recorded generation attempts. Uncertain liabilities are separate. Tokens describe latest terminal trajectories, including cache hits. Prices are configured list prices, not invoice reconciliation; judge costs are excluded from per-system generation costs.
+
+
+**Latency note.** S1: p50 0.64s, p95 61.12s; S2: p50 0.72s, p95 61.00s; S4: p50 55.21s, p95 294.21s. A logical model call can contain multiple HTTP attempts and rate-limit sleeps. Reported active latency also includes earlier failed attempts and excludes idle gaps. Dev timing records confirm explicit HTTP 429 waits; network time, provider/model compute and timeout duration cannot be fully separated. The dev evidence does not identify the causes of individual test p95 values. See the [latency review](v1_1/phase_a/latency_review.md).
 
 ## Failure taxonomy
 
@@ -133,9 +142,9 @@ Known charges include all recorded generation attempts. Uncertain liabilities ar
 
 - A failure is incomplete gold-point coverage, unsupported factual claims, wrong abstention flag, or a non-finished terminal status; partial credit counts as failure.
 - Precedence: terminal budget, terminal execution/validation error, failure to abstain on unanswerable, right-answer/wrong-citation signal, no gold discovered, visible gold not expanded by reading, then abstention despite gold read. AI adjudicates rest.
-- Retrieval/reading labels use visible paragraph IDs from the latest terminal trace, including direct reads. Raw truncated-away results are not counted as seen.
+- Retrieval/reading labels use visible paragraph IDs from the saved action trace, including direct reads. Raw truncated-away results are not counted as seen.
 - Gold overlap is strict; alternate supporting evidence, adequate search snippets and partially truncated reads can make these rules imperfect causal proxies.
-- Recovered malformed calls alone do not establish tool_error; terminal failures do.
+- A repaired malformed call is not necessarily the primary cause of failure. Unresolved execution errors are counted as tool errors.
 - An incomplete unanswerable explanation can fail point coverage despite a correct abstention flag. Automated primary-cause labels are diagnostic hypotheses.
 
 [Example traces](error_examples.md) include explicit split labels; dev examples do not enter headline counts.

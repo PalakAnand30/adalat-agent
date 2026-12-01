@@ -29,15 +29,7 @@ jobs:
         run: uv run --locked ruff format --check .
       - name: Validate project configuration
         run: uv run --locked adalat-agent check-config
-      - name: Check corpus table reproducibility
-        run: |
-          uv run --locked adalat-agent report-corpus
-          git diff --exit-code -- README.md
       - name: Test
         run: uv run --locked pytest
-      - name: Check retrieval report reproducibility
-        run: |
-          uv run --locked adalat-agent report-retrieval
-          git diff --exit-code -- README.md results/retrieval_sanity
       - name: Check publication reproducibility without model calls
         run: uv run --locked adalat-agent reproduce-publication --check

@@ -7,7 +7,6 @@ byte for byte; public traces omit model messages and private reasoning.
 
 import copy
 import json
-import re
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -296,6 +295,10 @@ def _reproduce(root, *, check):
     from .phase7_charts import charts
     from .phase7_report import error_examples, render
 
+    if (root / "results/v1_1/phase_a/facts.json").exists():
+        from .phase_a import check as check_presentation
+
+        check_presentation(root)
     directory, rows, histories, judged, traces, paragraphs = load_release(root)
     metrics = json.loads((root / "results/metrics.json").read_text())
     _, bundle_manifest = checked_bundle(root)
@@ -425,6 +428,7 @@ def _reproduce(root, *, check):
     outputs += sorted((root / "results/tables").glob("*"))
     outputs += [root / "results/error_examples.md", root / "results/phase7/findings.md"]
     outputs += sorted((root / "results/error_traces").rglob("*.json"))
+    outputs += sorted((root / "results/v1_1/phase_a").glob("*.md"))
     before = {p: p.read_bytes() if p.exists() else None for p in outputs}
     # Supply recomputed values to the renderers; metadata stays historically sealed.
     regenerated = copy.deepcopy(metrics)
@@ -492,81 +496,74 @@ def render_publication(root, metrics, analysis):
         + "\n",
         encoding="utf-8",
     )
-    old = (root / "README.md").read_text()
-    legacy = []
-    for marker in ("CORPUS", "RETRIEVAL"):
-        pattern = rf"<!-- BEGIN GENERATED {marker} -->.*?<!-- END GENERATED {marker} -->"
-        found = re.search(pattern, old, re.S)
-        if found:
-            legacy.append(found.group())
-    report = (root / "results/report.md").read_text()
-    body = report.split("\n\n", 1)[1].replace(PROVENANCE_NOTE + "\n\n", "", 1)
-    body = (
-        body.replace("(charts/", "(results/charts/")
-        .replace("(error_examples.md)", "(results/error_examples.md)")
-        .replace("(phase7/issue_review.json)", "(results/phase7/issue_review.json)")
-    )
+    from .phase_a import check, takeaway
+
+    facts, _ = check(root)
     corpus = json.loads((root / "results/corpus_stats.json").read_text())
-    runs = metrics["sources"]["generation_runs"]
-    system_count = len(metrics["systems"])
-    dev_n, test_n = (runs[split]["episodes"] // system_count for split in ("dev", "test"))
-    larger_than_closed = analysis["paired_differences"]["S4_minus_S1"]["answer_correctness"]
+    systems = metrics["systems"]
+    system_count = len(systems)
+    dev_n = metrics["sources"]["generation_runs"]["dev"]["episodes"] // system_count
+    test_n = metrics["sources"]["generation_runs"]["test"]["episodes"] // system_count
+    unanswerable = facts["unanswerable_questions"]
     headline_table = markdown(
         [
             "System",
-            "Correctness (%) [95% CI]",
-            "Citation precision (%) [95% CI]",
-            "Faithfulness (%) [95% CI]",
+            "Overall correctness (%) [95% CI]",
+            "Answerable-only (%) [95% CI]",
             "API USD/task",
-            "p50 active seconds",
+            "Active p50 / p95 (s)",
         ],
         [
             [
-                s,
+                system,
                 percent(row["answer_correctness"]),
-                percent(row["citation_precision"]),
-                percent(row["faithfulness"]),
+                percent(row["answer_correctness_answerable"]),
                 f"${row['cost_usd_per_task']['estimate']:.6f}",
-                f"{row['latency_p50_seconds']['estimate']:.2f}",
+                f"{row['latency_p50_seconds']['estimate']:.2f} / "
+                f"{row['latency_p95_seconds']['estimate']:.2f}",
             ]
-            for s, row in metrics["systems"].items()
+            for system, row in systems.items()
         ],
     )
-    tool_episodes = analysis["trajectory_diagnostics"]["test"]["S4"]["citation_tool_episode_count"]
-    intro = f"""# Adalat Agent
+    about_tools = analysis["trajectory_diagnostics"]["test"]["S4"]["citation_tool_episode_count"]
+    text = f"""# Adalat Agent
 
 [![CI](https://github.com/PalakAnand30/adalat-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/PalakAnand30/adalat-agent/actions/workflows/ci.yml)
 
-**When does a tool-using legal research agent improve on plain RAG—and what does it cost?**
+**When does a tool-using legal research agent improve on single-shot RAG—and what does it cost?**
 
-Adalat Agent researches Indian Supreme Court judgments by searching paragraphs, reading
-cases and following citations. It returns paragraph-level evidence or abstains when the
-corpus cannot support an answer. The main deliverable is a reproducible evaluation of
-closed-book generation, single-shot RAG and agents using local and API models.
+Adalat Agent searches Indian Supreme Court judgments, reads paragraphs and follows case
+citations, then answers with paragraph-level evidence or abstains.
 
-**Built by Palak Anand with AI-assisted coding using OpenAI Codex.** AI assistance was used
-for implementation, debugging, tests and documentation. The design rationale is recorded
-in [DECISIONS.md](DECISIONS.md); evaluation provenance is disclosed below.
-
+Built by **Palak Anand with AI-assisted coding using OpenAI Codex** for implementation,
+ debugging, tests and documentation. [Design decisions](DECISIONS.md) explain the tradeoffs.
 **Research prototype, not legal advice.**
 
 ## Findings at a glance
 
-- The API agent (S4) achieved **{percent(s4["answer_correctness"])}% gold-point correctness**.
-- Compared with single-shot RAG, its paired difference was **{pp(delta)} percentage points**.
-  The interval includes zero: this experiment does **not** establish an overall advantage
-  for the agent over RAG.
-- Compared with closed-book generation, the paired difference was
-  **{pp(larger_than_closed)} percentage points**.
-  The local agent performed worse than the API agent.
-- Mean known API generation cost was **${s4["cost_usd_per_task"]["estimate"]:.6f}/task**
-  for S4 versus **${s2["cost_usd_per_task"]["estimate"]:.6f}/task** for RAG,
-  including recorded retries.
-- Citation following was successfully used in only **{tool_episodes} of {test_n}** S4 test episodes.
-  The ablation does not isolate the benefit of actually following citation links.
+{takeaway(facts)}
 
-Brackets show bootstrap confidence intervals. See the [full report](results/report.md),
-[failure examples](results/error_examples.md) and [machine-readable metrics](results/metrics.json).
+### Main results
+
+{headline_table}
+The {unanswerable} unanswerable questions lift overall correctness; answerable-only scores
+show performance on the substantive research questions. Costs include recorded retry charges;
+local API dollars exclude hardware and electricity. Latency includes retries, not just model
+computation.[^latency] Full confidence intervals and citation/faithfulness metrics are in the
+[report](results/report.md).
+
+- **Over-abstention:** on answerable questions, S2 falsely abstained on
+  **{percent(s2["false_abstention_rate"])}%**, versus
+  **{percent(s4["false_abstention_rate"])}%** for S4.
+- **Uncertain agent advantage:** S4–S2 correctness differs by **{pp(delta)} percentage points**;
+  the interval includes zero.
+- **Citation-following caveat:** S4 successfully used the citation tool for only
+  **{about_tools} of {test_n}** test questions, limiting what its ablation can establish.
+
+[^latency]: Active time sums recorded attempts and includes in-call HTTP retries and
+    rate-limit sleeps, excluding idle gaps. Saved dev evidence confirms retry waits;
+    pure model time and exact test-tail causes cannot be separated.
+    See the [latency explanation](results/report.md#cost-tokens-and-latency).
 
 ## Try it without API keys
 
@@ -580,127 +577,55 @@ uv run --locked adalat-agent demo --replay
 ```
 
 Open the localhost URL printed by Gradio. Select a saved **dev** question and system,
-then click **Replay saved answer** to inspect its answer, citations and public tool actions.
-Replay shows recorded behavior and historical usage; it makes no new model calls.
-
-![Saved answer, cited paragraph and tool actions](docs/images/demo_answer.png)
-
-<details>
-<summary>See an abstention example</summary>
-
-![Saved abstention](docs/images/demo_abstention.png)
-
-</details>
-
-To ask new questions, rebuild the full corpus/index and configure the model backends
-using [BUILD_GUIDE.md](BUILD_GUIDE.md). Live inference has separate API and hardware costs.
+then click **Replay saved answer** to view its answer, citations and tool actions.
+Replay makes no new model calls. [Screenshots](docs/images/) show an answer and an abstention.
+For live research, follow the [developer guide](BUILD_GUIDE.md).
 
 ## What is implemented
 
-- A custom agent loop with structured tool calls, Pydantic validation, bounded steps/tokens,
-  one validation-repair attempt, forced termination and evidence-based abstention.
-- Hybrid retrieval using BM25, sentence-transformer embeddings, FAISS and reciprocal rank fusion.
-- A shared model interface for a Groq-compatible API and a local Ollama model,
-  with response caching.
-- Append-only prediction histories, public action traces, fixed settings, frozen test hashes,
-  cost admission checks and resumable evaluation.
-- Automated scoring, question-level bootstrap intervals, paired comparisons and diagnostic
-  failure attribution; pandas tables and matplotlib charts reproduce from saved files.
-- A Gradio demo and GitHub Actions for lint, tests and report reproducibility.
+- A custom agent loop with five tools: search, bounded reading, citation following, case
+  lookup and structured finish; Pydantic validation, bounded repair and step/token budgets.
+- BM25 and sentence-transformer/FAISS retrieval combined with reciprocal rank fusion.
+- Shared API and local Ollama model interfaces, response caching, cost admission checks,
+  saved answers and public action traces; no LangChain/LangGraph agent abstractions.
+- Automated scoring, paired bootstrap comparisons, failure analysis, reproducible pandas
+  tables/matplotlib figures, a Gradio demo and CI checks.
 
-The agent loop is implemented directly, without LangChain or LangGraph agent abstractions.
+## Methodology
 
-```mermaid
-flowchart LR
-    Q[Research question] --> S[Shared system interface]
-    S --> CB[Closed-book model]
-    S --> RAG[Single-shot RAG]
-    S --> A[Agent loop]
-    A --> T[Search / read / citations / lookup]
-    RAG --> C[Hybrid paragraph index]
-    T --> C
-    C --> J[Supreme Court corpus]
-    CB --> F[Structured answer or abstention]
-    RAG --> F
-    A --> F
-    F --> E[Saved predictions and evaluation]
-```
+The corpus contains **{corpus["documents"]:,} English judgments**, **{corpus["paragraphs"]:,}
+paragraphs** and **{corpus["citation_links"]:,}** paragraph-to-case citation links, focused on
+bail/personal liberty and motor accident compensation. Source attribution and transformations
+are recorded in [DATA_SOURCES.md](DATA_SOURCES.md).
 
-The five tools are `search_judgments`, `read_document`, `get_citations`, `lookup_case` and `finish`.
+The benchmark has **{dev_n} dev / {test_n} frozen test questions** covering facts, comparisons,
+citation tracing and unanswerable controls. Settings were chosen on dev. The five systems are
+**S1:** closed-book API, **S2:** hybrid RAG, **S3:** local `llama3.1:8b` agent,
+**S4:** API `qwen/qwen3.8-27b` agent, and **S5:** S4 without citation following.
 
-## Evaluation methodology
-
-**Corpus.** {corpus["documents"]:,} English judgments dated
-{min(corpus["documents_per_year"])}–{max(corpus["documents_per_year"])},
-focused on bail/personal liberty and motor accident compensation. Processing produced
-{corpus["paragraphs"]:,} stable paragraphs and
-{corpus["citation_links"]:,} paragraph-to-case citation links.
-Judgments come from Dattam Labs' AWS Open Data dataset under CC BY 4.0;
-[DATA_SOURCES.md](DATA_SOURCES.md) records attribution, source keys and transformations.
-
-**Questions.** {dev_n} dev and {test_n} frozen test questions cover single-document facts,
-multi-document comparisons, citation tracing and unanswerable controls. Prompt/settings
-decisions used dev only. The frozen test SHA-256 is recorded in the
-[input manifest](results/release/inputs/manifest.json) and checked during reproduction.
-All {system_count} systems use the same corpus, answer format and scoring definitions.
-
-| System | Condition |
-| --- | --- |
-| S1 | Closed-book API model; no retrieval |
-| S2 | Single-shot hybrid RAG with the API model |
-| S3 | Agent with local `llama3.1:8b` |
-| S4 | Agent with API `qwen/qwen3.8-27b` |
-| S5 | S4 with `get_citations` disabled |
-
-**Scoring.** Correctness measures the fraction of gold answer points covered. Citation metrics
-measure exact gold paragraph/document overlap on answerable questions. Faithfulness measures
-supported factual claims, excluding answers without factual claims. Separate abstention metrics
-distinguish correct refusals from false abstention. Trajectory metrics measure valid calls,
-repetition and exhausted budgets. Cost comes from the recorded ledger; latency sums active
-attempt execution and excludes idle waits.
-
-Intervals use **{metrics["bootstrap"]["resamples"]:,} question bootstrap resamples**, seed
-**{metrics["bootstrap"]["seed"]}**, at
-**{metrics["bootstrap"]["confidence_level"] * 100:g}%** confidence.
-System differences use paired questions. Type comparisons are exploratory and unadjusted for
-multiple comparisons. Generation model identities and revisions are recorded in the report.
-
-## Results
-
-{headline_table}
-Faithfulness is conditional on answers containing factual claims, so its denominators differ
-across systems. API dollars for the local model exclude hardware/electricity. All headline
-metrics, denominators, confidence intervals and costs are in the extended tables below.
-
-![Correctness by question type](results/charts/correctness_by_question_type.png)
+Correctness measures gold-point coverage; citations measure exact gold paragraph/document
+overlap. Faithfulness excludes answers without factual claims. Intervals use
+**{metrics["bootstrap"]["resamples"]:,}** question bootstrap resamples, seed
+**{metrics["bootstrap"]["seed"]}**, at **{metrics["bootstrap"]["confidence_level"] * 100:g}%**
+confidence; system differences are paired. Type comparisons are exploratory.
+[All results and definitions](results/report.md) include costs, abstention and failure taxonomy.
 
 ## Evaluation provenance
 
 {PROVENANCE_NOTE}
 
-## Limitations
+## Top limitations and future work
 
-- The small focused benchmark, question ambiguities and shared generator/judge biases limit
-  generalization. Bootstrap intervals condition on the saved labels; they do not measure
-  systematic annotation or judge error.
-- Exact gold citations can penalize alternative supporting paragraphs. Search/read exposure
-  does not prove that decisive evidence survived truncation or was understood.
-- The local/API comparison changes model family, backend, quantization and hardware together;
-  it does not isolate parameter count. Provider aliases may change over time.
-- Failure categories are diagnostic hypotheses with precedence rules, not established causes.
-  Recorded issue flags preserve possible gold/judge inconsistencies without editing frozen scores.
-- This prototype is neither a legal authority nor a production service. No hosted live demo
-  or legal-advice capability is claimed.
+- Shared label/judge errors and a small focused benchmark limit generalization; confidence
+  intervals do not capture systematic annotation error.
+- Exact gold citations penalize valid alternatives; evidence exposure and diagnostic failure
+  labels do not establish understanding or causation.
+- The local/API comparison changes model family, backend and hardware together. Provider
+  aliases and retry conditions limit timing comparisons.
+- Next work should obtain independent annotations, investigate retrieval on dev, and compare
+  deliberate citation-following strategies and repeated seeds before new test evaluation.
 
-## Future work
-
-- Obtain independent subject-matter annotations and audit ambiguous questions before freezing
-  a new benchmark.
-- Improve case-name lookup and evidence visibility; compare retrieval configurations on dev.
-- Evaluate deliberate citation-following strategies and broader claim-support windows.
-- Repeat with multiple seeds and matched budgets, extending legal coverage and model families.
-
-## Reproduce the report
+## Reproduce
 
 ```sh
 uv run --locked adalat-agent reproduce-publication
@@ -709,50 +634,29 @@ uv run --locked ruff check .
 uv run --locked pytest
 ```
 
-The included bundle contains original append-only prediction histories, frozen questions,
-normalized judge decisions, calibration references, public traces and selected gold/cited
-paragraphs. Reproduction verifies their checksums, recalculates numerical results, and regenerates
-the report, tables, charts, README and [CV bullets](cv_bullets.md). It needs no credentials,
-full corpus, model weights or new model calls. Initial dependency installation requires package
-access; report reproduction disables HTTP. `--check` checks text/tables and skips rendering charts
-whose pixels may vary across platforms.
-
-The historical aggregate and analysis remain unchanged. Paired citation precision uses the
-documented answerable-only correction in the analysis; headline correctness is unchanged.
-Reproducing saved judge decisions verifies arithmetic and provenance,
-not independent label validity.
-[Clean-clone validation](results/release/validation.json) records the checks performed.
+Saved prediction histories, judge decisions, frozen questions and evidence excerpts reproduce
+all numerical tables without credentials, model weights or new inference. Initial dependency
+installation needs package access; report reproduction disables HTTP. `--check` verifies text
+and tables without rerendering platform-dependent figures. Reproduction checks arithmetic,
+not independent label validity. [Frozen inputs](results/release/inputs/manifest.json) and
+[machine-readable metrics](results/metrics.json) retain the original evaluation.
 
 ## Repository map
 
 ```text
-configs/                 Data selection, retrieval, model and evaluation settings
+configs/                 Corpus, retrieval, model and evaluation settings
 src/adalat_agent/        Data pipeline, retrieval, tools, agent, baselines and model clients
-  eval/                 Scoring, calibration, cost ledger, bootstrap and failure analysis
-  reporting/            Reproducible tables, plots and publication generation
-  demo/                 Live research and saved dev replay UI
+  eval/                 Scoring, calibration, cost ledger and failure analysis
+  reporting/            Reproducible tables, figures and documentation
+  demo/                 Live research and saved dev replay
+results/                Metrics, full report, charts and checksummed evidence
+results/v1_1/           Separate documentation review and future versioned results
+scripts/                Data diagnostics and release/reproduction checks
 tests/                  Unit/integration tests and small regression fixtures
-results/                Current metrics, report, charts and checksummed reproduction inputs
-docs/images/            Actual demo screenshots
-scripts/                Data diagnostics, evaluation recovery and release checks
 ```
 
-Operational worker logs, superseded run snapshots, response caches, credentials, full PDFs,
-model weights and local indexes are excluded from the published tree. Historical/private run
-material is retained locally. See [BUILD_GUIDE.md](BUILD_GUIDE.md) for current developer commands
-and [DECISIONS.md](DECISIONS.md) for design tradeoffs.
-
-## Extended results
-
-<details>
-<summary>Full metrics, paired comparisons, costs, failure taxonomy and judge agreement</summary>
-
-<!-- BEGIN GENERATED PUBLICATION -->
+Credentials, full PDFs, model weights and response caches stay local.
+[Full report](results/report.md) · [Charts](results/charts/) ·
+[Failure examples](results/error_examples.md) · [CV bullets](cv_bullets.md)
 """
-    footer = (
-        "\n<!-- END GENERATED PUBLICATION -->\n\n</details>\n\n"
-        "<details>\n<summary>Corpus statistics and retrieval sanity diagnostic</summary>\n\n"
-        + "\n\n".join(legacy)
-        + "\n\n</details>\n"
-    )
-    (root / "README.md").write_text(intro + body + footer, encoding="utf-8")
+    (root / "README.md").write_text(text.replace("\n debugging", "\ndebugging"), encoding="utf-8")

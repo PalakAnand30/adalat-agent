@@ -1,0 +1,132 @@
+{
+  "about": {
+    "description": "Tool-using legal research agent vs single-shot RAG on Indian Supreme Court judgments, with a paired, cost-aware evaluation",
+    "topics": [
+      "rag",
+      "llm-agents",
+      "legal-nlp",
+      "retrieval",
+      "evaluation",
+      "faiss",
+      "bm25",
+      "tool-calling"
+    ]
+  },
+  "agent_minus_rag_correctness": {
+    "ci_high": 0.14166666666666666,
+    "ci_low": -0.016666666666666666,
+    "estimate": 0.058333333333333334,
+    "n": 60
+  },
+  "agent_to_rag_api_cost_ratio": 7.3244412461903154,
+  "answerable_questions": 45,
+  "new_api_cost_usd": 0,
+  "new_model_calls": 0,
+  "rag_correctness_fraction_of_agent": 0.8870967741935483,
+  "source_metrics_sha256": "7ed35648bfc51c4e99ccfab2e894b06aaa5efab07a28e8afa3bb3d413a0da6f8",
+  "source_metrics_sha256_required": true,
+  "sprint_api_ceiling_usd": 5,
+  "systems": {
+    "S1": {
+      "answer_correctness": {
+        "ci_high": 0.44166666666666665,
+        "ci_low": 0.21666666666666667,
+        "estimate": 0.3333333333333333,
+        "n": 60
+      },
+      "answer_correctness_answerable": {
+        "ci_high": 0.2111111111111111,
+        "ci_low": 0.05555555555555555,
+        "estimate": 0.13333333333333333,
+        "n": 45
+      },
+      "false_abstention_rate": {
+        "ci_high": 0.5333333333333333,
+        "ci_low": 0.24444444444444444,
+        "estimate": 0.37777777777777777,
+        "n": 45
+      }
+    },
+    "S2": {
+      "answer_correctness": {
+        "ci_high": 0.5833333333333334,
+        "ci_low": 0.325,
+        "estimate": 0.4583333333333333,
+        "n": 60
+      },
+      "answer_correctness_answerable": {
+        "ci_high": 0.4111111111111111,
+        "ci_low": 0.15555555555555556,
+        "estimate": 0.2777777777777778,
+        "n": 45
+      },
+      "false_abstention_rate": {
+        "ci_high": 0.6888888888888889,
+        "ci_low": 0.4222222222222222,
+        "estimate": 0.5555555555555556,
+        "n": 45
+      }
+    },
+    "S3": {
+      "answer_correctness": {
+        "ci_high": 0.275,
+        "ci_low": 0.08333333333333333,
+        "estimate": 0.175,
+        "n": 60
+      },
+      "answer_correctness_answerable": {
+        "ci_high": 0.12222222222222222,
+        "ci_low": 0.011111111111111112,
+        "estimate": 0.05555555555555555,
+        "n": 45
+      },
+      "false_abstention_rate": {
+        "ci_high": 0.9333333333333333,
+        "ci_low": 0.7333333333333333,
+        "estimate": 0.8444444444444444,
+        "n": 45
+      }
+    },
+    "S4": {
+      "answer_correctness": {
+        "ci_high": 0.6416666666666667,
+        "ci_low": 0.39166666666666666,
+        "estimate": 0.5166666666666667,
+        "n": 60
+      },
+      "answer_correctness_answerable": {
+        "ci_high": 0.4888888888888889,
+        "ci_low": 0.23333333333333334,
+        "estimate": 0.35555555555555557,
+        "n": 45
+      },
+      "false_abstention_rate": {
+        "ci_high": 0.6888888888888889,
+        "ci_low": 0.37777777777777777,
+        "estimate": 0.5333333333333333,
+        "n": 45
+      }
+    },
+    "S5": {
+      "answer_correctness": {
+        "ci_high": 0.5918749999999998,
+        "ci_low": 0.3333333333333333,
+        "estimate": 0.4666666666666667,
+        "n": 60
+      },
+      "answer_correctness_answerable": {
+        "ci_high": 0.4222222222222222,
+        "ci_low": 0.16666666666666666,
+        "estimate": 0.28888888888888886,
+        "n": 45
+      },
+      "false_abstention_rate": {
+        "ci_high": 0.7333333333333333,
+        "ci_low": 0.4222222222222222,
+        "estimate": 0.5777777777777777,
+        "n": 45
+      }
+    }
+  },
+  "unanswerable_questions": 15
+}

@@ -88,3 +88,47 @@ The public replay demo uses saved dev answers and makes no model calls. Actual
 browser screenshots show an answer and abstention. A separate clean-clone check
 validates the locked environment and report arithmetic without new inference.
 Human review and broader experiments remain future work, not completed claims.
+
+## v1.1 documentation review — Phase A only
+
+Follow `ADALAT_V1_1_SPEC.md` Section 0. Tag the published baseline as `v1.0`
+before any change. Keep the evaluated questions, gold, saved predictions,
+scores, original settings and numerical CSV tables unchanged. An opaque hash
+snapshot under `results/v1_1/phase_a/` records the protected baseline; local
+copies are checked when present. No prompts, retrieval configuration or index
+are changed in this phase.
+
+Presentation uses the already-published aggregate metrics. Show overall and
+answerable-only correctness together because unanswerable controls raise the
+overall average. Compute the agent/RAG API-cost ratio from saved means; do not
+claim retrieval is the causal bottleneck from diagnostic labels alone. Keep
+over-abstention and the inconclusive paired interval visible. Move extended
+tables to the research report so the README stays concise.
+
+Latency investigation reads only dev prediction metadata and whitelisted dev
+transport timings. It exports no question, answer, gold or retrieval text.
+Explicit HTTP 429 sleep can be separated from client elapsed time; pure model,
+network and timeout durations cannot be reliably separated. Dev timing supports
+the retry mechanism, not an attribution for individual test-tail latencies.
+Never inspect test answers, test retrieval or test gold to choose changes.
+The existing reproduction check mechanically consumes sealed test inputs to
+verify arithmetic; it is not a new evaluation or an investigation for tuning.
+
+New explanatory facts and the dev-only timing projection live under
+`results/v1_1/phase_a/`. Public documentation is regenerated from those facts and
+the unchanged measured results. The original documentation and scientific files
+remain available at the `v1.0` tag; current numerical output stays identical.
+CI uses the full publication check rather than injecting extended corpus or
+retrieval tables into the concise README. Future versioned experiment outputs
+must use separate paths and reproduce alongside the original results.
+
+No API inference is authorized or performed in Phase A. The sprint ceiling is
+USD 5; any API work requires a printed request/token/cost estimate and the
+owner's explicit “run it”. A later single test evaluation requires a dev-chosen
+configuration committed here before that evaluation and a post-hoc label. That
+work is outside Phase A.
+
+Prepare the exact GitHub About description/topics without editing the remote.
+The GitHub CLI is absent in this workspace. Finish lint, the full test suite and
+publication reproduction, commit locally with a conventional message, then stop.
+Neither the tag nor the commit is pushed without a new explicit request.

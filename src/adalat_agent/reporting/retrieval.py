@@ -68,10 +68,9 @@ def report_retrieval(root: Path) -> str:
         "settings were tuned on these results. "
         "Answer-quality evaluation is reported separately in "
         "[the research report](../report.md).\n\n"
-        f"Run: `{summary['run_id']}`. Query SHA-256: `{summary['queries_sha256']}`. "
-        f"Index generation: `{summary['index_generation']}`. "
-        "The run manifest records corpus/model identities, code, dependencies, "
-        "timings, and ranking hashes.\n"
+        "Source query and index identities are recorded in the [saved metrics](metrics.json). "
+        "The accompanying metadata preserves corpus/model identities, code, dependencies, "
+        "timings and ranking hashes.\n"
     )
     audit_path = root / "results/retrieval_alignment_check.json"
     if audit_path.exists():
@@ -91,6 +90,9 @@ def report_retrieval(root: Path) -> str:
     (root / DIRECTORY / "report.md").write_text(report, encoding="utf-8")
     readme = root / "README.md"
     original = readme.read_text(encoding="utf-8")
+    if BEGIN not in original and END not in original:
+        print("Retrieval report reproduced from saved rankings; concise README preserved")
+        return table_text
     if original.count(BEGIN) != 1 or original.count(END) != 1:
         raise ValueError("README needs exactly one pair of generated retrieval markers")
     prefix, rest = original.split(BEGIN)

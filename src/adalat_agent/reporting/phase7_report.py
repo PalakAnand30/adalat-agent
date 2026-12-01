@@ -290,6 +290,14 @@ def render(root, metrics, analysis, retrieval):
         f"and S2 is {percent(rag['answer_correctness'])}%. "
         f"The paired S4–S2 difference is {pp(delta)} percentage points. "
         f"Its interval {statement}.\n\n"
+        f"On answerable questions, S4 correctness is "
+        f"{percent(larger['answer_correctness_answerable'])}% and S2 is "
+        f"{percent(rag['answer_correctness_answerable'])}%. "
+        f"The {larger['correct_abstention_rate']['n']} unanswerable controls lift overall "
+        "scores, so answerable-only performance is reported separately.\n\n"
+        f"**Over-abstention:** S2 falsely abstained on "
+        f"{percent(rag['false_abstention_rate'])}% of answerable questions, versus "
+        f"{percent(larger['false_abstention_rate'])}% for S4.\n\n"
         f"The S4–closed-book S1 correctness difference is {pp(closed_book_difference)} pp. "
         "The closed-book condition has no paragraph evidence; its citation scores therefore "
         "reflect that evidence-access restriction.\n\n"
@@ -302,7 +310,7 @@ def render(root, metrics, analysis, retrieval):
         "it does not isolate parameter count.\n\n"
         f"S4–S5 correctness differs by {pp(ablation)} pp. "
         f"S4 successfully used get_citations in {tool['citation_tool_episode_count']} of {n} "
-        f"test episodes "
+        f"test answers "
         f"({tool['citation_tool_results']} valid tool result(s)). "
         "The ablation changes tool availability and the prompt; sparse realized citation following "
         "prevents attributing the full difference to following citation links.\n\n"
@@ -381,8 +389,22 @@ def render(root, metrics, analysis, retrieval):
         "freezing a new test protocol. No test-driven prompt or generation-setting changes were "
         "made here.\n"
     )
+    latency_note = ""
+    if (root / "results/v1_1/phase_a/facts.json").exists():
+        from .phase_a import check, latency_footnote, render_review, takeaway
+
+        facts, timing = check(root)
+        render_review(root, metrics, facts, timing)
+        findings = findings.replace(
+            "## Findings\n\n", "## Findings\n\n" + takeaway(facts) + "\n\n", 1
+        )
+        latency_note = (
+            "\n\n"
+            + latency_footnote(metrics).replace("(results/v1_1/phase_a/", "(v1_1/phase_a/")
+            + "\n"
+        )
     report = (
-        "# Phase 7 research report\n\n"
+        "# Legal research evaluation report\n\n"
         "**Research prototype, not legal advice. Provisional automated evaluation.**\n\n"
         + PROVENANCE_NOTE
         + "\n\n"
@@ -424,6 +446,7 @@ def render(root, metrics, analysis, retrieval):
         "Tokens describe latest terminal trajectories, including cache hits. Prices are "
         "configured list prices, "
         "not invoice reconciliation; judge costs are excluded from per-system generation costs.\n"
+        + latency_note
         + "\n## Failure taxonomy\n\n"
         + failures
         + "\n"
@@ -450,39 +473,6 @@ def render(root, metrics, analysis, retrieval):
         findings.replace("(phase7/issue_review.json)", "(issue_review.json)") + limitations,
         encoding="utf-8",
     )
-    summary = (
-        "[Research report](results/report.md) · [Failure examples](results/error_examples.md) · "
-        "[Tables](results/tables/) · [Charts](results/charts/)\n\n"
-        f"Phase 7 is complete using saved scores and traces, with {analysis['new_api_calls']} "
-        f"new model API calls. S4–RAG correctness: {pp(delta)} pp; its interval {statement}. "
-        f"Only {tool['citation_tool_episode_count']} S4 test episode(s) used get_citations. "
-        "Automated evaluation and cause-label limitations apply.\n\n"
-        "Regenerate the report, tables and charts locally without API access:\n\n"
-        "```sh\nuv run --locked adalat-agent phase7-report\n```\n\n"
-        "This reads the sealed Phase 6 artifacts. Historical Phase 6 regeneration commands "
-        "require their archived source/environment; later reporting modules intentionally "
-        "do not replace that scientific snapshot. Private prediction, score and review "
-        "artifacts are needed; a clean-clone publication bundle remains Phase 8 work.\n"
-    )
-    path = root / "README.md"
-    original = path.read_text() if path.exists() else ""
-    begin, end = "<!-- BEGIN GENERATED PHASE7 -->", "<!-- END GENERATED PHASE7 -->"
-    if original.count(begin) != original.count(end) or original.count(begin) > 1:
-        raise ValueError("Phase 7 README markers are unbalanced")
-    if begin in original:
-        prefix, rest = original.split(begin)
-        _, suffix = rest.split(end)
-        updated = prefix + begin + "\n" + summary + end + suffix
-    else:
-        updated = (
-            original.rstrip() + "\n\n## Phase 7 analysis\n\n" + begin + "\n" + summary + end + "\n"
-        )
-    updated = updated.replace(
-        "Failure taxonomy, charts, written findings and publication remain "
-        "for the subsequent phases.",
-        "Phase 7 analysis is available below. Publication remains subsequent work.",
-    )
-    path.write_text(updated, encoding="utf-8")
 
 
 def error_examples(root, rows, judged, labels, traces, analysis):
@@ -588,8 +578,7 @@ def error_examples(root, rows, judged, labels, traces, analysis):
             lines += [
                 markdown(["Step", "Event", "Tool", "Arguments / visible results"], steps),
                 "",
-                f"[Sanitized full action trace]({relative}). "
-                f"Original local trace: `{prediction.trace_path}` (private artifact).",
+                f"[Public action trace]({relative}) with tool calls and visible evidence.",
                 "",
             ]
         if len(identifiers) < 2:

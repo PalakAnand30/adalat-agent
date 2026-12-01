@@ -1,0 +1,113 @@
+{
+  "limitations": [
+    "Client elapsed includes network, provider compute, decoding and explicit retries.",
+    "Saved transport events record retry sleep but not separate network/model timings.",
+    "Timeout duration cannot be isolated from the saved error timing.",
+    "No individual test predictions, retrieval results or gold paragraphs were inspected."
+  ],
+  "scope": "dev only; explanatory evidence, not a causal decomposition of test p95",
+  "systems": {
+    "S1": {
+      "active_seconds": 138.65102358197328,
+      "attempts": 20,
+      "cache_response_elapsed_seconds": 0,
+      "client_elapsed_excluding_recorded_waits_seconds": 13.5579875849362,
+      "error_client_elapsed_seconds": 0,
+      "http_status_counts": {
+        "200": 20,
+        "429": 4
+      },
+      "observed_retry_wait_values_seconds": [
+        2.0,
+        3.0,
+        60.0
+      ],
+      "outside_client_elapsed_seconds": 0.09303599703707732,
+      "p50_active_seconds": 0.6046761044999585,
+      "p95_active_seconds": 9.546958875292415,
+      "pure_model_time_seconds": null,
+      "questions": 20,
+      "recorded_retry_wait_seconds": 125.0,
+      "response_client_elapsed_seconds": 138.5579875849362,
+      "timeout_wait_seconds": null
+    },
+    "S2": {
+      "active_seconds": 53.70400912294281,
+      "attempts": 20,
+      "cache_response_elapsed_seconds": 0,
+      "client_elapsed_excluding_recorded_waits_seconds": 14.602385460952064,
+      "error_client_elapsed_seconds": 0,
+      "http_status_counts": {
+        "200": 20,
+        "429": 8
+      },
+      "observed_retry_wait_values_seconds": [
+        2.0,
+        3.0,
+        7.0,
+        9.0
+      ],
+      "outside_client_elapsed_seconds": 2.101623661990743,
+      "p50_active_seconds": 1.6259988329838961,
+      "p95_active_seconds": 9.697535497257196,
+      "pure_model_time_seconds": null,
+      "questions": 20,
+      "recorded_retry_wait_seconds": 37.0,
+      "response_client_elapsed_seconds": 51.602385460952064,
+      "timeout_wait_seconds": null
+    },
+    "S4": {
+      "active_seconds": 1821.5969598761003,
+      "attempts": 24,
+      "cache_response_elapsed_seconds": 0.0027361229876987636,
+      "client_elapsed_excluding_recorded_waits_seconds": 86.6911390000023,
+      "error_client_elapsed_seconds": 211.65345454099588,
+      "http_status_counts": {
+        "200": 110,
+        "429": 70
+      },
+      "observed_retry_wait_values_seconds": [
+        2.0,
+        3.0,
+        4.0,
+        6.0,
+        7.0,
+        8.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        25.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0,
+        33.0,
+        34.0,
+        36.0,
+        37.0,
+        38.0,
+        39.0,
+        40.0,
+        43.0,
+        60.0
+      ],
+      "outside_client_elapsed_seconds": 2.905820876098005,
+      "p50_active_seconds": 64.77251037501264,
+      "p95_active_seconds": 245.38594498125462,
+      "pure_model_time_seconds": null,
+      "questions": 20,
+      "recorded_retry_wait_seconds": 1732.0,
+      "response_client_elapsed_seconds": 1607.0376844590064,
+      "timeout_wait_seconds": null
+    }
+  }
+}

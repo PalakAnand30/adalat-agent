@@ -12,6 +12,7 @@ current data pipeline, evaluation recovery and release workflow:
 | `capture_demo.py` | Capture the actual localhost saved-dev replay UI with optional Playwright tooling |
 | `validate_release.py` | Check a curated candidate in a fresh clean clone and package the source release |
 | `audit_publication.py` | Check selected files and reachable Git history for credentials without printing values |
+| `prepare_phase_a.py` | Prepare aggregate presentation facts and a dev-only timing projection without inference |
 
 Run scripts with the locked environment, for example `uv run --locked python
 scripts/validate_release.py`. See [BUILD_GUIDE.md](../BUILD_GUIDE.md) for prerequisites

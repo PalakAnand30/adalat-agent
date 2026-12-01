@@ -77,6 +77,13 @@ not legal advice.
 
 ## New evaluations
 
+For the v1.1 sprint, [ADALAT_V1_1_SPEC.md](ADALAT_V1_1_SPEC.md) Section 0 takes
+precedence: only the documentation review is currently authorized. Keep the
+existing test questions, gold and v1.0 predictions/scores frozen. Investigations
+use dev only; a later test evaluation needs explicit phase approval and a
+configuration committed before evaluation. Every API task requires an estimate
+and the owner's “run it”; the whole sprint ceiling is USD 5. Do not push until asked.
+
 The evaluated questions are released only after the recorded test run was
 finished. Development changes must use a dev split; freeze a new test protocol
 before drawing new conclusions. Do not tune prompts or gold labels against the
@@ -121,3 +128,13 @@ virtual environment and verifies lint, tests and report reproduction. Its fixtur
 commit never changes the working repository's HEAD/index. It writes the source
 archive and checksums under ignored `dist/`. Review the public file selection and
 secret scan before any actual GitHub push.
+
+## Offline documentation review
+
+`uv run --locked python scripts/prepare_phase_a.py` prepares the separately saved
+presentation facts and dev-only timing metadata. It requires the local original
+dev archive and never sends model requests. The checked-in timing projection is
+enough for publication reproduction, so a clean clone does not need private traces.
+`results/v1_1/phase_a/baseline.json` ties protected scientific files to `v1.0`.
+The archived `v1.0` checkout still reproduces its original documentation; the
+current checkout preserves its numerical results and renders the revised text.

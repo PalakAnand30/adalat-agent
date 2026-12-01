@@ -124,14 +124,6 @@ def main():
                 ["uv", "run", "--locked", "--offline", "adalat-agent", "check-config"],
             ),
             (
-                "corpus_report",
-                ["uv", "run", "--locked", "--offline", "adalat-agent", "report-corpus"],
-            ),
-            (
-                "retrieval_report",
-                ["uv", "run", "--locked", "--offline", "adalat-agent", "report-retrieval"],
-            ),
-            (
                 "reproduce",
                 ["uv", "run", "--locked", "--offline", "adalat-agent", "reproduce-publication"],
             ),

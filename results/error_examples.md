@@ -46,7 +46,7 @@ Terminal generation status is budget_exhausted.
 | 30 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/budget_exhausted/test-S3-seed-041-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S3-seed-041-single_document_fact-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/budget_exhausted/test-S3-seed-041-single_document_fact-1.json) with tool calls and visible evidence.
 
 ### test:S4:seed-058-single_document_fact-1 (test)
 
@@ -90,7 +90,7 @@ Terminal generation status is budget_exhausted.
 | 34 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/budget_exhausted/test-S4-seed-058-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-058-single_document_fact-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/budget_exhausted/test-S4-seed-058-single_document_fact-1.json) with tool calls and visible evidence.
 
 ### test:S5:seed-058-single_document_fact-1 (test)
 
@@ -134,7 +134,7 @@ Terminal generation status is budget_exhausted.
 | 34 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/budget_exhausted/test-S5-seed-058-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S5-seed-058-single_document_fact-1-a2.jsonl` (private artifact).
+[Public action trace](error_traces/budget_exhausted/test-S5-seed-058-single_document_fact-1.json) with tool calls and visible evidence.
 
 ## citation_error
 
@@ -168,7 +168,7 @@ All gold points covered, but the judge found unsupported claims and the citation
 | 18 | tool_call | finish | {"abstain": false, "citations": ["sc-678191f0ef6814b2#p21"]} |
 
 
-[Sanitized full action trace](error_traces/citation_error/test-S4-seed-105-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-105-citation_tracing-1-a2.jsonl` (private artifact).
+[Public action trace](error_traces/citation_error/test-S4-seed-105-citation_tracing-1.json) with tool calls and visible evidence.
 
 ### dev:S5:seed-029-citation_tracing-1 (dev)
 
@@ -201,7 +201,7 @@ All gold points covered, but the judge found unsupported claims and the citation
 | 19 | tool_call | finish | {"abstain": false, "citations": ["sc-040681d828af7404#p70"]} |
 
 
-[Sanitized full action trace](error_traces/citation_error/dev-S5-seed-029-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261124T123404125067Z/traces/S5-seed-029-citation_tracing-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/citation_error/dev-S5-seed-029-citation_tracing-1.json) with tool calls and visible evidence.
 
 ## reading_miss
 
@@ -244,7 +244,7 @@ At least one visible gold search result was never exposed by read_document. Sear
 | 35 | tool_call | finish | {"abstain": false, "citations": ["sc-56c8d98ac66c6aae#p23"]} |
 
 
-[Sanitized full action trace](error_traces/reading_miss/test-S4-seed-086-multi_document_comparison-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-086-multi_document_comparison-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/reading_miss/test-S4-seed-086-multi_document_comparison-1.json) with tool calls and visible evidence.
 
 ### dev:S4:seed-030-citation_tracing-1 (dev)
 
@@ -276,7 +276,7 @@ At least one visible gold search result was never exposed by read_document. Sear
 | 18 | tool_call | finish | {"abstain": false, "citations": ["sc-84d00c6605a0cd67#p11"]} |
 
 
-[Sanitized full action trace](error_traces/reading_miss/dev-S4-seed-030-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261124T123404125067Z/traces/S4-seed-030-citation_tracing-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/reading_miss/dev-S4-seed-030-citation_tracing-1.json) with tool calls and visible evidence.
 
 ## reasoning_error
 
@@ -311,7 +311,7 @@ The read gold conclusion expressly directs release unless required in another ca
 | 19 | tool_call | finish | {"abstain": false, "citations": ["sc-5cf32e5d9afa35d9#p33"]} |
 
 
-[Sanitized full action trace](error_traces/reasoning_error/test-S3-seed-046-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S3-seed-046-single_document_fact-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/reasoning_error/test-S3-seed-046-single_document_fact-1.json) with tool calls and visible evidence.
 
 ### test:S3:seed-159-unanswerable-1 (test)
 
@@ -356,7 +356,7 @@ Abstention flag is correct, but its rationale only reports a failed case lookup 
 | 39 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/reasoning_error/test-S3-seed-159-unanswerable-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S3-seed-159-unanswerable-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/reasoning_error/test-S3-seed-159-unanswerable-1.json) with tool calls and visible evidence.
 
 ### dev:S3:seed-003-single_document_fact-1 (dev)
 
@@ -393,7 +393,7 @@ Read the entire gold paragraph but omitted the finding attributing the accident 
 | 27 | tool_call | finish | {"abstain": false, "citations": ["sc-941adad7ceec1a99#p5"]} |
 
 
-[Sanitized full action trace](error_traces/reasoning_error/dev-S3-seed-003-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261124T123404125067Z/traces/S3-seed-003-single_document_fact-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/reasoning_error/dev-S3-seed-003-single_document_fact-1.json) with tool calls and visible evidence.
 
 ## retrieval_miss
 
@@ -428,7 +428,7 @@ No gold paragraph ID appeared in visible search results or read results.
 | 15 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/retrieval_miss/test-S3-seed-048-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S3-seed-048-single_document_fact-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/retrieval_miss/test-S3-seed-048-single_document_fact-1.json) with tool calls and visible evidence.
 
 ### test:S4:seed-046-single_document_fact-1 (test)
 
@@ -459,7 +459,7 @@ Dates and illegality covered from p29/p30, but the decisive release-unless-requi
 | 15 | tool_call | finish | {"abstain": false, "citations": ["sc-5cf32e5d9afa35d9#p29", "sc-5cf32e5d9afa35d9#p30"]} |
 
 
-[Sanitized full action trace](error_traces/retrieval_miss/test-S4-seed-046-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-046-single_document_fact-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/retrieval_miss/test-S4-seed-046-single_document_fact-1.json) with tool calls and visible evidence.
 
 ### test:S5:seed-046-single_document_fact-1 (test)
 
@@ -490,7 +490,7 @@ The release-unless-required holding in p33 was not encountered. The supplied p29
 | 15 | tool_call | finish | {"abstain": false, "citations": ["sc-5cf32e5d9afa35d9#p29", "sc-5cf32e5d9afa35d9#p30"]} |
 
 
-[Sanitized full action trace](error_traces/retrieval_miss/test-S5-seed-046-single_document_fact-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S5-seed-046-single_document_fact-1-a5.jsonl` (private artifact).
+[Public action trace](error_traces/retrieval_miss/test-S5-seed-046-single_document_fact-1.json) with tool calls and visible evidence.
 
 ## tool_error
 
@@ -527,7 +527,7 @@ Terminal execution/validation error prevented completion.
 | 19 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/tool_error/test-S4-seed-114-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-114-citation_tracing-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/tool_error/test-S4-seed-114-citation_tracing-1.json) with tool calls and visible evidence.
 
 ### dev:S5:seed-025-citation_tracing-1 (dev)
 
@@ -566,7 +566,7 @@ Terminal execution/validation error prevented completion.
 | 27 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/tool_error/dev-S5-seed-025-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261124T123404125067Z/traces/S5-seed-025-citation_tracing-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/tool_error/dev-S5-seed-025-citation_tracing-1.json) with tool calls and visible evidence.
 
 ### test:S4:seed-117-citation_tracing-1 (test)
 
@@ -603,7 +603,7 @@ Terminal execution/validation error prevented completion.
 | 23 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/tool_error/test-S4-seed-117-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-117-citation_tracing-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/tool_error/test-S4-seed-117-citation_tracing-1.json) with tool calls and visible evidence.
 
 ## unsupported_claim
 
@@ -640,7 +640,7 @@ Correctly abstains, but answer text makes uncited factual claims about the read 
 | 15 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/unsupported_claim/test-S4-seed-150-unanswerable-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-150-unanswerable-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/unsupported_claim/test-S4-seed-150-unanswerable-1.json) with tool calls and visible evidence.
 
 ### test:S5:seed-100-multi_document_comparison-1 (test)
 
@@ -679,7 +679,7 @@ The assertion that the charge sheet was filed within the statutory period confli
 | 27 | tool_call | finish | {"abstain": false, "citations": ["sc-0b3d0eeec8bccfb9#p1", "sc-174fe022e8331d81#p1", "sc-174fe022e8331d81#p5"]} |
 
 
-[Sanitized full action trace](error_traces/unsupported_claim/test-S5-seed-100-multi_document_comparison-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S5-seed-100-multi_document_comparison-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/unsupported_claim/test-S5-seed-100-multi_document_comparison-1.json) with tool calls and visible evidence.
 
 ### test:S5:seed-150-unanswerable-1 (test)
 
@@ -714,7 +714,7 @@ Correct abstention does not ground factual statements about truncation and absen
 | 15 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/unsupported_claim/test-S5-seed-150-unanswerable-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S5-seed-150-unanswerable-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/unsupported_claim/test-S5-seed-150-unanswerable-1.json) with tool calls and visible evidence.
 
 ## wrong_abstention
 
@@ -753,7 +753,7 @@ Abstained after encountering gold in read results.
 | 23 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/wrong_abstention/test-S3-seed-101-citation_tracing-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S3-seed-101-citation_tracing-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/wrong_abstention/test-S3-seed-101-citation_tracing-1.json) with tool calls and visible evidence.
 
 ### test:S4:seed-133-unanswerable-1 (test)
 
@@ -784,7 +784,7 @@ Unanswerable item did not set abstain=true.
 | 15 | tool_call | finish | {"abstain": false, "citations": ["sc-681ee2c2386a7a9f#p2", "sc-681ee2c2386a7a9f#p3"]} |
 
 
-[Sanitized full action trace](error_traces/wrong_abstention/test-S4-seed-133-unanswerable-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S4-seed-133-unanswerable-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/wrong_abstention/test-S4-seed-133-unanswerable-1.json) with tool calls and visible evidence.
 
 ### test:S5:seed-090-multi_document_comparison-1 (test)
 
@@ -824,5 +824,5 @@ Abstained after encountering gold in read results.
 | 30 | tool_call | finish | {"abstain": true, "citations": []} |
 
 
-[Sanitized full action trace](error_traces/wrong_abstention/test-S5-seed-090-multi_document_comparison-1.json). Original local trace: `results/evaluation/live/20261126T171017929623Z/traces/S5-seed-090-multi_document_comparison-1-a1.jsonl` (private artifact).
+[Public action trace](error_traces/wrong_abstention/test-S5-seed-090-multi_document_comparison-1.json) with tool calls and visible evidence.
 

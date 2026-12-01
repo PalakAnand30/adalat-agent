@@ -1,12 +1,12 @@
 # Current research artifacts
 
-The public tree contains the current reproducible evaluation, not worker logs or
-superseded run snapshots. [Evaluation provenance](../README.md#evaluation-provenance)
+The public tree contains the current reproducible evaluation and supporting evidence.
+[Evaluation provenance](../README.md#evaluation-provenance)
 describes the automated labels and grading limitations.
 
 | Path | Contents |
 | --- | --- |
-| `metrics.json` | Sealed headline aggregates, confidence intervals, original model/run identities and cost definitions |
+| `metrics.json` | Headline aggregates, confidence intervals, model identities and cost definitions |
 | `phase7/analysis.json` | Failure analysis and corrected answerable-only paired citation comparisons |
 | `phase7/failure_tags.jsonl`, `phase7/issue_review.json` | Diagnostic labels and recorded benchmark/judge inconsistencies |
 | `report.md`, `tables/`, `charts/` | Generated findings, numerical tables and PNG/SVG figures |
@@ -16,6 +16,7 @@ describes the automated labels and grading limitations.
 | `release/publication_audit.json` | Public-file and credential scan summary |
 | `retrieval_sanity/` | Saved lexical paragraph-lookup queries, rankings and report |
 | Corpus manifests and statistics | Final source objects, selected judgments, processing/citation diagnostics and counts |
+| `v1_1/phase_a/` | Separate presentation facts, dev-only latency review and protected baseline hashes |
 
 From the repository root, run `uv run --locked adalat-agent reproduce-publication`
 to recalculate numerical results and render publication outputs. Add `--check` to
