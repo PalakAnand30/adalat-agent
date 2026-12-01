@@ -1,0 +1,192 @@
+{
+  "correctness": 0.5,
+  "faithfulness": 1.0,
+  "final_answer": {
+    "abstain": false,
+    "abstain_reason": null,
+    "answer": "In Baba Tek Singh v. Union of India, the petitioner alleged that respondents, holding important government positions and political influence, had him taken into illegal custody on completely false charges on a number of occasions [sc-0b3d0eeec8bccfb9#p1]. In CBI v. Vikas Mishra, the CBI challenged the High Court's order directing release on statutory/default bail under Section 167(2) Cr.P.C., arguing that the charge sheet was filed within the statutory period and that the High Court's order was erroneous [sc-174fe022e8331d81#p1, sc-174fe022e8331d81#p5].",
+    "citations": [
+      "sc-0b3d0eeec8bccfb9#p1",
+      "sc-174fe022e8331d81#p1",
+      "sc-174fe022e8331d81#p5"
+    ]
+  },
+  "gold_points": [
+    "Baba Tek Singh alleged illegal custody on false charges.",
+    "CBI v Vikas Mishra argued the custody remand order attained finality."
+  ],
+  "gold_support": [
+    "sc-0b3d0eeec8bccfb9#p1",
+    "sc-174fe022e8331d81#p8"
+  ],
+  "key": "test:S5:seed-100-multi_document_comparison-1",
+  "label": {
+    "benchmark_or_judge_issue": true,
+    "evidence_quotes": [
+      "charge sheet was filed within the statutory period",
+      "the charge sheet was not f iled"
+    ],
+    "failed": true,
+    "key": "test:S5:seed-100-multi_document_comparison-1",
+    "method": "ai_judge",
+    "primary_cause": "unsupported_claim",
+    "rationale": "The assertion that the charge sheet was filed within the statutory period conflicts with cited p5, which says it was not filed within 90 days. The finality argument is also omitted. The frozen judge marks the contradictory claim supported; flag that inconsistency without revising the score.",
+    "reviewer": "Codex assistant (model revision unavailable)",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [
+        "sc-0b3d0eeec8bccfb9#p1"
+      ],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [
+        "sc-174fe022e8331d81#p8"
+      ],
+      "read_gold": [
+        "sc-0b3d0eeec8bccfb9#p1"
+      ],
+      "retrieved_gold": [
+        "sc-0b3d0eeec8bccfb9#p1"
+      ],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S5",
+    "type": "multi_document_comparison"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Baba Tek Singh"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "Baba Tek Singh custody allegation"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-0b3d0eeec8bccfb9#p1",
+        "sc-20ad1ac43b26c255#p16",
+        "sc-20ad1ac43b26c255#p23"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-0b3d0eeec8bccfb9",
+        "end_para": 3,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-0b3d0eeec8bccfb9#p1",
+        "sc-0b3d0eeec8bccfb9#p2",
+        "sc-0b3d0eeec8bccfb9#p3"
+      ]
+    },
+    {
+      "arguments": {
+        "query": "CBI v Vikas Mishra"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 16,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "Vikas Mishra finality CBI"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 19
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 20,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-174fe022e8331d81#p2",
+        "sc-174fe022e8331d81#p5",
+        "sc-dccec73ff117766f#p50"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-174fe022e8331d81",
+        "end_para": 3,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 23
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 24,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-174fe022e8331d81#p1",
+        "sc-174fe022e8331d81#p2"
+      ]
+    },
+    {
+      "arguments": {
+        "abstain": false,
+        "abstain_reason": null,
+        "answer": "In Baba Tek Singh v. Union of India, the petitioner alleged that respondents, holding important government positions and political influence, had him taken into illegal custody on completely false charges on a number of occasions [sc-0b3d0eeec8bccfb9#p1]. In CBI v. Vikas Mishra, the CBI challenged the High Court's order directing release on statutory/default bail under Section 167(2) Cr.P.C., arguing that the charge sheet was filed within the statutory period and that the High Court's order was erroneous [sc-174fe022e8331d81#p1, sc-174fe022e8331d81#p5].",
+        "citations": [
+          "sc-0b3d0eeec8bccfb9#p1",
+          "sc-174fe022e8331d81#p1",
+          "sc-174fe022e8331d81#p5"
+        ]
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 27
+    }
+  ],
+  "question": "What custody-related allegation was made in Baba Tek Singh, and what finality argument was raised in CBI v Vikas Mishra?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-100-multi_document_comparison-1-a1.jsonl",
+  "split": "test",
+  "system": "S5",
+  "type": "multi_document_comparison"
+}

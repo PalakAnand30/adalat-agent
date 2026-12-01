@@ -1,0 +1,17 @@
+{"data": {"arguments": {"query": "Manno Lal Jaiswal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Anil Kumar Yadav bail evidentiary factors"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-3c1bd8309cc83401#p5", "sc-3c1bd8309cc83401#p7", "sc-3c1bd8309cc83401#p18", "sc-3c1bd8309cc83401#p6"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "Manno Lal Jaiswal Anil Kumar Yadav bail order criticised"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-3c1bd8309cc83401#p6", "sc-3c1bd8309cc83401#p7", "sc-3c1bd8309cc83401#p5", "sc-3c1bd8309cc83401#p20"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-e24a3caa2870ca3d", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-e24a3caa2870ca3d#p1", "sc-e24a3caa2870ca3d#p2"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-e24a3caa2870ca3d", "end_para": 10, "start_para": 3}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-e24a3caa2870ca3d#p3", "sc-e24a3caa2870ca3d#p4"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-e24a3caa2870ca3d", "end_para": 8, "start_para": 5}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-e24a3caa2870ca3d#p5"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-e24a3caa2870ca3d", "end_para": 8, "start_para": 6}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": []}, "kind": "tool_result", "sequence": 28}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 31}
+{"data": {"forced_finish": true, "reason": "Per-request input budget exhausted: bound 7490 > 7000"}, "kind": "budget", "sequence": 32}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Per-request input budget exhausted: bound 7490 > 7000", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 33}

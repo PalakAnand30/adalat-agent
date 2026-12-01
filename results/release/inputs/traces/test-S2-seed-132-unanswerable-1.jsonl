@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-e7581b5257893d11#p11", "sc-91681f8614b08cb2#p4", "sc-76cd018dcd360274#p1"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence only cites United India Insurance Co. Ltd. v. Shila Datta as a reference in other judgments but does not contain the text of that judgment or specify the monetary compensation amount awarded to the claimants.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

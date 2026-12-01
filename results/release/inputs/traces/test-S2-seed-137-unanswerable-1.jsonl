@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-16dafed4f61e8270#p2", "sc-9292110f30483360#p21", "sc-83af995764b2a542#p15"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and contains no evidence regarding Satinder Singh Bhasin's bail conditions in 2025.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

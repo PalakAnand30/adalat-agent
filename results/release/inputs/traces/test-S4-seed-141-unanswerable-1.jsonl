@@ -1,0 +1,5 @@
+{"data": {"arguments": {"query": "Johnson v. Maithkuri"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Johnson Maithkuri bail order modified reversed"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-7ada80ec5d61d3a2#p18", "sc-d3542abd075b37f8#p50", "sc-21a2e54cab708fed#p67"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The case 'Johnson v. Maithkuri' is not in the corpus, and no evidence of a 2025 modification or reversal of its bail order exists in the available records.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

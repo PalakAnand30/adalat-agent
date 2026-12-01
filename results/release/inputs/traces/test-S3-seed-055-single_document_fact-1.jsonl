@@ -1,0 +1,9 @@
+{"data": {"arguments": {"query": "Mansoor v. United India Insurance multiplier dependents age", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-d8fa77025211d304#p18", "sc-c36155e62188af0c#p3", "sc-f2d22eb56940a7cd#p14"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-d8fa77025211d304", "end_para": 18, "start_para": 18}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-d8fa77025211d304#p18"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-c36155e62188af0c", "end_para": 3, "start_para": 3}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-c36155e62188af0c#p3"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-d8fa77025211d304", "end_para": 18, "start_para": 18}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-d8fa77025211d304#p18"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "The selection of multiplier is based on the age of the deceased and not on the basis of the age of the dependent.", "citations": ["sc-d8fa77025211d304#p18"]}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

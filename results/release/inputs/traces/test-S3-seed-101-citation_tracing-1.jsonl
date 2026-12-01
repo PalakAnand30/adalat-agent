@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Puran Mal v. State of Haryana"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-7434b6b8089af958", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-7434b6b8089af958#p1", "sc-7434b6b8089af958#p2", "sc-7434b6b8089af958#p3", "sc-7434b6b8089af958#p4"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-7434b6b8089af958", "end_para": 15, "start_para": 5}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-7434b6b8089af958#p5", "sc-7434b6b8089af958#p6", "sc-7434b6b8089af958#p7", "sc-7434b6b8089af958#p8"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-7434b6b8089af958", "end_para": 15, "start_para": 9}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-7434b6b8089af958#p9", "sc-7434b6b8089af958#p10", "sc-7434b6b8089af958#p11"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-7434b6b8089af958", "end_para": 15, "start_para": 10}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-7434b6b8089af958#p10", "sc-7434b6b8089af958#p11", "sc-7434b6b8089af958#p12"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Insufficient evidence to answer the question regarding the linked case cited regarding bail cancellation and the principle established in Puran Mal v. State of Haryana.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

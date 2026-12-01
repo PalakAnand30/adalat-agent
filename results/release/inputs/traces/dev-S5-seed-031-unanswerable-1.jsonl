@@ -1,0 +1,5 @@
+{"data": {"arguments": {"query": "Sant Singh v Sukhdev Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Sant Singh Sukhdev Singh multiplier deviation clarification 2025", "year_from": 2024, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-49b6d6c7c2f5cb63#p48", "sc-0149a24a8a4d4a6e#p18", "sc-49b6d6c7c2f5cb63#p46"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments dated 2010 through 2024 and cannot establish whether the Supreme Court issued any 2025 clarification regarding the multiplier deviation principles in Sant Singh v. Sukhdev Singh.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

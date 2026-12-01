@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-1d86bcaed7a3ac03#p14"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence pertains to Babubhai Bhimabhai Bokharia v. State of Gujarat and does not contain information regarding the trial completion date in Santosh Kumari v. State of J&K.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

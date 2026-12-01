@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-6b6b65d761bc2c9c#p11", "sc-6b6b65d761bc2c9c#p24"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved evidence pertains to the case Satender Kumar Antil v. CBI, not Purohit. No corpus evidence was provided regarding the specific security and surety conditions imposed in the Purohit case.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

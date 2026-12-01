@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-be740e41212213fe#p5", "sc-5cf32e5d9afa35d9#p6"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and cannot establish whether a 2025 amendment changed the procedural safeguards discussed in Rekha v. State of Tamil Nadu.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

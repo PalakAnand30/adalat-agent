@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Rani v. National Insurance"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Anand notional income Rs.3,000 per month Tribunal assessment"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-20e9c85603a6f545#p9", "sc-8cc8a27830da65a8#p4", "sc-910663bc9ffc7869#p3"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "Rani National Insurance Anand notional income 3000"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-05782bf66158121c#p13", "sc-832069d744dc212c#p6", "sc-aa2da8ddd808522a#p10", "sc-916e043d03c582cc#p13"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus search did not return any paragraph from Rani v. National Insurance (sc-04d278103c69d4f6) discussing Anand's notional income of Rs.3,000 per month or the Tribunal's evidentiary basis for that assessment. The available snippets relate to other cases and do not establish the specific factual or evidentiary basis sought.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

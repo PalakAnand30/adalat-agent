@@ -1,0 +1,5 @@
+{"data": {"arguments": {"query": "Ramesh v Karan Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Ramesh Karan Singh compensation revision 2025", "year_from": 2025, "year_to": 2025}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 through 2024 and cannot establish any 2025 proceeding or revision of compensation in Ramesh v Karan Singh & Anr.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

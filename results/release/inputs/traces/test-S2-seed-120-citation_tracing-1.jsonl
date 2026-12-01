@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-0e0e421e12274c61#p63", "sc-26d983744fb146b3#p14", "sc-49b6d6c7c2f5cb63#p48"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence does not contain the text of the Bikramjit Singh judgment or the Hassan Ali Khan decision, nor does it specify the statutory-bail argument advanced by the accused's counsel in that decision.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

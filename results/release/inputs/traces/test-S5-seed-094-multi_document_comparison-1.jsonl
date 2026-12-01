@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "TOFAN SINGH"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "TOFAN SINGH witnesses procured"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-eaf517d71afcdb91#p6", "sc-b0539442700c1e77#p23", "sc-b0539442700c1e77#p24"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-e441a7b15a00e860", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-e441a7b15a00e860#p1", "sc-e441a7b15a00e860#p2"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The TOFAN SINGH document read was truncated before witness details appeared, and no case involving THE STATE OF MANIPUR detention period was located or read in the corpus. Evidence is insufficient to answer either part of the question.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p105", "sc-82224acdf8d76854#p18"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence contains the assessment of functional disability in Pappu Deo Yadav but does not include the specific submission challenging the High Court's foetus award in Shiv Kumar, making a direct contrast impossible.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

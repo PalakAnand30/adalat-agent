@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Manju Devi v. Onkarjit Singh Ahluwalia"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Manju Devi Onkarjit Singh Ahluwalia Sections 438 439 custody requirement bail application"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-0a48d9bb5c5602a4#p26", "sc-d9ffe21f7a589e8b#p20", "sc-2956687d5944f8cb#p4"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 21, "start_para": 19}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p19", "sc-d9ffe21f7a589e8b#p20", "sc-d9ffe21f7a589e8b#p21"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Manju Devi v. Onkarjit Singh Ahluwalia, the court distinguished the two provisions because they operate in different fields: an application under Section 439 CrPC requires the accused to be in custody, whereas Section 438 CrPC deals with a person apprehending arrest and contemplates merely an order directing release on bail in the event of arrest. [sc-d9ffe21f7a589e8b#p20]", "citations": ["sc-d9ffe21f7a589e8b#p20"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

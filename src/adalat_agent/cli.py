@@ -1,6 +1,7 @@
-"""Setup checks and corpus construction; evaluation arrives in later phases."""
+"""CLI for data preparation, research, guarded evaluation and saved-result reproduction."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -82,6 +83,16 @@ def main(argv: list[str] | None = None) -> int:
     demo.add_argument("--config-dir", type=Path, default=Path("configs"))
     demo.add_argument("--env-file", type=Path)
     demo.add_argument("--port", type=int, default=7860)
+    demo.add_argument(
+        "--replay", action="store_true", help="Replay saved dev answers without models"
+    )
+    publication = commands.add_parser(
+        "reproduce-publication", help="Rebuild release outputs offline"
+    )
+    publication.add_argument("--config-dir", type=Path, default=Path("configs"))
+    publication.add_argument(
+        "--check", action="store_true", help="Verify text/tables without changes"
+    )
     draft = commands.add_parser(
         "draft-testset", help="Draft/screen candidates, export and stop for human review"
     )
@@ -134,10 +145,79 @@ def main(argv: list[str] | None = None) -> int:
     diagnostics.add_argument("run_id")
     diagnostics.add_argument("--config-dir", type=Path, default=Path("configs"))
     diagnostics.add_argument("--fixture", action="store_true")
+    for name in ("phase7-prepare", "phase7-report"):
+        command = commands.add_parser(name, help="Offline failure analysis and research reporting")
+        command.add_argument("--config-dir", type=Path, default=Path("configs"))
+    for name in ("phase6-prepare", "phase6-calibrate", "phase6-metrics"):
+        command = commands.add_parser(
+            name, help="Post-hoc evaluation with explicit AI-review provenance"
+        )
+        command.add_argument("--config-dir", type=Path, default=Path("configs"))
+        command.add_argument("--review-method", choices=("human", "ai"), default="human")
+    judge = commands.add_parser(
+        "phase6-score", help="Score saved answers; test judging requires dev calibration"
+    )
+    judge.add_argument("--config-dir", type=Path, default=Path("configs"))
+    judge.add_argument("--scope", choices=("calibration", "all"), default="calibration")
+    judge.add_argument("--confirm", action="store_true")
+    judge.add_argument("--env-file", type=Path)
+    judge.add_argument("--max-items", type=int)
     args = parser.parse_args(argv)
 
     try:
         config = load_configs(args.config_dir)
+        if args.command == "reproduce-publication":
+            from adalat_agent.reporting.publication import reproduce
+
+            print(json.dumps(reproduce(Path.cwd(), check=args.check), indent=2))
+            return 0
+        if args.command.startswith("phase7-"):
+            from unittest.mock import patch
+
+            from adalat_agent.reporting.analysis import build, prepare
+
+            with patch("httpx.Client.request", side_effect=RuntimeError("Phase 7 is offline")):
+                if args.command == "phase7-prepare":
+                    prepare(Path.cwd(), config)
+                    print("Failure context exported for AI adjudication; no API calls.")
+                else:
+                    build(Path.cwd(), config)
+                    print("Phase 7 report, tables, charts and failure examples saved offline.")
+            return 0
+        if args.command.startswith("phase6-"):
+            from adalat_agent.eval.phase6 import prepare, score
+
+            if args.command == "phase6-score":
+                result = score(
+                    Path.cwd(),
+                    config,
+                    scope=args.scope,
+                    confirm=args.confirm,
+                    env_file=args.env_file,
+                    max_items=args.max_items,
+                )
+                print(result)
+                return 0 if result["status"] in ("complete", "not run") else 2
+            if args.review_method != "ai":
+                raise ValueError("This substitute requires explicit --review-method ai")
+            if args.command == "phase6-prepare":
+                result = prepare(Path.cwd(), config, review_method=args.review_method)
+                print(
+                    "Prepared AI-only reference calibration: "
+                    f"{len(result['calibration_keys'])} dev answers"
+                )
+            elif args.command == "phase6-calibrate":
+                from adalat_agent.eval.calibration import calibrate
+
+                result = calibrate(Path.cwd(), config, review_method=args.review_method)
+                print(result)
+            else:
+                from adalat_agent.eval.metrics import compute, report
+
+                result = compute(Path.cwd(), config)
+                report(Path.cwd(), result)
+                print("Phase 6 metrics saved; AI-only calibration, not human-validated.")
+            return 0
         if args.command == "evaluate":
             from adalat_agent.eval.runner import run_evaluation
 
@@ -243,9 +323,13 @@ def main(argv: list[str] | None = None) -> int:
             print(prediction.model_dump_json(indent=2))
             return 0
         if args.command == "demo":
-            from adalat_agent.demo.app import build_demo
+            from adalat_agent.demo.app import build_demo, build_replay_demo
 
-            app = build_demo(Path.cwd(), config, env_file=args.env_file)
+            app = (
+                build_replay_demo(Path.cwd(), config)
+                if args.replay
+                else build_demo(Path.cwd(), config, env_file=args.env_file)
+            )
             app.launch(server_name="127.0.0.1", server_port=args.port, share=False)
             return 0
         if args.command == "build-index":

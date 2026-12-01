@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Sudarsan Puhant v. Jayanta Ku. Mohanty"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Sudarsan Puhant Jayanta Mohanty compensation reduction appeal"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-0482c1115585694a#p4", "sc-56c8d98ac66c6aae#p3", "sc-d8fa77025211d304#p2", "sc-24ec88fdc3a7dd69#p3"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "Sudarsan Puhant"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-3649ce76e7f81c84#p1", "sc-ae4cc087c1ee0666#p1", "sc-39a4038211f1f130#p45", "sc-60e274737888d9c9#p1", "sc-4eecb59898ae036d#p2", "sc-ecf7ea269ff4f10f#p1", "sc-02f1c4e81011e3d0#p1"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The case 'Sudarsan Puhant v. Jayanta Ku. Mohanty' is not present in the corpus (2010–2024). Searches by name and by terms returned no matching judgment, so the specific High Court compensation reduction and its consequence for the claimant's appeal cannot be established from available evidence.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

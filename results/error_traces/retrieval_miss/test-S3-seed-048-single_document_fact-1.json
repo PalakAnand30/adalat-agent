@@ -1,0 +1,111 @@
+{
+  "correctness": 0.0,
+  "faithfulness": null,
+  "final_answer": {
+    "abstain": true,
+    "abstain_reason": "Case not found in corpus",
+    "answer": "",
+    "citations": []
+  },
+  "gold_points": [
+    "All arrests made by UP Special Task Force except one",
+    "One arrest made by Uttarakhand police on STF info"
+  ],
+  "gold_support": [
+    "sc-469e567f3feb0f9e#p3"
+  ],
+  "key": "test:S3:seed-048-single_document_fact-1",
+  "label": {
+    "failed": true,
+    "key": "test:S3:seed-048-single_document_fact-1",
+    "method": "trace_rule",
+    "primary_cause": "retrieval_miss",
+    "rationale": "No gold paragraph ID appeared in visible search results or read results.",
+    "signals": {
+      "abstention_mismatch": true,
+      "encountered_gold": [],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [
+        "sc-469e567f3feb0f9e#p3"
+      ],
+      "read_gold": [],
+      "retrieved_gold": [],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S3",
+    "type": "single_document_fact"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "area": "Constitutional Law",
+        "query": "Vikas Kumar Roorkeewal v. State of Uttarakhand",
+        "year_from": 2010,
+        "year_to": 2024
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Vikas Kumar Roorkeewal v. State of Uttarakhand"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 8,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "area": "Constitutional Law",
+        "query": "Vikas Kumar Roorkeewal v. State of Uttarakhand",
+        "year_from": 2010,
+        "year_to": 2024
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 12,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "abstain": true,
+        "abstain_reason": "Case not found in corpus",
+        "answer": "",
+        "citations": []
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 15
+    }
+  ],
+  "question": "In Vikas Kumar Roorkeewal v. State of Uttarakhand, which agency made the arrests, and what was the exception regarding the Uttarakhand police?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S3-seed-048-single_document_fact-1-a1.jsonl",
+  "split": "test",
+  "system": "S3",
+  "type": "single_document_fact"
+}

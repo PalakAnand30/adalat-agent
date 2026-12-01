@@ -1,0 +1,18 @@
+{"data": {"arguments": {"query": "Manju Devi v. Onkarjit Singh Ahluwalia"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p1", "sc-d9ffe21f7a589e8b#p2", "sc-d9ffe21f7a589e8b#p3"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 6, "start_para": 4}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p4", "sc-d9ffe21f7a589e8b#p5", "sc-d9ffe21f7a589e8b#p6"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 9, "start_para": 7}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p7", "sc-d9ffe21f7a589e8b#p8", "sc-d9ffe21f7a589e8b#p9"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 12, "start_para": 10}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p10"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 15, "start_para": 12}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p12", "sc-d9ffe21f7a589e8b#p13"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 15, "start_para": 14}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p14", "sc-d9ffe21f7a589e8b#p15"]}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-d9ffe21f7a589e8b", "end_para": 18, "start_para": 16}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9ffe21f7a589e8b#p16", "sc-d9ffe21f7a589e8b#p17", "sc-d9ffe21f7a589e8b#p18"]}, "kind": "tool_result", "sequence": 32}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 33}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 34}

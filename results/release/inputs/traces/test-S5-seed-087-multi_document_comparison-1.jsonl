@@ -1,0 +1,9 @@
+{"data": {"arguments": {"query": "Subramanian v State of TN"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Krishanakant Tamrakar v State of MP"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "Subramanian State of TN"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-709d09a3140e1a2a#p22", "sc-2f1ef58b355c16c4#p19", "sc-5cf32e5d9afa35d9#p6", "sc-9cb28f7d95c4e02f#p1"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"k": 8, "query": "Krishanakant Tamrakar State of MP"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-709d09a3140e1a2a#p22", "sc-6c6fc5e4fe559643#p10", "sc-09eab3c4026dd4db#p31", "sc-916e043d03c582cc#p6", "sc-f328ad10f2330373#p8"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Neither Subramanian v State of TN nor Krishanakant Tamrakar v State of MP is in the corpus; no evidence supports comparing their factual or procedural bases.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

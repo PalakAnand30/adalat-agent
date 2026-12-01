@@ -1,0 +1,5 @@
+{"data": {"arguments": {"k": 10, "query": "Satinder Singh Bhasin bail conditions"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-efbdd483d56800b6#p12", "sc-5b84f077f7c48ba2#p8", "sc-f4156977a24c2cc9#p3"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Satinder Singh Bhasin"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-b0539442700c1e77#p2", "sc-b0539442700c1e77#p33", "sc-eca5c14441568ca5#p3"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus (2010–2024) contains no judgment mentioning Satinder Singh Bhasin or any 2025 bail-condition change; the question requires post-2024 developments the corpus cannot establish.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

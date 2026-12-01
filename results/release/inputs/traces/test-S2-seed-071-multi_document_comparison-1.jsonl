@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-fde08dccf52db409#p26"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence does not contain the judgment text for Rakesh Singh or Satender Kumar Antil, only a citation to the latter in a different case. Therefore, a comparison of their bail approaches regarding conditions and appeal status cannot be established from the available evidence.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

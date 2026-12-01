@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-59a25863b71cbb04#p6", "sc-50e480f258b81fe6#p10"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Lal Singh Marabi v. National Insurance Co., the High Court applied a multiplier of 17 and awarded a total compensation of Rs. 3,57,800/- [sc-59a25863b71cbb04#p6].", "citations": ["sc-59a25863b71cbb04#p6"]}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

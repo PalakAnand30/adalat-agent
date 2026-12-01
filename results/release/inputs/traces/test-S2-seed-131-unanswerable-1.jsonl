@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-fad388252c771c0e#p5", "sc-fbc0137f47b4fd5e#p9"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and does not contain evidence of any 2025 Supreme Court clarification modifying the composite negligence principle.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

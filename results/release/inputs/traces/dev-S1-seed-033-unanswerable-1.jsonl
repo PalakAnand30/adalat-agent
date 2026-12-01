@@ -1,0 +1,1 @@
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus contains judgments dated 2010 through 2024. It cannot establish whether a detention order was modified in 2025, as this falls outside the available date range.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 3}

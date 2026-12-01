@@ -1,43 +1,29 @@
-# Research artifacts
+# Current research artifacts
 
-No evaluation runs have happened. `manifest.json` is an explicit empty initial
-state, not evidence of a frozen test set or a completed checkpoint. A null test
-hash must block evaluation once the runner is implemented.
+The public tree contains the current reproducible evaluation, not worker logs or
+superseded run snapshots. [Evaluation provenance](../README.md#evaluation-provenance)
+describes the automated labels and grading limitations.
 
-Corpus construction has separate records in `corpus_manifest.json`,
-`corpus_stats.json`, `source_objects.jsonl`, `selected_documents.jsonl`,
-`citation_aliases.jsonl`, and `corpus_failures.jsonl`. These are actual data
-processing artifacts, not model evaluation results. `restore-sources` restores
-recorded bytes and `build-corpus --offline` rebuilds from local inputs. See the
-root README for usage and limitations.
+| Path | Contents |
+| --- | --- |
+| `metrics.json` | Sealed headline aggregates, confidence intervals, original model/run identities and cost definitions |
+| `phase7/analysis.json` | Failure analysis and corrected answerable-only paired citation comparisons |
+| `phase7/failure_tags.jsonl`, `phase7/issue_review.json` | Diagnostic labels and recorded benchmark/judge inconsistencies |
+| `report.md`, `tables/`, `charts/` | Generated findings, numerical tables and PNG/SVG figures |
+| `error_examples.md`, `error_traces/` | Illustrative failures with public tool actions and explicit split labels |
+| `release/inputs/` | Checksummed prediction histories, frozen questions, judge/reference decisions, cost events and selected evidence |
+| `release/validation.json` | Fresh clean-clone validation record |
+| `release/publication_audit.json` | Public-file and credential scan summary |
+| `retrieval_sanity/` | Saved lexical paragraph-lookup queries, rankings and report |
+| Corpus manifests and statistics | Final source objects, selected judgments, processing/citation diagnostics and counts |
 
-Phase 2 adds `retrieval_index.json` and `retrieval_sanity/`: frozen diagnostic
-queries, append-only ranking files per run, run manifests, bootstrap metrics,
-and generated tables. These short derived excerpts retain corpus attribution.
-The diagnostic query freeze is separate from the human-reviewed dev/test set;
-`manifest.json` must still say the answer evaluation is `not run`.
+From the repository root, run `uv run --locked adalat-agent reproduce-publication`
+to recalculate numerical results and render publication outputs. Add `--check` to
+verify deterministic text/tables without rerendering figures. No API keys, full
+corpus, model weights or new inference are needed.
 
-Keep aggregate metrics, tables, charts, reports, and manifests under version
-control. Prediction JSONL, task traces, and response caches are ignored by
-default: later phases must document their archival location, checksums, and
-restoration so saved predictions can reproduce reports without API calls.
-Append new predictions and traces; never silently overwrite a run.
-
-Each run must record model IDs and revisions (including local digests and API
-fingerprints when available), prompt versions, fixed seeds, configuration and
-corpus hashes, the frozen test hash, git commit, tokens, cost, and latency.
-Do not substitute a mutable API alias for an unavailable provider revision;
-record that reproducibility limitation explicitly.
-
-Phase 3 adds `model_access.json` (non-inference readiness checks) and
-`phase3_smoke/`. Smoke predictions, provisional dev questions, traces, manifests,
-and their hashes are committed exceptions to the general prediction/trace
-ignore policy. They contain derived judgment excerpts with the CC BY 4.0
-attribution in `DATA_SOURCES.md`. Response caches remain ignored. Failed runs
-are retained; `latest_live.json` and `latest_fixture.json` select the report's
-inputs. `report-agent` reproduces the smoke tables without model calls, corpus
-files, or secrets. Scripted fixture tokens are explicitly labelled fixture
-usage, never measured model inference. Interactive demo artifacts remain local.
-
-`metrics.json`, `report.md`, `error_examples.md`, and charts will be generated
-after real runs and human calibration. Unexecuted table cells say `not run`.
+Original public tool actions omit model requests/responses and private reasoning.
+The evidence bundle contains gold/cited excerpts, not the full searchable corpus.
+See `../DATA_SOURCES.md` for attribution and transformations. Private historical
+artifacts remain local; the saved-results workflow does not require their raw
+caches, operational manifests or archived source duplicates.

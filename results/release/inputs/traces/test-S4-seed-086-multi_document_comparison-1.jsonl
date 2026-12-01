@@ -1,0 +1,17 @@
+{"data": {"arguments": {"query": "Kishan Gopal v. Lala"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Amrit Bhanu Shali v. National Insurance Co. Ltd."}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "compensation multiplier basis selection future prospects age"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-56c8d98ac66c6aae#p23", "sc-df41d7d250e32da6#p22", "sc-d8fa77025211d304#p18", "sc-678a9e239171e10d#p13"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-4ccb74461ba6aa12", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-4ccb74461ba6aa12#p1", "sc-4ccb74461ba6aa12#p2"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-4ccb74461ba6aa12", "end_para": 14, "start_para": 10}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-4ccb74461ba6aa12#p10", "sc-4ccb74461ba6aa12#p11", "sc-4ccb74461ba6aa12#p12", "sc-4ccb74461ba6aa12#p13"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-4ccb74461ba6aa12", "end_para": 16, "start_para": 14}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-4ccb74461ba6aa12#p14"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-4ccb74461ba6aa12", "end_para": 22, "start_para": 17}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-4ccb74461ba6aa12#p17"]}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-4ccb74461ba6aa12", "end_para": 28, "start_para": 23}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": []}, "kind": "tool_result", "sequence": 32}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "The corpus does not contain the specific passage in Kishan Gopal v. Lala explaining the basis for selecting the compensation multiplier, so a direct contrast with Amrit Bhanu Shali cannot be established. In Amrit Bhanu Shali, the Court held that the selection of the multiplier is based on the age of the deceased and not on the age of the dependents, since dependents may be of different ages and their ages have no nexus with the computation of compensation [sc-56c8d98ac66c6aae#p23].", "citations": ["sc-56c8d98ac66c6aae#p23"]}, "name": "finish"}, "kind": "tool_call", "sequence": 35}

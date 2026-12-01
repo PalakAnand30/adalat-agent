@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "State of Haryana v. Dharamraj"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Bhagwan Singh cancellation of bail supervening circumstances"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-fc444ed68219e41d#p9", "sc-28bc74008c534d8b#p27", "sc-4325d5d628acc23e#p21"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-fc444ed68219e41d", "end_para": 9, "start_para": 9}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-fc444ed68219e41d#p9"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "State of Haryana v. Dharamraj quotes Bhagwan Singh v. Dilip Kumar @ Deepu @ Depak, 2023 INSC 7613, on cancellation of bail. The principle stated is that when a prayer is made for cancellation of bail, cogent and overwhelming circumstances must be present, and bail once granted cannot be cancelled in a mechanical manner without considering whether any supervening circumstances have rendered it inconducive to allow a fair trial [sc-fc444ed68219e41d#p9].", "citations": ["sc-fc444ed68219e41d#p9"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

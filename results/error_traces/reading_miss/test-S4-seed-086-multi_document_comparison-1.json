@@ -1,0 +1,219 @@
+{
+  "correctness": 0.5,
+  "faithfulness": 1.0,
+  "final_answer": {
+    "abstain": false,
+    "abstain_reason": null,
+    "answer": "The corpus does not contain the specific passage in Kishan Gopal v. Lala explaining the basis for selecting the compensation multiplier, so a direct contrast with Amrit Bhanu Shali cannot be established. In Amrit Bhanu Shali, the Court held that the selection of the multiplier is based on the age of the deceased and not on the age of the dependents, since dependents may be of different ages and their ages have no nexus with the computation of compensation [sc-56c8d98ac66c6aae#p23].",
+    "citations": [
+      "sc-56c8d98ac66c6aae#p23"
+    ]
+  },
+  "gold_points": [
+    "Multiplier of 15 applied due to mother's young age",
+    "Multiplier selection depends on deceased's age, not dependents"
+  ],
+  "gold_support": [
+    "sc-4ccb74461ba6aa12#p25",
+    "sc-56c8d98ac66c6aae#p23"
+  ],
+  "key": "test:S4:seed-086-multi_document_comparison-1",
+  "label": {
+    "failed": true,
+    "key": "test:S4:seed-086-multi_document_comparison-1",
+    "method": "trace_rule",
+    "primary_cause": "reading_miss",
+    "rationale": "At least one visible gold search result was never exposed by read_document. Search snippets may still contain evidence; this is a diagnostic rule.",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [
+        "sc-56c8d98ac66c6aae#p23"
+      ],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [
+        "sc-4ccb74461ba6aa12#p25"
+      ],
+      "read_gold": [],
+      "retrieved_gold": [
+        "sc-56c8d98ac66c6aae#p23"
+      ],
+      "retrieved_not_read": [
+        "sc-56c8d98ac66c6aae#p23"
+      ],
+      "terminal_failure": false,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S4",
+    "type": "multi_document_comparison"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Kishan Gopal v. Lala"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Amrit Bhanu Shali v. National Insurance Co. Ltd."
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 8,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "compensation multiplier basis selection future prospects age"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-56c8d98ac66c6aae#p23",
+        "sc-df41d7d250e32da6#p22",
+        "sc-d8fa77025211d304#p18",
+        "sc-678a9e239171e10d#p13"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-4ccb74461ba6aa12",
+        "end_para": 3,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 16,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-4ccb74461ba6aa12#p1",
+        "sc-4ccb74461ba6aa12#p2"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-4ccb74461ba6aa12",
+        "end_para": 14,
+        "start_para": 10
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 19
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 20,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-4ccb74461ba6aa12#p10",
+        "sc-4ccb74461ba6aa12#p11",
+        "sc-4ccb74461ba6aa12#p12",
+        "sc-4ccb74461ba6aa12#p13"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-4ccb74461ba6aa12",
+        "end_para": 16,
+        "start_para": 14
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 23
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 24,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-4ccb74461ba6aa12#p14"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-4ccb74461ba6aa12",
+        "end_para": 22,
+        "start_para": 17
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 27
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 28,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-4ccb74461ba6aa12#p17"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-4ccb74461ba6aa12",
+        "end_para": 28,
+        "start_para": 23
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 31
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 32,
+      "truncated": true,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "abstain": false,
+        "abstain_reason": null,
+        "answer": "The corpus does not contain the specific passage in Kishan Gopal v. Lala explaining the basis for selecting the compensation multiplier, so a direct contrast with Amrit Bhanu Shali cannot be established. In Amrit Bhanu Shali, the Court held that the selection of the multiplier is based on the age of the deceased and not on the age of the dependents, since dependents may be of different ages and their ages have no nexus with the computation of compensation [sc-56c8d98ac66c6aae#p23].",
+        "citations": [
+          "sc-56c8d98ac66c6aae#p23"
+        ]
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 35
+    }
+  ],
+  "question": "Contrast the basis for selecting the compensation multiplier in Kishan Gopal v. Lala with the principle stated in Amrit Bhanu Shali v. National Insurance Co. Ltd.",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S4-seed-086-multi_document_comparison-1-a1.jsonl",
+  "split": "test",
+  "system": "S4",
+  "type": "multi_document_comparison"
+}

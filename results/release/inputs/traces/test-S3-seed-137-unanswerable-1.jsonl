@@ -1,0 +1,5 @@
+{"data": {"arguments": {"query": "Satinder Singh Bhasin bail conditions change 2025", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-5b84f077f7c48ba2#p8", "sc-486ab80e6a301123#p14", "sc-9292110f30483360#p21"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-9292110f30483360", "end_para": 21, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"error": "1 validation error for ReadDocument\n  Value error, Read an ascending range of at most 15 paragraphs [type=value_error, input_value={'doc_id': 'sc-9292110f30...ara': 1, 'end_para': 21}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"}, "kind": "validation_error", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Insufficient evidence to determine if Satinder Singh Bhasin's bail conditions changed in 2025", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

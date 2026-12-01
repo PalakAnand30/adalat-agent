@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-16dafed4f61e8270#p20", "sc-c1f6e342ca235b8e#p11", "sc-78bd322f5966c847#p9"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments dated 2010 through 2024 and contains no evidence of procedural developments in 2025 for Sumitha Pradeep v. Arun Kumar C.K.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

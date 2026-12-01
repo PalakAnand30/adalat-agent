@@ -1,0 +1,218 @@
+{
+  "correctness": 0.0,
+  "faithfulness": null,
+  "final_answer": {
+    "abstain": true,
+    "abstain_reason": "Token/context budget exhausted before another model request",
+    "answer": "The episode ended without sufficient validated corpus evidence.",
+    "citations": []
+  },
+  "gold_points": [
+    "The object of bail is to secure the attendance of the accused at trial.",
+    "Bail is not to be withheld as a punishment."
+  ],
+  "gold_support": [
+    "sc-73683967f2bf0e26#p17"
+  ],
+  "key": "test:S5:seed-058-single_document_fact-1",
+  "label": {
+    "failed": true,
+    "key": "test:S5:seed-058-single_document_fact-1",
+    "method": "trace_rule",
+    "primary_cause": "budget_exhausted",
+    "rationale": "Terminal generation status is budget_exhausted.",
+    "signals": {
+      "abstention_mismatch": true,
+      "encountered_gold": [],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [
+        "sc-73683967f2bf0e26#p17"
+      ],
+      "read_gold": [],
+      "retrieved_gold": [],
+      "retrieved_not_read": [],
+      "terminal_failure": true,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S5",
+    "type": "single_document_fact"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Nikesh Tarachand Shah v. Union of India"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "object of bail not to be used as a weapon in the armoury of the accused"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-5335267df7bd1c02#p17",
+        "sc-818cdfc22034a18b#p23",
+        "sc-fe4b16968b0c01be#p75"
+      ]
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "Nikesh Tarachand Shah object of bail not to be used as a weapon in the armoury of the accused"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-f328ad10f2330373#p28",
+        "sc-f328ad10f2330373#p12",
+        "sc-f328ad10f2330373#p9"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-73683967f2bf0e26",
+        "end_para": 3,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 16,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-73683967f2bf0e26#p1",
+        "sc-73683967f2bf0e26#p2",
+        "sc-73683967f2bf0e26#p3"
+      ]
+    },
+    {
+      "arguments": {
+        "k": 5,
+        "query": "Nikesh Tarachand Shah object of bail is to secure the presence of the accused not to be used as a weapon in the armoury of the accused"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 19
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 20,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-f328ad10f2330373#p28",
+        "sc-f328ad10f2330373#p12"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-73683967f2bf0e26",
+        "end_para": 12,
+        "start_para": 10
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 23
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 24,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-73683967f2bf0e26#p10"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-73683967f2bf0e26",
+        "end_para": 12,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 27
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 28,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-73683967f2bf0e26#p11"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-73683967f2bf0e26",
+        "end_para": 14,
+        "start_para": 12
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 31
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 32,
+      "truncated": true,
+      "visible_para_ids": []
+    },
+    {
+      "details": {
+        "forced_finish": true,
+        "reason": "Token/context budget exhausted before another model request"
+      },
+      "kind": "budget",
+      "sequence": 33
+    },
+    {
+      "arguments": {
+        "abstain": true,
+        "abstain_reason": "Token/context budget exhausted before another model request",
+        "answer": "The episode ended without sufficient validated corpus evidence.",
+        "citations": []
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 34
+    }
+  ],
+  "question": "In Nikesh Tarachand Shah v. Union of India, what is the stated object of bail and what is it not to be used for?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-058-single_document_fact-1-a2.jsonl",
+  "split": "test",
+  "system": "S5",
+  "type": "single_document_fact"
+}

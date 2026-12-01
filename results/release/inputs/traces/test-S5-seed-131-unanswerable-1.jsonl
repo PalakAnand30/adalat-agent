@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Pawan Kumar Harkishan Dass Mohan Lal composite negligence"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-fbc0137f47b4fd5e#p9", "sc-fbc0137f47b4fd5e#p4", "sc-fad388252c771c0e#p5"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "Pawan Kumar Harkishan Dass Mohan Lal clarification 2025 composite negligence", "year_from": 2025, "year_to": 2025}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments dated 2010 through 2024. A 2025 clarification falls outside this coverage window, so the corpus cannot establish whether such a clarification exists.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

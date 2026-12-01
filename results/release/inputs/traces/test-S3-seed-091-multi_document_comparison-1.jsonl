@@ -1,0 +1,20 @@
+{"data": {"arguments": {"query": "Lokhandwala temporary bail expiry and Mahesh bail principle", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-80f9abee5b8f35f4#p30", "sc-0e0e421e12274c61#p31", "sc-9292110f30483360#p20", "sc-54bf27fa39eb50c2#p70"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-80f9abee5b8f35f4", "end_para": 30, "start_para": 30}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-80f9abee5b8f35f4#p30"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-9292110f30483360", "end_para": 20, "start_para": 20}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-9292110f30483360#p20"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-0e0e421e12274c61", "end_para": 31, "start_para": 31}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-0e0e421e12274c61#p31"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-54bf27fa39eb50c2", "end_para": 70, "start_para": 70}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-54bf27fa39eb50c2#p70"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-9292110f30483360", "end_para": 21, "start_para": 21}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-9292110f30483360#p21"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-9292110f30483360", "end_para": 22, "start_para": 22}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-9292110f30483360#p22"]}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-9292110f30483360", "end_para": 20, "start_para": 20}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-9292110f30483360#p20"]}, "kind": "tool_result", "sequence": 32}
+{"data": {"arguments": {"doc_id": "sc-9292110f30483360", "end_para": 21, "start_para": 21}, "name": "read_document"}, "kind": "tool_call", "sequence": 35}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-9292110f30483360#p21"]}, "kind": "tool_result", "sequence": 36}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 37}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 38}

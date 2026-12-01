@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "Local secret-value matching",
+    "Private-key and common API-token patterns",
+    "Selected public files",
+    "All reachable historical Git blobs"
+  ],
+  "credential_findings": 0,
+  "excluded": [
+    "Credentials and response caches",
+    "Model weights and full corpus",
+    "Operational worker/quota logs",
+    "Superseded run/source snapshots"
+  ],
+  "historical_git_blobs_scanned": 1408,
+  "limitations": "Pattern checks do not prove that every possible secret format is absent",
+  "preserved": [
+    "Source, tests, settings and lockfile",
+    "Measured results and frozen inputs",
+    "Public tool actions and data attribution",
+    "AI-assisted coding disclosure"
+  ],
+  "recorded_at": "2026-12-01T20:29:51.909770+00:00",
+  "selected_files_scanned": 625,
+  "status": "passed"
+}

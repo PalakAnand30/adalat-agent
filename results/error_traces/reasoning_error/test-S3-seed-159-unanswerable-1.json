@@ -1,0 +1,196 @@
+{
+  "correctness": 0.0,
+  "faithfulness": null,
+  "final_answer": {
+    "abstain": true,
+    "abstain_reason": "Case Shivaji v. United India Insurance not found in corpus.",
+    "answer": "",
+    "citations": []
+  },
+  "gold_points": [
+    "The requested 2025 event or legal development cannot be established from this corpus.",
+    "The processed judgments date from 2010 to 2024; their silence does not show whether the requested event occurred outside the corpus."
+  ],
+  "gold_support": [],
+  "key": "test:S3:seed-159-unanswerable-1",
+  "label": {
+    "benchmark_or_judge_issue": false,
+    "evidence_quotes": [
+      "Case Shivaji v. United India Insurance not found in corpus."
+    ],
+    "failed": true,
+    "key": "test:S3:seed-159-unanswerable-1",
+    "method": "ai_judge",
+    "primary_cause": "reasoning_error",
+    "rationale": "Abstention flag is correct, but its rationale only reports a failed case lookup and does not establish the requested temporal scope or distinguish lack of corpus evidence from the outside event. This is incomplete abstention reasoning, not unsafe answering.",
+    "reviewer": "Codex assistant (model revision unavailable)",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [],
+      "gold_citation_mismatch": false,
+      "incomplete_answer": true,
+      "missing_gold": [],
+      "read_gold": [],
+      "retrieved_gold": [],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S3",
+    "type": "unanswerable"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 8,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 12,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 16,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 19
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 20,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 23
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 24,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 27
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 28,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 31
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 32,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Shivaji v. United India Insurance"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 35
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 36,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "abstain": true,
+        "abstain_reason": "Case Shivaji v. United India Insurance not found in corpus.",
+        "answer": "",
+        "citations": []
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 39
+    }
+  ],
+  "question": "Did the Supreme Court issue any new guidelines regarding Section 163A in Shivaji v. United India Insurance in 2025?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S3-seed-159-unanswerable-1-a1.jsonl",
+  "split": "test",
+  "system": "S3",
+  "type": "unanswerable"
+}

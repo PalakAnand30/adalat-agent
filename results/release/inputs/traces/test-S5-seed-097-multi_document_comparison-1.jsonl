@@ -1,0 +1,10 @@
+{"data": {"arguments": {"query": "Mishra v New India Assurance"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Ramya v National Insurance"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "Mishra New India Assurance compensation amount awarded income"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-a6e578c8b61a24bc#p9", "sc-9cb28f7d95c4e02f#p9", "sc-4a82decf04fa76d0#p8"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-a5ee78b0132b2417", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-a5ee78b0132b2417#p1", "sc-a5ee78b0132b2417#p2", "sc-a5ee78b0132b2417#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 19}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The specific compensation amount awarded in Mishra and the specific income deduction issue in Ramya were not established in the retrieved evidence.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 22}

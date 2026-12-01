@@ -1,0 +1,13 @@
+{"data": {"arguments": {"query": "Nishan Singh v. Oriental Insurance"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-941adad7ceec1a99", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-941adad7ceec1a99#p1", "sc-941adad7ceec1a99#p2"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-941adad7ceec1a99", "end_para": 2, "start_para": 2}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-941adad7ceec1a99#p2"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-941adad7ceec1a99", "end_para": 3, "start_para": 3}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-941adad7ceec1a99#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-941adad7ceec1a99", "end_para": 4, "start_para": 4}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-941adad7ceec1a99#p4"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-941adad7ceec1a99", "end_para": 5, "start_para": 5}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-941adad7ceec1a99#p5"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "The Tribunal held the appellants were not entitled to relief regarding contributory negligence because the owner and driver of the maruti car were not made parties.", "citations": ["sc-941adad7ceec1a99#p5"]}, "name": "finish"}, "kind": "tool_call", "sequence": 27}

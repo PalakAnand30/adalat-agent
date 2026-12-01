@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-fc444ed68219e41d#p10", "sc-2e713c7ae080b151#p11"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and does not contain any 2025 Supreme Court clarification regarding multiplier deviation principles in Sant Singh v Sukhdev Singh.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

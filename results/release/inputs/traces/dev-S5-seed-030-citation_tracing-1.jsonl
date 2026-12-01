@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Subhash Popatlal Dave"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Rekha preventive detention evidentiary basis"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-84d00c6605a0cd67#p11", "sc-2c85b2260c3cd58f#p38", "sc-2c85b2260c3cd58f#p36"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-84d00c6605a0cd67", "end_para": 13, "start_para": 10}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-84d00c6605a0cd67#p10"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Subhash Popatlal Dave v. Union of India, counsel (Mr. Adsure) cited Rekha v. State of Tamil Nadu [(2011) 5 SCC 244] [sc-84d00c6605a0cd67#p10]. Rekha held that when the ordinary criminal law of the land is able to deal with a situation, recourse to preventive detention law is illegal [sc-84d00c6605a0cd67#p11].", "citations": ["sc-84d00c6605a0cd67#p10", "sc-84d00c6605a0cd67#p11"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

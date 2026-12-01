@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Fakhrey Alam v. State of U.P."}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "UAPA default bail guidelines Fakhrey Alam", "year_from": 2020, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-26d983744fb146b3#p15", "sc-54bf27fa39eb50c2#p35", "sc-26d983744fb146b3#p3"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "UAPA default bail guidelines 2025", "year_from": 2024, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-49b6d6c7c2f5cb63#p24", "sc-0149a24a8a4d4a6e#p96", "sc-0149a24a8a4d4a6e#p99", "sc-49b6d6c7c2f5cb63#p23"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments dated 2010 through 2024 only. The question asks about new UAPA default bail guidelines issued in 2025 following Fakhrey Alam v. State of U.P. (2021). No evidence of post-2024 developments exists in the corpus, so the question cannot be answered from available sources.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

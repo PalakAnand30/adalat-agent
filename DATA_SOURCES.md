@@ -29,11 +29,12 @@ raw and processed data ignored by default.
 Committed derived metadata, citation aliases, and source records carry this
 CC BY 4.0 attribution. Full PDFs and extracted paragraphs remain local. The
 metadata's HTML subject summaries are used for keyword selection; editorial
-headnotes are not exposed as judgment-body evidence. Phase 3 commits derived
-paragraph excerpts in provisional smoke traces for reproducible debugging,
-under the same CC BY 4.0 attribution above. These traces retain paragraph IDs;
-the selected-document manifest identifies their source judgments. Small committed test
-fixtures are authored synthetic examples, not real case extracts.
+headnotes are not exposed as judgment-body evidence. The scripted smoke regression
+fixture under `tests/fixtures/smoke/` includes derived judgment excerpts under
+the same CC BY 4.0 attribution above. Its model responses are scripted contract
+checks, not measured answer-quality results. Paragraph IDs and the selected-document
+manifest identify the source judgments. Other parser fixtures are authored
+synthetic examples and are labelled as such.
 
 ## Optional sources: not used
 
@@ -70,3 +71,28 @@ full support paragraphs, case names and original PDF page ranges. Keep these
 local with the held-out questions; the public generation manifests contain
 aggregate counts and provenance only. Any later release of derived questions
 must retain the corpus attribution above and identify model-assisted drafting.
+
+## Phase 8 derived-data release
+
+The evaluated dev/test questions and selected supporting/cited paragraphs are
+now explicitly released in `results/release/inputs/`. The test evaluation was
+completed before release. Exact frozen question bytes and their original
+SHA-256 hashes are preserved; model-assisted drafting and automated verification
+remain recorded. See the [evaluation provenance](README.md#evaluation-provenance)
+for the review method and its limitations.
+
+Judgment excerpts and metadata are attributed to **Dattam Labs, Indian Supreme
+Court Judgments, AWS Open Data**, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the
+[dataset source](https://registry.opendata.aws/indian-supreme-court-judgments/).
+Changes include PDF text extraction, cleaning, paragraph segmentation and
+excerpt selection; questions and evaluation annotations add model-generated text.
+`documents.json` retains case names, dates and original AWS PDF/metadata keys;
+`paragraphs.jsonl` retains stable IDs and PDF page ranges. No endorsement by the
+dataset maintainer or Court is implied.
+
+The release contains no PDFs, model weights, embeddings, provider response
+caches, credentials or private model reasoning. Normalized judge decisions,
+final answers and public tool actions are included for audit and arithmetic
+reproduction. This data notice does not grant a new licence over third-party
+model assets or silently assign a software licence to the repository.

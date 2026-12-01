@@ -1,0 +1,16 @@
+# Keep source and generated text readable across platforms.
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.lock text eol=lf
+
+# Frozen inputs and saved fixtures must retain their exact recorded bytes.
+results/release/inputs/** -text -whitespace
+tests/fixtures/smoke/** -text -whitespace
+
+# Matplotlib emits harmless trailing spaces in SVG path coordinates.
+results/charts/*.svg -whitespace

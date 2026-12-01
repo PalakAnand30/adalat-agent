@@ -84,3 +84,92 @@ def build_demo(root: Path, config, *, env_file: Path | None = None, runner=resea
             api_name="research",
         )
     return app
+
+
+def build_replay_demo(root, config):
+    """Public saved dev episodes, with no clients, keys, full corpus or index."""
+    import json
+
+    import gradio as gr
+
+    from adalat_agent.reporting.language import PROVENANCE_NOTE
+    from adalat_agent.reporting.publication import load_release
+
+    directory, rows, _, _, traces, _ = load_release(root)
+    paragraphs = {r["para_id"]: r for r in read_jsonl(directory / "paragraphs.jsonl")}
+    documents = {r["doc_id"]: r for r in json.loads((directory / "documents.json").read_text())}
+    items = {item.id: item for item, _ in rows.values() if item.split == "dev"}
+    default = "seed-006-single_document_fact-1"
+    if default not in items:
+        default = sorted(items)[0]
+
+    def replay(task, system):
+        item, p = rows[f"dev:{system}:{task}"]
+        answer = p.final.answer
+        if p.final.abstain:
+            answer += "\n\nAbstention reason: " + p.final.abstain_reason
+        evidence = []
+        for pid in p.final.citations:
+            if pid in paragraphs:
+                para = paragraphs[pid]
+                evidence.append(
+                    f"**{pid}** — {documents[para['doc_id']]['case_name']}\n\n> "
+                    + para["text"].replace("\n", "\n> ")
+                )
+        status = (
+            f"SAVED DEV REPLAY · {p.system_id} · {p.status} · "
+            f"Historical tokens: {p.input_tokens} in / {p.output_tokens} out. "
+            f"Original attempt API charge: ${p.charged_cost_usd:.6f}. "
+            "Replay makes no model calls."
+        )
+        return (
+            item.question,
+            answer,
+            status,
+            traces[f"dev:{system}:{task}"],
+            "\n\n".join(evidence) or "No supporting citations: this saved answer abstains.",
+        )
+
+    initial = replay(default, "S4")
+    with gr.Blocks(title="Adalat Agent — saved dev replay", analytics_enabled=False) as app:
+        gr.Markdown(
+            "# Adalat Agent\n\n**Saved dev replay** · "
+            + config.agent.disclaimer
+            + "\n\nAutomated evaluation. Explore recorded answers and evidence without API keys."
+        )
+        with gr.Accordion("Evaluation provenance", open=False):
+            gr.Markdown(PROVENANCE_NOTE)
+        with gr.Row():
+            task = gr.Dropdown(
+                label="Saved dev question",
+                value=default,
+                choices=[(item.question, key) for key, item in sorted(items.items())],
+            )
+            system = gr.Dropdown(
+                label="System",
+                value="S4",
+                choices=[
+                    ("API agent · S4", "S4"),
+                    ("Single-shot RAG · S2", "S2"),
+                    ("Local agent · S3", "S3"),
+                    ("No citation tool · S5", "S5"),
+                    ("Closed-book · S1", "S1"),
+                ],
+            )
+        run = gr.Button("Replay saved answer", variant="primary")
+        question = gr.Textbox(label="Research question", value=initial[0], interactive=False)
+        answer = gr.Textbox(label="Recorded answer", value=initial[1], lines=7, interactive=False)
+        status = gr.Textbox(label="Replay status", value=initial[2], interactive=False)
+        citations = gr.Markdown(
+            label="Cited paragraphs",
+            value=initial[4],
+        )
+        trace = gr.JSON(label="Public tool actions (model messages omitted)", value=initial[3])
+        run.click(
+            replay,
+            inputs=[task, system],
+            outputs=[question, answer, status, trace, citations],
+            api_name="replay",
+            concurrency_limit=1,
+        )
+    return app

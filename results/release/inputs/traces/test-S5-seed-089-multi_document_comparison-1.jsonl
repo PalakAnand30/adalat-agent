@@ -1,0 +1,9 @@
+{"data": {"arguments": {"query": "Satpal Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Nabila"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "anticipatory bail termination conditions"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-cad08539bac4accc#p104", "sc-ce1dfcdb02ee9c84#p20", "sc-7d8450eb8386c76e#p49"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-f241fe1c61c6a4c7", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-f241fe1c61c6a4c7#p1", "sc-f241fe1c61c6a4c7#p2", "sc-f241fe1c61c6a4c7#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus evidence does not contain the specific rules on anticipatory bail termination in Satpal Singh or parole detention counting in Nabila; the available excerpts address only the NDPS bail limitation and general anticipatory bail principles, so the comparison cannot be supported.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

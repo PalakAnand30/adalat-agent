@@ -1,0 +1,7 @@
+{"data": {"arguments": {"area": "Supreme Court of India", "query": "Ethiraj vs Kumar Singh", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Ethiraj vs Kumar Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"area": "Supreme Court of India", "query": "Ethiraj vs Kumar Singh", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Case not found in corpus", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

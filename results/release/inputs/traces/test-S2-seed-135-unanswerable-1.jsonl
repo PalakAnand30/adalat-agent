@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p30", "sc-678a9e239171e10d#p44"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and contains no evidence of any 2025 proceeding or revision of compensation in Ramesh v. Karan Singh & Anr.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

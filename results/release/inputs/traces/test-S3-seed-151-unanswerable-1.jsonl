@@ -1,0 +1,5 @@
+{"data": {"arguments": {"query": "Sube Singh v. Shyam Singh multiplier rule 2025", "year_from": 2020, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-2e713c7ae080b151#p11", "sc-7c22b49158bf997c#p34", "sc-f2d22eb56940a7cd#p11", "sc-709d09a3140e1a2a#p22"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Sube Singh v. Shyam Singh multiplier rule 2025", "year_from": 2020, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-2e713c7ae080b151#p11", "sc-7c22b49158bf997c#p34", "sc-f2d22eb56940a7cd#p11", "sc-709d09a3140e1a2a#p22"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "No 2025 development affecting the multiplier rule in Sube Singh v. Shyam Singh found within the corpus date range (2010-2024)", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

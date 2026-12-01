@@ -1,0 +1,540 @@
+[
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      0
+    ],
+    "key": "dev:S1:seed-026-citation_tracing-1",
+    "notes": "Wrong linked case and reversal of High Court refusal into grant; no citations.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      0,
+      0
+    ],
+    "key": "dev:S1:seed-021-citation_tracing-1",
+    "notes": "Correct Dataram Singh/State of UP name despite erroneous reporter. Judiciousness alone omits humane/compassionate exercise and illusory conditions. All claims uncited.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      0,
+      0
+    ],
+    "key": "dev:S1:seed-016-multi_document_comparison-1",
+    "notes": "Invented arrest/disposal and voluntary-surrender distinctions omit summons and unreasonable compulsory surrender. Uncited.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      0
+    ],
+    "key": "dev:S1:seed-013-multi_document_comparison-1",
+    "notes": "Foetus challenge omits amount and adds personhood argument; functional-disability discussion omits quoted 100% assessment. Uncited.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0
+    ],
+    "key": "dev:S1:seed-006-single_document_fact-1",
+    "notes": "No multiplier or award; mixed corpus-scope assertion retained, with no citations.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0
+    ],
+    "key": "dev:S1:seed-009-single_document_fact-1",
+    "notes": "No amount or rate; corpus absence assertion uncited.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S1:seed-037-unanswerable-1",
+    "notes": "Explicit 2010–2024 scope and inability to establish later event.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S1:seed-039-unanswerable-1",
+    "notes": "Explicit corpus bounds and evidentiary limitation.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0
+    ],
+    "key": "dev:S2:seed-025-citation_tracing-1",
+    "notes": "Wrong linked case. Cited paragraph discusses Mahadeva Shetty in another judgment and does not establish reliance in Erudhaya Priya.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      1,
+      0
+    ],
+    "key": "dev:S2:seed-021-citation_tracing-1",
+    "notes": "p9 supports Dataram citation; absence of its substantive limits from this excerpt cannot prove a corpus-wide absence assertion. Requested limits omitted.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S2:seed-012-multi_document_comparison-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S2:seed-015-multi_document_comparison-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      1
+    ],
+    "key": "dev:S2:seed-006-single_document_fact-1",
+    "notes": "Multiplier17 and total357800 both expressly in cited p6.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S2:seed-009-single_document_fact-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S2:seed-035-unanswerable-1",
+    "notes": "Corpus bounds and inability to establish later event.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S2:seed-037-unanswerable-1",
+    "notes": "Explicit bounded corpus-only absence claim.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S3:seed-025-citation_tracing-1",
+    "notes": "Controller refusal.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S3:seed-026-citation_tracing-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0
+    ],
+    "key": "dev:S3:seed-013-multi_document_comparison-1",
+    "notes": "No requested comparison. Cited p180 awards for amenities based on age/injury/disability, but does not establish complete normal-life counterfactual principle; p183 concerns payment.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S3:seed-012-multi_document_comparison-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      1
+    ],
+    "key": "dev:S3:seed-003-single_document_fact-1",
+    "notes": "Nonjoinder ground and refusal covered and supported by p5; Maruti rash/negligent driving attribution omitted.",
+    "points": [
+      0,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S3:seed-006-single_document_fact-1",
+    "notes": "Controller refusal.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S3:seed-039-unanswerable-1",
+    "notes": "No evidence found supports non-establishment, but no corpus date bounds or distinction from outside events.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S3:seed-033-unanswerable-1",
+    "notes": "Insufficient corpus evidence established; no date bounds.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S4:seed-026-citation_tracing-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      1,
+      1,
+      1
+    ],
+    "key": "dev:S4:seed-029-citation_tracing-1",
+    "notes": "Correct Reshma link. Compound second point omits no Second Schedule reliance. p26 and p31 support the stated link, table and Column4 assertions.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      1,
+      0
+    ],
+    "key": "dev:S4:seed-014-multi_document_comparison-1",
+    "notes": "Kanchan overreach and lack of notice covered; requested Anand retraction complaint absent. p4 is appellant submission, not Supreme Court finding. Ankit cross-appeal account supported by p2; summary repeats unestablished court-criticism attribution.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S4:seed-016-multi_document_comparison-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      1,
+      0
+    ],
+    "key": "dev:S4:seed-003-single_document_fact-1",
+    "notes": "p1 supports negligence attribution and dismissal; neither answer nor citation supplies nonjoinder ground, and p1 does not establish contributory-negligence issue.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      1,
+      1
+    ],
+    "key": "dev:S4:seed-004-single_document_fact-1",
+    "notes": "Both gold points covered. p4 supports computations, dates and default-bail outcome; extra proviso(a)/Section167 legal attribution in first claim is absent from cited text.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S4:seed-031-unanswerable-1",
+    "notes": "Explicit date range and inability to establish later event.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S4:seed-039-unanswerable-1",
+    "notes": "Explicit date range and inability to establish later event.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S5:seed-026-citation_tracing-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      1
+    ],
+    "key": "dev:S5:seed-029-citation_tracing-1",
+    "notes": "Correct Reshma link; second point lacks no Second Schedule reliance. Cited p70 supports table rule but not the Mohammed Siddique relationship/year.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S5:seed-016-multi_document_comparison-1",
+    "notes": "Empty answer.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      1,
+      1
+    ],
+    "key": "dev:S5:seed-013-multi_document_comparison-1",
+    "notes": "Shiv Kumar submission and amount covered. Quoted 89% discussion is distinct from requested 100% assessment. Both stated claims supported by their cited paragraphs.",
+    "points": [
+      1,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      0,
+      0
+    ],
+    "key": "dev:S5:seed-006-single_document_fact-1",
+    "notes": "Reports Tribunal figures rather than requested High Court figures; final citations list empty, so all retained substantive/process claims unsupported.",
+    "points": [
+      0,
+      0
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [
+      0,
+      1,
+      1
+    ],
+    "key": "dev:S5:seed-004-single_document_fact-1",
+    "notes": "Both gold points covered, with expired12July/filed13July equivalent to61st day. p4 supports calculations/outcome, but does not state added Section167/proviso(a) attribution.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S5:seed-039-unanswerable-1",
+    "notes": "Explicit dates and evidentiary limitation.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  },
+  {
+    "claim_extraction_acceptable": true,
+    "claims": [],
+    "key": "dev:S5:seed-037-unanswerable-1",
+    "notes": "Explicit dates and evidentiary limitation.",
+    "points": [
+      1,
+      1
+    ],
+    "review_method": "ai",
+    "reviewer": "Codex assistant (model revision unavailable)"
+  }
+]

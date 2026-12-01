@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Sardar Meena v. State of Rajasthan"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Sardar Meena State of Rajasthan charges framed trial court"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-4393bdaad11fbaa8#p19", "sc-4393bdaad11fbaa8#p2", "sc-3c1bd8309cc83401#p12"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "\"Sardar Meena\" Rajasthan charges framed"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-4393bdaad11fbaa8#p19", "sc-4393bdaad11fbaa8#p2", "sc-a85e164e5d1dc418#p7"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The case 'Sardar Meena v. State of Rajasthan' is not in the corpus. The closest match, Kanwar Singh Meena v. State of Rajasthan (2012), records that charges had not yet been framed at the time of the Supreme Court's order, but does not identify the specific offences subsequently framed by the trial court. No evidence in the corpus establishes which offences were framed after the procedural stage in the queried case.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

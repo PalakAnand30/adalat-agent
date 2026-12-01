@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-0482c1115585694a#p8", "sc-50e480f258b81fe6#p10"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved corpus evidence does not contain the judgment in Munnalal Jain v. Vipin Kumar Sharma; it only provides unrelated cases (N. Manjegowda and Rekha Jain), so the specific monthly income and multiplier applied by the High Court in that case cannot be established.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

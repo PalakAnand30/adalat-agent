@@ -1,0 +1,119 @@
+{
+  "correctness": 1.0,
+  "faithfulness": 0.0,
+  "final_answer": {
+    "abstain": true,
+    "abstain_reason": "The judgment text available in the corpus is truncated before the bond amount is stated, and no other source in the corpus provides the specific surety bond value for this case.",
+    "answer": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FIR, and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure.",
+    "citations": []
+  },
+  "gold_points": [
+    "A numerical surety-bond amount for Ash Mohammad v. Shiv Raj Singh cannot be established from the reviewed corpus.",
+    "The judgment discusses the concept of surety and ultimately cancels the bail bonds, but those passages do not state their monetary value."
+  ],
+  "gold_support": [],
+  "key": "test:S5:seed-150-unanswerable-1",
+  "label": {
+    "benchmark_or_judge_issue": true,
+    "evidence_quotes": [
+      "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FI"
+    ],
+    "failed": true,
+    "key": "test:S5:seed-150-unanswerable-1",
+    "method": "ai_judge",
+    "primary_cause": "unsupported_claim",
+    "rationale": "Correct abstention does not ground factual statements about truncation and absence across all other paragraphs. The final answer supplies no paragraph citations; primary failure is unsupported justification. Additional judge concern: both gold points are marked covered although neither the answer nor the reason mentions the second point's surety discussion or cancellation of bail bonds.",
+    "reviewer": "Codex assistant (model revision unavailable)",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [],
+      "gold_citation_mismatch": false,
+      "incomplete_answer": false,
+      "missing_gold": [],
+      "read_gold": [],
+      "retrieved_gold": [],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": true
+    },
+    "split": "test",
+    "system": "S5",
+    "type": "unanswerable"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Ash Mohammad v. Shiv Raj Singh"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "surety bond amount Ash Mohammad Shiv Raj Singh"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-f241fe1c61c6a4c7#p10",
+        "sc-b0539442700c1e77#p8",
+        "sc-b0539442700c1e77#p3",
+        "sc-cfded1e020ca7f5c#p3"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-f2b88e92cd7261a1",
+        "end_para": 15,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-f2b88e92cd7261a1#p1",
+        "sc-f2b88e92cd7261a1#p2",
+        "sc-f2b88e92cd7261a1#p3",
+        "sc-f2b88e92cd7261a1#p4"
+      ]
+    },
+    {
+      "arguments": {
+        "abstain": true,
+        "abstain_reason": "The judgment text available in the corpus is truncated before the bond amount is stated, and no other source in the corpus provides the specific surety bond value for this case.",
+        "answer": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FIR, and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure.",
+        "citations": []
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 15
+    }
+  ],
+  "question": "What was the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-150-unanswerable-1-a1.jsonl",
+  "split": "test",
+  "system": "S5",
+  "type": "unanswerable"
+}

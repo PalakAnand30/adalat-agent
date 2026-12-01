@@ -1,0 +1,134 @@
+{
+  "correctness": 0.5,
+  "faithfulness": 1.0,
+  "final_answer": {
+    "abstain": false,
+    "abstain_reason": null,
+    "answer": "In Abdul Nasar Adam Ismail, the jail received the representation on 23/6/2012, and the detaining authority received it on 6/7/2012 [sc-5cf32e5d9afa35d9#p29]. The unexplained delay in transmission by the jail authority rendered the continued detention of the detenu illegal [sc-5cf32e5d9afa35d9#p30].",
+    "citations": [
+      "sc-5cf32e5d9afa35d9#p29",
+      "sc-5cf32e5d9afa35d9#p30"
+    ]
+  },
+  "gold_points": [
+    "The jail received the representation on 23 June 2012 and the detaining authority on 6 July 2012; the intervening delay was unexplained.",
+    "The Court held the continued detention illegal and directed release unless the detenu was required in another case."
+  ],
+  "gold_support": [
+    "sc-5cf32e5d9afa35d9#p29",
+    "sc-5cf32e5d9afa35d9#p33"
+  ],
+  "key": "test:S5:seed-046-single_document_fact-1",
+  "label": {
+    "benchmark_or_judge_issue": false,
+    "evidence_quotes": [
+      "In Abdul Nasar Adam Ismail, the jail received the representation on 23/6/2012, and the detaining authority received it on 6/7/2012 [sc-5cf32e5d9afa35d9#p29]. The unexplained delay in transmission by t"
+    ],
+    "failed": true,
+    "key": "test:S5:seed-046-single_document_fact-1",
+    "method": "ai_judge",
+    "primary_cause": "retrieval_miss",
+    "rationale": "The release-unless-required holding in p33 was not encountered. The supplied p29/p30 support dates and illegality but omit the second gold point's release qualification.",
+    "reviewer": "Codex assistant (model revision unavailable)",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [
+        "sc-5cf32e5d9afa35d9#p29"
+      ],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [
+        "sc-5cf32e5d9afa35d9#p33"
+      ],
+      "read_gold": [
+        "sc-5cf32e5d9afa35d9#p29"
+      ],
+      "retrieved_gold": [
+        "sc-5cf32e5d9afa35d9#p29"
+      ],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S5",
+    "type": "single_document_fact"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Abdul Nasar Adam Ismail"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "jail received representation detaining authority unexplained delay Abdul Nasar"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-5cf32e5d9afa35d9#p29",
+        "sc-5cf32e5d9afa35d9#p4",
+        "sc-5cf32e5d9afa35d9#p30"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-5cf32e5d9afa35d9",
+        "end_para": 31,
+        "start_para": 29
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-5cf32e5d9afa35d9#p29",
+        "sc-5cf32e5d9afa35d9#p30",
+        "sc-5cf32e5d9afa35d9#p31"
+      ]
+    },
+    {
+      "arguments": {
+        "abstain": false,
+        "abstain_reason": null,
+        "answer": "In Abdul Nasar Adam Ismail, the jail received the representation on 23/6/2012, and the detaining authority received it on 6/7/2012 [sc-5cf32e5d9afa35d9#p29]. The unexplained delay in transmission by the jail authority rendered the continued detention of the detenu illegal [sc-5cf32e5d9afa35d9#p30].",
+        "citations": [
+          "sc-5cf32e5d9afa35d9#p29",
+          "sc-5cf32e5d9afa35d9#p30"
+        ]
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 15
+    }
+  ],
+  "question": "In Abdul Nasar Adam Ismail, on what dates did the jail receive and the detaining authority receive the representation, and what consequence followed the unexplained delay?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-046-single_document_fact-1-a5.jsonl",
+  "split": "test",
+  "system": "S5",
+  "type": "single_document_fact"
+}

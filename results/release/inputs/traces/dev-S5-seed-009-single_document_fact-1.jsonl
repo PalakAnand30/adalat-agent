@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Yadava Kumar v. Divisional Manager"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Yadava Kumar Divisional Manager compensation interest"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p148", "sc-d8fa77025211d304#p8", "sc-0482c1115585694a#p11"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-0482c1115585694a", "end_para": 11, "start_para": 11}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-0482c1115585694a#p11"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Yadava Kumar v. Divisional Manager, National Insurance Company Limited & Anr., the Supreme Court allowed compensation of Rs. 2,00,000/- (rupees two lacs) along with interest at the rate of 8% per annum [sc-0482c1115585694a#p11].", "citations": ["sc-0482c1115585694a#p11"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

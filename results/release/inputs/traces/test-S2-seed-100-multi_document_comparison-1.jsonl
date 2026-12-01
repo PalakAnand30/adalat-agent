@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-174fe022e8331d81#p2", "sc-8373124616b8d2ef#p18", "sc-b0539442700c1e77#p23"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence is truncated and does not contain the specific custody-related allegation from Baba Tek Singh or the finality argument from CBI v Vikas Mishra.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

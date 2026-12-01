@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Shiv Kumar"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Pappu Deo Yadav"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "foetus award challenge High Court Shiv Kumar"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-181e1faf2c0a4063#p6", "sc-a4517ff0c02f44be#p7", "sc-a4517ff0c02f44be#p3", "sc-09eab3c4026dd4db#p31"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-181e1faf2c0a4063", "end_para": 8, "start_para": 6}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-181e1faf2c0a4063#p6", "sc-181e1faf2c0a4063#p7", "sc-181e1faf2c0a4063#p8"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"k": 5, "query": "Pappu Deo Yadav functional disability assessment"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p105", "sc-9ebc230f5b01d1d1#p173"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards the foetus, arguing the claimants were instead entitled to Rs.40,000 each for loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]. In contrast, Pappu Deo Yadav, as quoted in Sidram, held that courts must avoid a stereotypical or myopic approach and assess the extent of disabilities and compensation by considering the realities of life; there, the loss of an arm caused severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105].", "citations": ["sc-181e1faf2c0a4063#p6", "sc-9ebc230f5b01d1d1#p105"]}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

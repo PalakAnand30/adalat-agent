@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-47a3ebe82ff7e201#p9"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided evidence does not contain the specific compensation amount awarded in Mishra v New India Assurance or the specific income deduction issue in Ramya v National Insurance.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

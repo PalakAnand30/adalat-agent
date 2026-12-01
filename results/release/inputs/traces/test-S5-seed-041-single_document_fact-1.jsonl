@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Pesala Nookaraju"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Mallada K. Sri Ram quashing detention order reasons"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-2f1ef58b355c16c4#p26", "sc-2f1ef58b355c16c4#p25", "sc-963618b99231bf91#p43"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-2f1ef58b355c16c4", "end_para": 26, "start_para": 26}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-2f1ef58b355c16c4#p26"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Pesala Nookaraju, the petitioner's discussion of Mallada K. Sri Ram states the detention order was quashed on two grounds: (1) it was passed nearly 7 months after the 1st FIR and 5 months after the 2nd FIR, and was therefore based on stale material; and (2) it demonstrated non-application of mind [sc-2f1ef58b355c16c4#p26].", "citations": ["sc-2f1ef58b355c16c4#p26"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

@@ -1,0 +1,9 @@
+{"data": {"arguments": {"query": "Puran Mal v. State of Haryana"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"direction": "cites", "doc_id": "sc-7434b6b8089af958"}, "name": "get_citations"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "get_citations", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-7434b6b8089af958", "end_para": 11, "start_para": 11}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-7434b6b8089af958#p11"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-b33182ffc94144f2", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-b33182ffc94144f2#p1", "sc-b33182ffc94144f2#p2", "sc-b33182ffc94144f2#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Puran Mal v. State of Haryana, the linked case cited regarding bail cancellation was X vs. State of Telangana and Anr. [(2018) 16 SCC 511] [sc-7434b6b8089af958#p11]. The principle established, as referenced in the context of bail orders in serious offences, is that such orders must be supported by reasons [sc-7434b6b8089af958#p11].", "citations": ["sc-7434b6b8089af958#p11"]}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

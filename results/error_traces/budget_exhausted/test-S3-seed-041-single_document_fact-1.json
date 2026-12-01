@@ -1,0 +1,207 @@
+{
+  "correctness": 0.0,
+  "faithfulness": null,
+  "final_answer": {
+    "abstain": true,
+    "abstain_reason": "Token/context budget exhausted before another model request",
+    "answer": "The episode ended without sufficient validated corpus evidence.",
+    "citations": []
+  },
+  "gold_points": [
+    "The petitioner described the earlier Mallada K. Sri Ram detention order as based on stale FIR material.",
+    "The petitioner said the delay demonstrated non-application of mind by the authorities in that earlier case."
+  ],
+  "gold_support": [
+    "sc-2f1ef58b355c16c4#p26"
+  ],
+  "key": "test:S3:seed-041-single_document_fact-1",
+  "label": {
+    "failed": true,
+    "key": "test:S3:seed-041-single_document_fact-1",
+    "method": "trace_rule",
+    "primary_cause": "budget_exhausted",
+    "rationale": "Terminal generation status is budget_exhausted.",
+    "signals": {
+      "abstention_mismatch": true,
+      "encountered_gold": [
+        "sc-2f1ef58b355c16c4#p26"
+      ],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [],
+      "read_gold": [],
+      "retrieved_gold": [
+        "sc-2f1ef58b355c16c4#p26"
+      ],
+      "retrieved_not_read": [
+        "sc-2f1ef58b355c16c4#p26"
+      ],
+      "terminal_failure": true,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S3",
+    "type": "single_document_fact"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Mallada K. Sri Ram Pesala Nookaraju two reasons quashing detention order",
+        "year_from": 2010,
+        "year_to": 2024
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 4,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p26",
+        "sc-2f1ef58b355c16c4#p25",
+        "sc-963618b99231bf91#p20"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-2f1ef58b355c16c4",
+        "end_para": 11,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p11"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-2f1ef58b355c16c4",
+        "end_para": 11,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p11"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-2f1ef58b355c16c4",
+        "end_para": 11,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 16,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p11"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-2f1ef58b355c16c4",
+        "end_para": 11,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 19
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 20,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p11"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-2f1ef58b355c16c4",
+        "end_para": 11,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 23
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 24,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p11"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-2f1ef58b355c16c4",
+        "end_para": 11,
+        "start_para": 11
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 27
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 28,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-2f1ef58b355c16c4#p11"
+      ]
+    },
+    {
+      "details": {
+        "forced_finish": true,
+        "reason": "Token/context budget exhausted before another model request"
+      },
+      "kind": "budget",
+      "sequence": 29
+    },
+    {
+      "arguments": {
+        "abstain": true,
+        "abstain_reason": "Token/context budget exhausted before another model request",
+        "answer": "The episode ended without sufficient validated corpus evidence.",
+        "citations": []
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 30
+    }
+  ],
+  "question": "In the petitioner's discussion of Mallada K. Sri Ram recorded in Pesala Nookaraju, what two reasons were given for quashing that earlier detention order?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S3-seed-041-single_document_fact-1-a1.jsonl",
+  "split": "test",
+  "system": "S3",
+  "type": "single_document_fact"
+}

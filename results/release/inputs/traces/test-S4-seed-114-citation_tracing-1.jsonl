@@ -1,0 +1,9 @@
+{"data": {"arguments": {"query": "Dharamraj"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Dharamraj proclamation CrPC section linked case"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-8059065bf1f78d0d#p17", "sc-7d8450eb8386c76e#p31", "sc-e7598268f96fb604#p4", "sc-6b6b65d761bc2c9c#p70"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-fc444ed68219e41d", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-fc444ed68219e41d#p1", "sc-fc444ed68219e41d#p2", "sc-fc444ed68219e41d#p3", "sc-fc444ed68219e41d#p4"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 15}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 18}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Tool/finish validation failed after the allowed feedback", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 19}

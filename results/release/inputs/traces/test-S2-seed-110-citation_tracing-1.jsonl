@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-f621013e38c318ff#p5", "sc-2c85b2260c3cd58f#p37", "sc-cad08539bac4accc#p20"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Banka Sneha Sheela, the case cited to establish that personal liberty is the most precious right guaranteed under the Constitution was Yumman Ongbi Lembi Leima v. State of Manipur [(2012) 2 SCC 176]. [sc-2c85b2260c3cd58f#p37]", "citations": ["sc-2c85b2260c3cd58f#p37"]}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

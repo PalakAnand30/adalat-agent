@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Shiv Kumar vs High Court foetus award and Pappu Deo Yadav functional disability", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-768563879434457a#p9", "sc-9ebc230f5b01d1d1#p178", "sc-47a3ebe82ff7e201#p9"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-768563879434457a", "end_para": 15, "start_para": 9}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-9ebc230f5b01d1d1", "end_para": 185, "start_para": 178}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p178", "sc-9ebc230f5b01d1d1#p179", "sc-9ebc230f5b01d1d1#p180"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-9ebc230f5b01d1d1", "end_para": 185, "start_para": 180}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p180", "sc-9ebc230f5b01d1d1#p181", "sc-9ebc230f5b01d1d1#p182", "sc-9ebc230f5b01d1d1#p183"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-9ebc230f5b01d1d1", "end_para": 185, "start_para": 183}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p183", "sc-9ebc230f5b01d1d1#p184", "sc-9ebc230f5b01d1d1#p185"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "Awards for loss of amenities should consider the victim's inability to lead a normal life and enjoy amenities, which they would have enjoyed but for the disability caused due to the accident.", "citations": ["sc-9ebc230f5b01d1d1#p180", "sc-9ebc230f5b01d1d1#p183"]}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

@@ -1,0 +1,18 @@
+{"data": {"arguments": {"query": "Ramesh Bhavan Rathod"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Ramesh Bhavan Rathod bail superior court intervention principle"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-f540f84b4a7df87f#p20", "sc-09eab3c4026dd4db#p38", "sc-f540f84b4a7df87f#p6"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-10d81f1f9e357a4c", "end_para": 40, "start_para": 30}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-10d81f1f9e357a4c#p30", "sc-10d81f1f9e357a4c#p31"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-10d81f1f9e357a4c", "end_para": 36, "start_para": 33}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-10d81f1f9e357a4c#p33", "sc-10d81f1f9e357a4c#p34", "sc-10d81f1f9e357a4c#p35"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-10d81f1f9e357a4c", "end_para": 38, "start_para": 36}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-10d81f1f9e357a4c#p36"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-10d81f1f9e357a4c", "end_para": 38, "start_para": 37}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-10d81f1f9e357a4c#p37"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-10d81f1f9e357a4c", "end_para": 40, "start_para": 38}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": []}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-10d81f1f9e357a4c", "end_para": 40, "start_para": 38}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": []}, "kind": "tool_result", "sequence": 32}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 33}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 34}

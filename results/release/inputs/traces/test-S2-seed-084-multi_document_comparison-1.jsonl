@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-de2614e093846d2b#p25", "sc-3a341e9f454340ac#p2", "sc-55aae045194f8c90#p4"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved corpus evidence does not contain information regarding the date the complainant approached the High Court in Prakash Kadam or the disposition of the appeal in Pebam Ningol Mikoi Devi.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

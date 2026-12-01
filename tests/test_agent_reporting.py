@@ -14,8 +14,11 @@ from adalat_agent.reporting.agent import load_run, report_agent
 @pytest.fixture
 def saved_smoke(tmp_path):
     source = Path(__file__).resolve().parents[1]
-    shutil.copytree(source / "results/phase3_smoke", tmp_path / "results/phase3_smoke")
-    shutil.copyfile(source / "README.md", tmp_path / "README.md")
+    shutil.copytree(source / "tests/fixtures/smoke", tmp_path, dirs_exist_ok=True)
+    (tmp_path / "README.md").write_text(
+        "Synthetic reporting harness.\n<!-- BEGIN GENERATED AGENT SMOKE -->\n"
+        "<!-- END GENERATED AGENT SMOKE -->\n"
+    )
     return tmp_path
 
 

@@ -1,0 +1,13 @@
+{"data": {"arguments": {"query": "Baba Tek Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Baba Tek Singh custody allegation"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-0b3d0eeec8bccfb9#p1", "sc-20ad1ac43b26c255#p16", "sc-20ad1ac43b26c255#p23"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-0b3d0eeec8bccfb9", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-0b3d0eeec8bccfb9#p1", "sc-0b3d0eeec8bccfb9#p2", "sc-0b3d0eeec8bccfb9#p3"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"query": "CBI v Vikas Mishra"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"k": 8, "query": "Vikas Mishra finality CBI"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-174fe022e8331d81#p2", "sc-174fe022e8331d81#p5", "sc-dccec73ff117766f#p50"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-174fe022e8331d81", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-174fe022e8331d81#p1", "sc-174fe022e8331d81#p2"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Baba Tek Singh v. Union of India, the petitioner alleged that respondents, holding important government positions and political influence, had him taken into illegal custody on completely false charges on a number of occasions [sc-0b3d0eeec8bccfb9#p1]. In CBI v. Vikas Mishra, the CBI challenged the High Court's order directing release on statutory/default bail under Section 167(2) Cr.P.C., arguing that the charge sheet was filed within the statutory period and that the High Court's order was erroneous [sc-174fe022e8331d81#p1, sc-174fe022e8331d81#p5].", "citations": ["sc-0b3d0eeec8bccfb9#p1", "sc-174fe022e8331d81#p1", "sc-174fe022e8331d81#p5"]}, "name": "finish"}, "kind": "tool_call", "sequence": 27}

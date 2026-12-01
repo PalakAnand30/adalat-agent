@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-cad08539bac4accc#p122", "sc-1e96912e7a91730c#p20", "sc-fe4b16968b0c01be#p78", "sc-469e567f3feb0f9e#p4"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved evidence for Vikas Kumar Roorkeewal v. State of Uttarakhand is truncated and does not contain the specific details regarding the arresting agency or the exception concerning the Uttarakhand police.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

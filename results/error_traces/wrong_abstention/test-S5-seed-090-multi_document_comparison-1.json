@@ -1,0 +1,181 @@
+{
+  "correctness": 0.0,
+  "faithfulness": null,
+  "final_answer": {
+    "abstain": true,
+    "abstain_reason": "Available excerpts do not contain the specific legal holdings on the detaining authority's awareness requirement in Huidrom Konungjao Singh or the corresponding legal standard in Kazmi necessary to make the requested comparison.",
+    "answer": "",
+    "citations": []
+  },
+  "gold_points": [
+    "Detaining authority must be aware the detenu is in custody and likely to be released on bail.",
+    "The State filed a fresh application for further extension of the Appellant's custody."
+  ],
+  "gold_support": [
+    "sc-f621013e38c318ff#p8",
+    "sc-bd06cf6d827ad381#p10"
+  ],
+  "key": "test:S5:seed-090-multi_document_comparison-1",
+  "label": {
+    "failed": true,
+    "key": "test:S5:seed-090-multi_document_comparison-1",
+    "method": "trace_rule",
+    "primary_cause": "wrong_abstention",
+    "rationale": "Abstained after encountering gold in read results.",
+    "signals": {
+      "abstention_mismatch": true,
+      "encountered_gold": [
+        "sc-bd06cf6d827ad381#p10"
+      ],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": true,
+      "missing_gold": [
+        "sc-f621013e38c318ff#p8"
+      ],
+      "read_gold": [
+        "sc-bd06cf6d827ad381#p10"
+      ],
+      "retrieved_gold": [],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": false
+    },
+    "split": "test",
+    "system": "S5",
+    "type": "multi_document_comparison"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Huidrom Konungjao Singh"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "query": "Kazmi"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 8,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 8,
+        "query": "Kazmi custody extension detention"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-545fca3f9de48f54#p8",
+        "sc-bd06cf6d827ad381#p12",
+        "sc-55aae045194f8c90#p22"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-bd06cf6d827ad381",
+        "end_para": 14,
+        "start_para": 10
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 16,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-bd06cf6d827ad381#p10",
+        "sc-bd06cf6d827ad381#p11",
+        "sc-bd06cf6d827ad381#p12"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-f621013e38c318ff",
+        "end_para": 15,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 19
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 20,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-f621013e38c318ff",
+        "end_para": 14,
+        "start_para": 1
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 23
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 24,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-f621013e38c318ff#p1",
+        "sc-f621013e38c318ff#p2",
+        "sc-f621013e38c318ff#p3"
+      ]
+    },
+    {
+      "details": {
+        "error": "Malformed model action: Return a single JSON record with operation and input"
+      },
+      "kind": "validation_error",
+      "sequence": 27
+    },
+    {
+      "arguments": {
+        "abstain": true,
+        "abstain_reason": "Available excerpts do not contain the specific legal holdings on the detaining authority's awareness requirement in Huidrom Konungjao Singh or the corresponding legal standard in Kazmi necessary to make the requested comparison.",
+        "answer": "",
+        "citations": []
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 30
+    }
+  ],
+  "question": "Compare the requirement for detaining authority awareness in Huidrom Konungjao Singh with the State's custody extension action in Kazmi.",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-090-multi_document_comparison-1-a1.jsonl",
+  "split": "test",
+  "system": "S5",
+  "type": "multi_document_comparison"
+}

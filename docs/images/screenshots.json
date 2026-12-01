@@ -1,0 +1,16 @@
+{
+  "capture": "Actual Gradio saved-dev replay UI; Playwright Chromium; localhost only",
+  "episodes": {
+    "demo_abstention.png": "dev:S4:seed-039-unanswerable-1",
+    "demo_answer.png": "dev:S4:seed-006-single_document_fact-1"
+  },
+  "files": {
+    "demo_abstention.png": "b808e83adc3950e2eac1c7c7ed32681245fed9f3c8b3de4a964b4bd951c3e3c8",
+    "demo_answer.png": "f72db2887dfaeed1d19cf82a094b7ee4cff05a35b135fe15eecf4ed68325eb0b"
+  },
+  "release_input_manifest_sha256": "d7568f6161de055c5def4b218ab8fb544a55f3fa97acbcd5c4de7ae65055ee7d",
+  "viewport": {
+    "height": 1200,
+    "width": 1440
+  }
+}

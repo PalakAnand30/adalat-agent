@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Anil Kumar Yadav bail orders Manno Lal Jaiswal", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-3c1bd8309cc83401#p5", "sc-3c1bd8309cc83401#p7", "sc-3c1bd8309cc83401#p6", "sc-3c1bd8309cc83401#p20"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-3c1bd8309cc83401", "end_para": 5, "start_para": 5}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-3c1bd8309cc83401#p5"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-3c1bd8309cc83401", "end_para": 6, "start_para": 6}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-3c1bd8309cc83401#p6"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-3c1bd8309cc83401", "end_para": 7, "start_para": 7}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-3c1bd8309cc83401#p7"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-3c1bd8309cc83401", "end_para": 20, "start_para": 20}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-3c1bd8309cc83401#p20"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "The Anil Kumar Yadav decision invoked in Manno Lal Jaiswal is ANIL KUMAR YADAV versus STATE (NCT) OF DELHI & ANR. (2017). The decision identifies the following evidentiary factors: (i) no other overt act had been attributed to Anil Kumar Yadav; (ii) based on CCTV footage, no specific role had been assigned to Anil Kumar Yadav; and (iii) Anil Kumar Yadav had been in custody for about sixteen months.", "citations": ["sc-3c1bd8309cc83401#p5", "sc-3c1bd8309cc83401#p6", "sc-3c1bd8309cc83401#p7", "sc-3c1bd8309cc83401#p20"]}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

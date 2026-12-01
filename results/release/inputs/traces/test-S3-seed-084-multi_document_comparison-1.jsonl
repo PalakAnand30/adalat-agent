@@ -1,0 +1,18 @@
+{"data": {"arguments": {"query": "Prakash Kadam High Court date and Pebam Ningol Mikoi Devi appeal disposition", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-55aae045194f8c90#p4", "sc-696225da33f870bb#p1", "sc-5cf32e5d9afa35d9#p6", "sc-8485e602efa0328d#p2"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-55aae045194f8c90", "end_para": 10, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-55aae045194f8c90#p1", "sc-55aae045194f8c90#p2", "sc-55aae045194f8c90#p3"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-696225da33f870bb", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-696225da33f870bb#p1", "sc-696225da33f870bb#p2", "sc-696225da33f870bb#p3"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-9b3b5c5c9b3b5c5c", "end_para": 10, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-5cf32e5d9afa35d9", "end_para": 10, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-5cf32e5d9afa35d9#p1", "sc-5cf32e5d9afa35d9#p2", "sc-5cf32e5d9afa35d9#p3"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-55aae045194f8c90", "end_para": 10, "start_para": 4}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-55aae045194f8c90#p4", "sc-55aae045194f8c90#p5", "sc-55aae045194f8c90#p6"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-9b3b5c5c9b3b5c5c", "end_para": 10, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-696225da33f870bb", "end_para": 10, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-696225da33f870bb#p1", "sc-696225da33f870bb#p2", "sc-696225da33f870bb#p3"]}, "kind": "tool_result", "sequence": 32}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 33}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 34}

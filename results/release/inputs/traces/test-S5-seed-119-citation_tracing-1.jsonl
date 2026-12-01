@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Urviben Sheth"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Urviben Sheth homemaker compensation gender bias"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-8373124616b8d2ef#p28", "sc-678a9e239171e10d#p70", "sc-678a9e239171e10d#p60"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-8373124616b8d2ef", "end_para": 28, "start_para": 28}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-8373124616b8d2ef#p28"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Urviben Chiraghai Sheth v. Vijaybhai Shambhubhai Joranputra & Ors., the Supreme Court cited Arun Kumar Agrawal & Anr. v. National Insurance Co. Ltd. & Ors. (2010 (9) SCC 218) to support assessing homemaker compensation without gender bias [sc-8373124616b8d2ef#p28]. That case established the principle that the work of homemakers and housewives should be properly assessed and that in making the assessment of compensation payable to them, they should not suffer from a gender bias [sc-8373124616b8d2ef#p28].", "citations": ["sc-8373124616b8d2ef#p28"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

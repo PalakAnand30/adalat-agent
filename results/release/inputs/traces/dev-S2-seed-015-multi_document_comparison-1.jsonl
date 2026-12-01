@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-083ecbe79f4abcad#p13", "sc-8891166bb84eb8d2#p19"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved evidence does not contain the specific judgments of Sarkar or Shah, nor does it detail the immediate procedural consequences regarding the accused's status and pending claims in those cases.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

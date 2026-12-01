@@ -1,0 +1,11 @@
+{"data": {"arguments": {"area": "Supreme Court of India", "k": 10, "query": "Bhagwan Singh cancellation of bail supervening circumstances", "year_from": 1950, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "State of Haryana v. Dharamraj"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-fc444ed68219e41d", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-fc444ed68219e41d#p1", "sc-fc444ed68219e41d#p2", "sc-fc444ed68219e41d#p3", "sc-fc444ed68219e41d#p4"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"area": "Supreme Court of India", "k": 10, "query": "Bhagwan Singh cancellation of bail supervening circumstances", "year_from": 1950, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-fc444ed68219e41d", "end_para": 15, "start_para": 5}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-fc444ed68219e41d#p5", "sc-fc444ed68219e41d#p6", "sc-fc444ed68219e41d#p7"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "No relevant paragraphs found in State of Haryana v. Dharamraj regarding the Bhagwan Singh decision on cancellation of bail and supervening circumstances.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

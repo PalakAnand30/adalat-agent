@@ -1,0 +1,8 @@
+{"data": {"arguments": {"query": "Subhash Popatlal Dave"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Rekha preventive detention evidentiary basis Subhash Popatlal Dave"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-84d00c6605a0cd67#p10", "sc-84d00c6605a0cd67#p11", "sc-2c85b2260c3cd58f#p38"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-84d00c6605a0cd67", "end_para": 11, "start_para": 11}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-84d00c6605a0cd67#p11"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 15}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Subhash Popatlal Dave v. Union of India, counsel (Mr. Adsure) cited Rekha's case for the proposition that when ordinary criminal law can deal with a situation, recourse to preventive detention law is illegal [sc-84d00c6605a0cd67#p11]. Rekha thus frames the evidentiary basis of preventive detention as a last resort: it cannot substitute for ordinary criminal investigation and prosecution, and detention orders violating this principle are unsustainable and challengeable even at the pre-execution stage [sc-84d00c6605a0cd67#p11].", "citations": ["sc-84d00c6605a0cd67#p11"]}, "name": "finish"}, "kind": "tool_call", "sequence": 18}

@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-678191f0ef6814b2#p7"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence pertains to Smt. Pebam Ningol Miko Devi v. State of Manipur, not TOFAN SINGH or the specific detention period in THE STATE OF MANIPUR referenced in the query. No evidence regarding witnesses procured in TOFAN SINGH is present in the retrieved text.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

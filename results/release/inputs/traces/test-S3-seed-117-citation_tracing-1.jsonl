@@ -1,0 +1,18 @@
+{"data": {"arguments": {"query": "Mukeshbhai Abhangi bail evidence analysis", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-48f1186184174e93#p32", "sc-cda004cce0cb73e0#p57", "sc-d4130913bae0c49d#p36"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-48f1186184174e93", "end_para": 32, "start_para": 32}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-48f1186184174e93#p32"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-48f1186184174e93", "end_para": 33, "start_para": 33}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-48f1186184174e93#p33"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-cda004cce0cb73e0", "end_para": 57, "start_para": 57}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-cda004cce0cb73e0#p57"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-cda004cce0cb73e0", "end_para": 54, "start_para": 54}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-cda004cce0cb73e0#p54"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-48f1186184174e93", "end_para": 33, "start_para": 33}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-48f1186184174e93#p33"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-cda004cce0cb73e0", "end_para": 57, "start_para": 57}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-cda004cce0cb73e0#p57"]}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-cda004cce0cb73e0", "end_para": 58, "start_para": 58}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-cda004cce0cb73e0#p58"]}, "kind": "tool_result", "sequence": 32}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 33}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 34}

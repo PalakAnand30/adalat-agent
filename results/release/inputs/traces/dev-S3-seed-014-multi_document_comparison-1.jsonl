@@ -1,0 +1,9 @@
+{"data": {"arguments": {"area": "Supreme Court of India", "query": "Kanchan Kumari vs. State of Bihar and Ankit Ashok Jalan vs. State of Maharashtra", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"area": "Supreme Court of India", "query": "Kanchan Kumari vs. State of Bihar and Ankit Ashok Jalan vs. State of Maharashtra", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"query": "Kanchan Kumari vs. State of Bihar"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"query": "Ankit Ashok Jalan vs. State of Maharashtra"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Neither Kanchan Kumari vs. State of Bihar nor Ankit Ashok Jalan vs. State of Maharashtra are in the corpus.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-10d81f1f9e357a4c#p39"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and does not contain evidence regarding events in 2025. The provided evidence concerns a different case (Ramesh Bhavan Rathod) and does not address Johnson v. Maithkuri.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

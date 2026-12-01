@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-fae7afc2947b639b#p24", "sc-709d09a3140e1a2a#p19", "sc-60beae515ca5869a#p18"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved corpus evidence does not contain the judgment in Mamta v. State (NCT of Delhi) or any specific evidentiary weaknesses cited by the High Court in that case.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

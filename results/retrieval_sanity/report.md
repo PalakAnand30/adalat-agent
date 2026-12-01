@@ -12,7 +12,7 @@ Intervals use 1,000 question-level percentile bootstrap resamples, confidence 95
 
 Dense retrieval scores a paragraph by its highest-scoring token window. Hybrid fusion combines the top 50 unique paragraphs from each retriever with reciprocal rank fusion. All retrievers search the same corpus without gold metadata filters.
 
-These are lexical-overlap-heavy plumbing checks. Their confidence intervals describe this small convenience sample; they do not establish performance on verified legal research questions. Other paragraphs may contain equally relevant quoted text, but this strict lookup metric credits only the sampled source ID. No prompts or retrieval settings were tuned on these results. The human-reviewed answer evaluation remains pending.
+These are lexical-overlap-heavy plumbing checks. Their confidence intervals describe this small convenience sample; they do not establish performance on verified legal research questions. Other paragraphs may contain equally relevant quoted text, but this strict lookup metric credits only the sampled source ID. No prompts or retrieval settings were tuned on these results. Answer-quality evaluation is reported separately in [the research report](../report.md).
 
 Run: `20261112T235119460827Z`. Query SHA-256: `a84121284c9820363015ab20f46e50a02b784cc41fd23a014ec959e6a9e63101`. Index generation: `60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c`. The run manifest records corpus/model identities, code, dependencies, timings, and ranking hashes.
 

@@ -1,0 +1,1 @@
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus contains judgments dated only from 2010 through 2024. It cannot establish whether a bail order was modified or reversed in 2025, as that falls outside the available date range.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 3}

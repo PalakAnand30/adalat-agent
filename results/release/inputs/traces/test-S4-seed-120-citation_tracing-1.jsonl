@@ -1,0 +1,18 @@
+{"data": {"arguments": {"query": "Bikramjit Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Hassan Ali Khan default bail statutory bail accused counsel"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-41c02947ec8dbf3c#p11", "sc-41c02947ec8dbf3c#p6", "sc-075b949c7daa7203#p26"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "\"Hassan Ali Khan\" default bail"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-0e0e421e12274c61#p63", "sc-dccec73ff117766f#p35", "sc-48f1186184174e93#p8"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-80f9abee5b8f35f4", "end_para": 46, "start_para": 44}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-80f9abee5b8f35f4#p44", "sc-80f9abee5b8f35f4#p45"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-80f9abee5b8f35f4", "end_para": 48, "start_para": 46}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-80f9abee5b8f35f4#p46", "sc-80f9abee5b8f35f4#p47"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"k": 10, "query": "\"Hassan Ali Khan\" Bikramjit Singh default bail statutory bail counsel"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-26d983744fb146b3#p14"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-80f9abee5b8f35f4", "end_para": 43, "start_para": 30}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-80f9abee5b8f35f4#p30"]}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-80f9abee5b8f35f4", "end_para": 33, "start_para": 30}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": []}, "kind": "tool_result", "sequence": 32}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 33}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 34}

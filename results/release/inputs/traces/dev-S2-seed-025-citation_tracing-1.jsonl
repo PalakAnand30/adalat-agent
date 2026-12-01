@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-9ebc230f5b01d1d1#p162", "sc-5c5ebdae0ee31194#p18", "sc-47a3ebe82ff7e201#p9"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Erudhaya Priya, the linked case relied upon to emphasize the principle of awarding adequate compensation for pain, suffering, and loss of normal life was Mahadeva Shetty.", "citations": ["sc-9ebc230f5b01d1d1#p162"]}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

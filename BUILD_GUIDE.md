@@ -1,0 +1,123 @@
+# Developer guide
+
+Start with the [README](README.md) for results, methodology, limitations and the
+saved-answer demo. This guide covers rebuilding local assets and running new
+experiments. Code was developed with AI-assisted coding using OpenAI Codex.
+
+## Environment
+
+Use Python 3.11 and uv:
+
+```sh
+uv sync --locked
+uv run --locked adalat-agent check-config
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest
+```
+
+The replay demo and publication reproduction need only the committed inputs.
+They require no API key, model download, raw corpus or retrieval index. A fresh
+machine needs package access to install the locked dependencies.
+
+## Saved-results reproduction
+
+```sh
+uv run --locked adalat-agent reproduce-publication
+uv run --locked adalat-agent reproduce-publication --check
+uv run --locked adalat-agent demo --replay
+```
+
+The first command recomputes metrics from prediction histories, judge decisions,
+cost events and frozen questions, then renders tables, figures and documentation.
+The second verifies deterministic text/table output without rerendering figures.
+See `results/release/inputs/manifest.json` for file hashes and dataset attribution.
+
+This reproduces the published arithmetic from saved decisions. It does not rerun
+inference or independently establish the validity of gold or judge labels.
+
+## Rebuild the research corpus and index
+
+The full corpus, PDFs, model weights and index are deliberately local-only.
+Selection rules are in `configs/data.yaml`; attribution is in `DATA_SOURCES.md`.
+The final source-object and selected-document manifests are retained in `results/`.
+
+```sh
+uv run --locked adalat-agent restore-sources
+uv run --locked adalat-agent build-corpus --offline
+uv run --locked adalat-agent verify-corpus --check-sources
+uv run --locked adalat-agent fetch-embedding-model
+uv run --locked adalat-agent build-index
+uv run --locked adalat-agent search "delay in trial and bail"
+```
+
+`restore-sources` downloads the exact checksummed source objects listed in the
+manifest. `build-corpus --offline` uses those local bytes and validates processing
+settings. Network access and local disk space are required for restoration and
+embedding-model download. Model/index provenance is checked by the retrieval code.
+Use a separate workspace or preserve existing assets before experimenting with
+alternative corpus selection or parsing settings.
+
+## Live research demo
+
+Copy `.env.example` to `.env`, configure `GROQ_API_KEY`, and install the Ollama
+model named in `configs/models.yaml` if using the local agent. Do not place keys
+in configuration YAML, commands or committed files.
+
+```sh
+uv run --locked adalat-agent model-status --env-file .env
+uv run --locked adalat-agent research "What does this corpus say about delay and bail?" --env-file .env
+uv run --locked adalat-agent demo --env-file .env
+```
+
+The live UI requires the rebuilt corpus/index and configured model backends.
+Individual research calls can incur API charges. `model-status` checks readiness
+without inference. The live UI serves on localhost and is a research prototype,
+not legal advice.
+
+## New evaluations
+
+The evaluated questions are released only after the recorded test run was
+finished. Development changes must use a dev split; freeze a new test protocol
+before drawing new conclusions. Do not tune prompts or gold labels against the
+published test answers.
+
+The CLI supports candidate drafting, review import, guarded evaluation, calibration
+and failure analysis. Use each command's `--help` to inspect its inputs and budgets:
+
+```sh
+uv run --locked adalat-agent evaluate --help
+uv run --locked adalat-agent phase6-score --help
+uv run --locked adalat-agent phase7-prepare --help
+```
+
+Full inference runs print admission bounds and require `--confirm`; spending is
+tracked in an append-only ledger with reservations. Preserve prior attempts,
+model identities, prompt versions, hashes and cost liabilities. A provider quota
+rejection is not evidence of a scientifically completed episode.
+
+Historical run-control records, private response caches and raw traces are not
+part of this public checkout. Commands that resume those historical workers or
+rejudge the historical run require the original private archive and matching
+scientific source snapshot. They are not needed to reproduce the current report.
+
+## Screenshots and release checks
+
+Optional browser tooling is separate from runtime dependencies:
+
+```sh
+uv sync --locked --group screenshots
+uv run --locked --group screenshots playwright install chromium
+uv run --locked adalat-agent demo --replay --port 7861
+```
+
+With that demo running, `uv run --locked --group screenshots python
+scripts/capture_demo.py` captures actual browser screenshots. Source episode IDs
+and image hashes are recorded in `docs/images/screenshots.json`.
+
+`uv run --locked python scripts/validate_release.py` creates a disposable candidate
+Git repository, clones it into a separate directory, installs a fresh locked
+virtual environment and verifies lint, tests and report reproduction. Its fixture
+commit never changes the working repository's HEAD/index. It writes the source
+archive and checksums under ignored `dist/`. Review the public file selection and
+secret scan before any actual GitHub push.

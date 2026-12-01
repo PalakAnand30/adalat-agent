@@ -1,0 +1,17 @@
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"query": "Pawan Kumar v. Harkishan Dass Mohan Lal"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 31}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 32}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Case not found in corpus within the specified date range (2010-2024)", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 35}

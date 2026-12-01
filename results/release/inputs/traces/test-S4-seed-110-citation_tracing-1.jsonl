@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Banka Sneha Sheela"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "personal liberty most precious right guaranteed under the Constitution"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-cad08539bac4accc#p20", "sc-1e96912e7a91730c#p21", "sc-cad08539bac4accc#p90", "sc-f621013e38c318ff#p5"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-f621013e38c318ff", "end_para": 5, "start_para": 5}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-f621013e38c318ff#p5"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Banka Sneha Sheela, the case cited to establish that personal liberty is the most precious right guaranteed under the Constitution is Yumman Ongbi Lembi Leima v. State of Manipur & Ors., (2012) 2 SCC 176 [sc-f621013e38c318ff#p5].", "citations": ["sc-f621013e38c318ff#p5"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

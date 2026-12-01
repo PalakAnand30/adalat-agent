@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-5cf32e5d9afa35d9#p6", "sc-bba0ce805e6b2c04#p10"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence does not contain the judgments for Subramanian v State of TN or Krishanakant Tamrakar v State of MP, making it impossible to compare their factual and procedural bases.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

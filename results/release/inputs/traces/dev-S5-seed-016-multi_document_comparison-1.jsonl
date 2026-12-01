@@ -1,0 +1,10 @@
+{"data": {"arguments": {"query": "Indoria"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Mhetre"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "end of anticipatory bail Indoria"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-f959ddce22cc171c#p14", "sc-cad08539bac4accc#p113", "sc-8cfc85b151310e21#p30", "sc-36d6eb29979c3591#p29"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-7d8450eb8386c76e", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-7d8450eb8386c76e#p1", "sc-7d8450eb8386c76e#p2", "sc-7d8450eb8386c76e#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 19}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus evidence does not establish the specific Indoria holding on the end of anticipatory bail or the Mhetre principle on surrendering after bail; the available snippets address different issues (jurisdiction and duration of anticipatory bail).", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 22}

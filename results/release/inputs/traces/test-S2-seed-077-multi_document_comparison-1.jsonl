@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-2383746205b6cb44#p32"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided evidence discusses the overruling of ADM Jabalpur in Puttaswamy but does not contain the specific holdings or reasoning from Jeetendra v. State of MP or Sarabjeet Singh Mokha v. DM Jabalpur required to compare their approaches to liberty.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

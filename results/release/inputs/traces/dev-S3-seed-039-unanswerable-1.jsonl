@@ -1,0 +1,5 @@
+{"data": {"arguments": {"k": 10, "query": "UAPA default bail 2025 Fakhrey Alam v. State of U.P.", "year_from": 2020, "year_to": 2025}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-26d983744fb146b3#p4", "sc-26d983744fb146b3#p15", "sc-26d983744fb146b3#p3"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-26d983744fb146b3", "end_para": 15, "start_para": 4}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-26d983744fb146b3#p4", "sc-26d983744fb146b3#p5", "sc-26d983744fb146b3#p6", "sc-26d983744fb146b3#p7"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "No evidence found on new guidelines for UAPA default bail in 2025", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

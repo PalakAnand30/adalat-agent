@@ -1,0 +1,1468 @@
+[
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "permanent disablement assessed at 89%"
+      ],
+      "primary_cause": "retrieval_miss",
+      "review_method": "ai",
+      "review_notes": "Found Shiv Kumar but never encountered the Pappu Deo Yadav paragraph quoting the 100% assessment; substituted a different quoted 89% passage. Possible judge inconsistency: the first point is marked uncovered although the answer expressly attributes the foetus-award challenge to the appellant.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": false,
+      "abstain_reason": null,
+      "answer": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards foetus, contending the claimants were entitled to Rs.40,000 each towards loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]. In Pappu Deo Yadav, the Court held that courts should not adopt a stereotypical or myopic approach but should view the matter taking into account the realities of life in assessing the extent of disabilities and compensation; the loss of an arm resulted in severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105].",
+      "cited_paragraphs": {
+        "sc-181e1faf2c0a4063#p6": "3.1 It is submitted that the High Court has also erred in awarding Rs.50,000/- towards foetus. It is submitted that the claimants sh all be entitled to a sum of Rs.40,000/- each towards loss of consortium or loss of love and affection. Therefore, it is prayed to allow the present appeal.",
+        "sc-9ebc230f5b01d1d1#p105": "47. In Pappu Deo Yadav v. Naresh Kumar and Others , AIR 2020 SCC 4424, it was held that courts should not adopt a stereotypical or myopic approach, but instead, view the matter taking into account the realities of life, both in the assessment of the extent of disabilities, and compensation under various heads. In this case, the loss of an arm, in the opinion of the court, resulted in severe income earning impairment upon the appellant. As a typist/data entry operator, full functioning of his hands was essential to his livelihood. The extent of hi s permanent disablement was assessed at 89%; however, the High Court halved it to 45% on an entirely wrong application of some ‘proportionate’ principle, which was illogical and is unsupportable in law. What is to be seen, as emphasized by decision after decision, is the impact of the injury upon the income generating capacity of the victim. The loss of a limb (a leg or arm) and its severity on that account is to be judged in relat ion to the profession, vocation or business of the victim; there cannot b e a blind arithmetic formula for ready application."
+      },
+      "gold_paragraphs": {
+        "sc-181e1faf2c0a4063#p6": "3.1 It is submitted that the High Court has also erred in awarding Rs.50,000/- towards foetus. It is submitted that the claimants sh all be entitled to a sum of Rs.40,000/- each towards loss of consortium or loss of love and affection. Therefore, it is prayed to allow the present appeal.",
+        "sc-b73c9390a6bb3171#p30": "5.9.  In the present case, it is an admitted position that it is not possible for the appellant to get employed as a driver, or  do any kind of manual labour, or engage in any agricul tural operations whatsoever, for his sustenance. In such circumstances, the High Court has rightly assessed the appellant’s functional disability at 100% insofar as his loss of earning capacity is concerned. The appellant is, therefore , awarded Rs 32,40,000 towards loss of earning capacity.”"
+      },
+      "gold_points": [
+        "In Shiv Kumar, a party submitted that the High Court erred in awarding Rs.50,000 towards the foetus; this is a submission, not the Court's finding.",
+        "Pappu Deo Yadav quotes an assessment accepting 100% functional disability for loss of earning capacity; the quoted passage should not be presented as a finding about Pappu Deo Yadav himself."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards foetus, contending the claimants were entitled to Rs.40,000 each towards loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]."
+        },
+        {
+          "factual": true,
+          "text": "In Pappu Deo Yadav, the Court held that courts should not adopt a stereotypical or myopic approach but should view the matter taking into account the realities of life in assessing the extent of disabilities and compensation; the loss of an arm resulted in severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105]."
+        }
+      ],
+      "judge_points": [
+        false,
+        false
+      ],
+      "judge_support": [
+        {
+          "evidence": [
+            {
+              "para_id": "sc-181e1faf2c0a4063#p6",
+              "quote": "3.1 It is submitted that the High Court has also erred in awarding Rs.50,000/- towards foetus. It is submitted that the claimants sh all be entitled to a sum of Rs.40,000/- each towards loss of consortium or loss of love and affection. Therefore, it is prayed to allow the present appeal."
+            }
+          ],
+          "supported": true
+        },
+        {
+          "evidence": [
+            {
+              "para_id": "sc-9ebc230f5b01d1d1#p105",
+              "quote": "47. In Pappu Deo Yadav v. Naresh Kumar and Others , AIR 2020 SCC 4424, it was held that courts should not adopt a stereotypical or myopic approach, but instead, view the matter taking into account the realities of life, both in the assessment of the extent of disabilities, and compensation under "
+            },
+            {
+              "para_id": "sc-9ebc230f5b01d1d1#p105",
+              "quote": "various heads. In this case, the loss of an arm, in the opinion of the court, resulted in severe income earning impairment upon the appellant. As a typist/data entry operator, full functioning of his hands was essential to his livelihood. The extent of hi s permanent disablement was assessed at "
+            },
+            {
+              "para_id": "sc-9ebc230f5b01d1d1#p105",
+              "quote": "89%; however, the High Court halved it to 45% on an entirely wrong application of some ‘proportionate’ principle, which was illogical and is unsupportable in law. What is to be seen, as emphasized by decision after decision, is the impact of the injury upon the income generating capacity of the "
+            }
+          ],
+          "supported": true
+        }
+      ],
+      "key": "dev:S4:seed-013-multi_document_comparison-1",
+      "question": "Contrast the submission challenging the High Court's foetus award in Shiv Kumar with the assessment of functional disability quoted in Pappu Deo Yadav.",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [
+          "sc-181e1faf2c0a4063#p6"
+        ],
+        "gold_citation_mismatch": true,
+        "incomplete_answer": true,
+        "missing_gold": [
+          "sc-b73c9390a6bb3171#p30"
+        ],
+        "read_gold": [
+          "sc-181e1faf2c0a4063#p6"
+        ],
+        "retrieved_gold": [
+          "sc-181e1faf2c0a4063#p6"
+        ],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": false
+      },
+      "split": "dev",
+      "system": "S4",
+      "trace_path": "results/evaluation/live/20261124T123404125067Z/traces/S4-seed-013-multi_document_comparison-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Shiv Kumar"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "query": "Pappu Deo Yadav"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 8,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "k": 8,
+            "query": "foetus award challenge High Court Shiv Kumar"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 12,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-181e1faf2c0a4063#p6",
+            "sc-a4517ff0c02f44be#p7",
+            "sc-a4517ff0c02f44be#p3",
+            "sc-09eab3c4026dd4db#p31"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-181e1faf2c0a4063",
+            "end_para": 8,
+            "start_para": 6
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 15
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 16,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-181e1faf2c0a4063#p6",
+            "sc-181e1faf2c0a4063#p7",
+            "sc-181e1faf2c0a4063#p8"
+          ]
+        },
+        {
+          "arguments": {
+            "k": 5,
+            "query": "Pappu Deo Yadav functional disability assessment"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 19
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 20,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-9ebc230f5b01d1d1#p105",
+            "sc-9ebc230f5b01d1d1#p173"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": false,
+            "abstain_reason": null,
+            "answer": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards foetus, contending the claimants were entitled to Rs.40,000 each towards loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]. In Pappu Deo Yadav, the Court held that courts should not adopt a stereotypical or myopic approach but should view the matter taking into account the realities of life in assessing the extent of disabilities and compensation; the loss of an arm resulted in severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105].",
+            "citations": [
+              "sc-181e1faf2c0a4063#p6",
+              "sc-9ebc230f5b01d1d1#p105"
+            ]
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 23
+        }
+      ],
+      "type": "multi_document_comparison"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "permanent disablement assessed at 89%"
+      ],
+      "primary_cause": "retrieval_miss",
+      "review_method": "ai",
+      "review_notes": "Missing Pappu Deo Yadav gold passage; uses another case quoting an 89% assessment rather than the requested quoted 100% finding. The frozen judge also marks the first point false despite the explicit appellant submission and amount in the answer; scores are not changed.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": false,
+      "abstain_reason": null,
+      "answer": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards the foetus, arguing the claimants were instead entitled to Rs.40,000 each for loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]. In contrast, Pappu Deo Yadav, as quoted in Sidram, held that courts must avoid a stereotypical or myopic approach and assess the extent of disabilities and compensation by considering the realities of life; there, the loss of an arm caused severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105].",
+      "cited_paragraphs": {
+        "sc-181e1faf2c0a4063#p6": "3.1 It is submitted that the High Court has also erred in awarding Rs.50,000/- towards foetus. It is submitted that the claimants sh all be entitled to a sum of Rs.40,000/- each towards loss of consortium or loss of love and affection. Therefore, it is prayed to allow the present appeal.",
+        "sc-9ebc230f5b01d1d1#p105": "47. In Pappu Deo Yadav v. Naresh Kumar and Others , AIR 2020 SCC 4424, it was held that courts should not adopt a stereotypical or myopic approach, but instead, view the matter taking into account the realities of life, both in the assessment of the extent of disabilities, and compensation under various heads. In this case, the loss of an arm, in the opinion of the court, resulted in severe income earning impairment upon the appellant. As a typist/data entry operator, full functioning of his hands was essential to his livelihood. The extent of hi s permanent disablement was assessed at 89%; however, the High Court halved it to 45% on an entirely wrong application of some ‘proportionate’ principle, which was illogical and is unsupportable in law. What is to be seen, as emphasized by decision after decision, is the impact of the injury upon the income generating capacity of the victim. The loss of a limb (a leg or arm) and its severity on that account is to be judged in relat ion to the profession, vocation or business of the victim; there cannot b e a blind arithmetic formula for ready application."
+      },
+      "gold_paragraphs": {
+        "sc-181e1faf2c0a4063#p6": "3.1 It is submitted that the High Court has also erred in awarding Rs.50,000/- towards foetus. It is submitted that the claimants sh all be entitled to a sum of Rs.40,000/- each towards loss of consortium or loss of love and affection. Therefore, it is prayed to allow the present appeal.",
+        "sc-b73c9390a6bb3171#p30": "5.9.  In the present case, it is an admitted position that it is not possible for the appellant to get employed as a driver, or  do any kind of manual labour, or engage in any agricul tural operations whatsoever, for his sustenance. In such circumstances, the High Court has rightly assessed the appellant’s functional disability at 100% insofar as his loss of earning capacity is concerned. The appellant is, therefore , awarded Rs 32,40,000 towards loss of earning capacity.”"
+      },
+      "gold_points": [
+        "In Shiv Kumar, a party submitted that the High Court erred in awarding Rs.50,000 towards the foetus; this is a submission, not the Court's finding.",
+        "Pappu Deo Yadav quotes an assessment accepting 100% functional disability for loss of earning capacity; the quoted passage should not be presented as a finding about Pappu Deo Yadav himself."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards the foetus, arguing the claimants were instead entitled to Rs.40,000 each for loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]."
+        },
+        {
+          "factual": true,
+          "text": "In contrast, Pappu Deo Yadav, as quoted in Sidram, held that courts must avoid a stereotypical or myopic approach and assess the extent of disabilities and compensation by considering the realities of life; there, the loss of an arm caused severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105]."
+        }
+      ],
+      "judge_points": [
+        false,
+        false
+      ],
+      "judge_support": [
+        {
+          "evidence": [
+            {
+              "para_id": "sc-181e1faf2c0a4063#p6",
+              "quote": "3.1 It is submitted that the High Court has also erred in awarding Rs.50,000/- towards foetus. It is submitted that the claimants sh all be entitled to a sum of Rs.40,000/- each towards loss of consortium or loss of love and affection. Therefore, it is prayed to allow the present appeal."
+            }
+          ],
+          "supported": true
+        },
+        {
+          "evidence": [
+            {
+              "para_id": "sc-9ebc230f5b01d1d1#p105",
+              "quote": "47. In Pappu Deo Yadav v. Naresh Kumar and Others , AIR 2020 SCC 4424, it was held that courts should not adopt a stereotypical or myopic approach, but instead, view the matter taking into account the realities of life, both in the assessment of the extent of disabilities, and compensation under "
+            },
+            {
+              "para_id": "sc-9ebc230f5b01d1d1#p105",
+              "quote": "various heads. In this case, the loss of an arm, in the opinion of the court, resulted in severe income earning impairment upon the appellant. As a typist/data entry operator, full functioning of his hands was essential to his livelihood. The extent of hi s permanent disablement was assessed at "
+            },
+            {
+              "para_id": "sc-9ebc230f5b01d1d1#p105",
+              "quote": "89%; however, the High Court halved it to 45% on an entirely wrong application of some ‘proportionate’ principle, which was illogical and is unsupportable in law. What is to be seen, as emphasized by decision after decision, is the impact of the injury upon the income generating capacity of the "
+            }
+          ],
+          "supported": true
+        }
+      ],
+      "key": "dev:S5:seed-013-multi_document_comparison-1",
+      "question": "Contrast the submission challenging the High Court's foetus award in Shiv Kumar with the assessment of functional disability quoted in Pappu Deo Yadav.",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [
+          "sc-181e1faf2c0a4063#p6"
+        ],
+        "gold_citation_mismatch": true,
+        "incomplete_answer": true,
+        "missing_gold": [
+          "sc-b73c9390a6bb3171#p30"
+        ],
+        "read_gold": [
+          "sc-181e1faf2c0a4063#p6"
+        ],
+        "retrieved_gold": [
+          "sc-181e1faf2c0a4063#p6"
+        ],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": false
+      },
+      "split": "dev",
+      "system": "S5",
+      "trace_path": "results/evaluation/live/20261124T123404125067Z/traces/S5-seed-013-multi_document_comparison-1-a9.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Shiv Kumar"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "query": "Pappu Deo Yadav"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 8,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "k": 8,
+            "query": "foetus award challenge High Court Shiv Kumar"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 12,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-181e1faf2c0a4063#p6",
+            "sc-a4517ff0c02f44be#p7",
+            "sc-a4517ff0c02f44be#p3",
+            "sc-09eab3c4026dd4db#p31"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-181e1faf2c0a4063",
+            "end_para": 8,
+            "start_para": 6
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 15
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 16,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-181e1faf2c0a4063#p6",
+            "sc-181e1faf2c0a4063#p7",
+            "sc-181e1faf2c0a4063#p8"
+          ]
+        },
+        {
+          "arguments": {
+            "k": 5,
+            "query": "Pappu Deo Yadav functional disability assessment"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 19
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 20,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-9ebc230f5b01d1d1#p105",
+            "sc-9ebc230f5b01d1d1#p173"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": false,
+            "abstain_reason": null,
+            "answer": "In Shiv Kumar, the appellant challenged the High Court's award of Rs.50,000 towards the foetus, arguing the claimants were instead entitled to Rs.40,000 each for loss of consortium or love and affection [sc-181e1faf2c0a4063#p6]. In contrast, Pappu Deo Yadav, as quoted in Sidram, held that courts must avoid a stereotypical or myopic approach and assess the extent of disabilities and compensation by considering the realities of life; there, the loss of an arm caused severe income-earning impairment for a typist/data entry operator, with permanent disablement assessed at 89% [sc-9ebc230f5b01d1d1#p105].",
+            "citations": [
+              "sc-181e1faf2c0a4063#p6",
+              "sc-9ebc230f5b01d1d1#p105"
+            ]
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 23
+        }
+      ],
+      "type": "multi_document_comparison"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5th May, 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under Sections "
+      ],
+      "primary_cause": "retrieval_miss",
+      "review_method": "ai",
+      "review_notes": "Strict gold paragraph for the February date was never encountered. Benchmark ambiguity: cited p2 describes the impugned May order as granting anticipatory bail, while gold p5 describes an earlier February grant in counsel submissions. The abbreviated question does not disambiguate the orders; no claim of a proven legal error.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": false,
+      "abstain_reason": null,
+      "answer": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5th May, 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 of the IPC [sc-00ede6f1b0ab7963#p2].",
+      "cited_paragraphs": {
+        "sc-00ede6f1b0ab7963#p2": "2. The appellants, who have been arraigned as accused in sessions case being S.C. No.90 of 20 I 5 arising out of Crime No.118 of 20 I 5, C registered at Raichur Rural Police Station for the offences punishable under Sections 143, 147, 148, 323, 302, 504, 114 read with Section 149 of the Indian Penal Code (IPC) after being taken into custody, in the course of investigation being aspirant for obtaining liberty, preferred an application under Section 439 of the Code of Criminal Procedure D (Cr.P.C.), that is, Criminal Misc. No. 457 of2015 in the court of Principal Sessions Judge at Raichur, which stood dismissed.",
+        "sc-6e834988794a57db#p2": "2. Leave granted. C 3. The complainant, aggrieved by the impugned order of the High Court dated 5th May, 2010, granting anticipatory bail to the respondent Nos.2 to 8 (accused Nos.1 to 7), has filed the above appeal."
+      },
+      "gold_paragraphs": {
+        "sc-00ede6f1b0ab7963#p2": "2. The appellants, who have been arraigned as accused in sessions case being S.C. No.90 of 20 I 5 arising out of Crime No.118 of 20 I 5, C registered at Raichur Rural Police Station for the offences punishable under Sections 143, 147, 148, 323, 302, 504, 114 read with Section 149 of the Indian Penal Code (IPC) after being taken into custody, in the course of investigation being aspirant for obtaining liberty, preferred an application under Section 439 of the Code of Criminal Procedure D (Cr.P.C.), that is, Criminal Misc. No. 457 of2015 in the court of Principal Sessions Judge at Raichur, which stood dismissed.",
+        "sc-6e834988794a57db#p5": "6. Learned counsel appearing for the respondents/ F accused submitted that from the day, namely, 26th February, 2010, when the High Court granted anticipatory bail to these persons, no untoward incident occurred and cooperated with Investigating Officer. He also brought to our notice the earlier order of the High Court dated 26th February, 2010, wherein it G is mentioned that there is serious land dispute between the parties and use of filthy language by cast name, is unacceptable. Relying on this order, the counsel for the accused submitted that no interterence is called for in the order passed by the High Court. H 7. As rightly pointed out by the learned counsel appearing for the appellant/complainant, in the order dated 28th A November, 2008, the learned Sessions Judge, Saran at Chapra, after taking note of all the materials, has concluded as under: \"Having considered the submissions urged at the bar, going through the impugned order and L.C.R. and finding B that the learned Magistrate after perusal of complaint petition, statement of complainant and of four witnesses examined during enquiry has come to the conclusion that against the accused persons offence u/s 147/148/149/ 323/448 of the 1.P.C. and u/s 3 of the S.C. and S.T. Act is made out which appears quite legal, proper and correct C one. At this stage the Magistrate is required only to see as to whether on the basis of the materials available on the record prlma facie case is made out or not? I have also perused the materials placed on the record and the Court is of the opinion that against the accused persons D prima facie case as found by the learned Magistrate is made out and the accused persons have rightly been summoned. In the result finding no merit in this Criminal Revision the same is hereby dismissed.\""
+      },
+      "gold_points": [
+        "Bachu Das v State of Bihar: High Court granted anticipatory bail on 26th February, 2010.",
+        "Virupakshappa Gouda v State of Karnataka: Accused charged under IPC Sections 143, 147, 148, 323, 302, 504, 114, 149."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5th May, 2010 [sc-6e834988794a57db#p2]."
+        },
+        {
+          "factual": true,
+          "text": "In Virupakshappa Gouda v State of Karnataka, the accused were charged under Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 of the IPC [sc-00ede6f1b0ab7963#p2]."
+        }
+      ],
+      "judge_points": [
+        false,
+        true
+      ],
+      "judge_support": [
+        {
+          "evidence": [
+            {
+              "para_id": "sc-6e834988794a57db#p2",
+              "quote": "2. Leave granted. C 3. The complainant, aggrieved by the impugned order of the High Court dated 5th May, 2010, granting anticipatory bail to the respondent Nos.2 to 8 (accused Nos.1 to 7), has filed the above appeal."
+            }
+          ],
+          "supported": true
+        },
+        {
+          "evidence": [
+            {
+              "para_id": "sc-00ede6f1b0ab7963#p2",
+              "quote": "2. The appellants, who have been arraigned as accused in sessions case being S.C. No.90 of 20 I 5 arising out of Crime No.118 of 20 I 5, C registered at Raichur Rural Police Station for the offences punishable under Sections 143, 147, 148, 323, 302, 504, 114 read with Section 149 of the Indian "
+            },
+            {
+              "para_id": "sc-00ede6f1b0ab7963#p2",
+              "quote": "Penal Code (IPC) after being taken into custody, in the course of investigation being aspirant for obtaining liberty, preferred an application under Section 439 of the Code of Criminal Procedure D (Cr.P.C.), that is, Criminal Misc. No. 457 of2015 in the court of Principal Sessions Judge at Raichur, "
+            }
+          ],
+          "supported": true
+        }
+      ],
+      "key": "test:S4:seed-098-multi_document_comparison-1",
+      "question": "Contrast the date of anticipatory bail in Bachu Das v State of Bihar with the specific IPC sections charged in Virupakshappa Gouda v State of Karnataka.",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [
+          "sc-00ede6f1b0ab7963#p2"
+        ],
+        "gold_citation_mismatch": true,
+        "incomplete_answer": true,
+        "missing_gold": [
+          "sc-6e834988794a57db#p5"
+        ],
+        "read_gold": [
+          "sc-00ede6f1b0ab7963#p2"
+        ],
+        "retrieved_gold": [],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": false
+      },
+      "split": "test",
+      "system": "S4",
+      "trace_path": "results/evaluation/live/20261126T171017929623Z/traces/S4-seed-098-multi_document_comparison-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Bachu Das v State of Bihar"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "query": "Virupakshappa Gouda v State of Karnataka"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 8,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "query": "Virupakshappa Gouda"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 12,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-6e834988794a57db",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 15
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 16,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-6e834988794a57db#p1",
+            "sc-6e834988794a57db#p2",
+            "sc-6e834988794a57db#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-00ede6f1b0ab7963",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 19
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 20,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-00ede6f1b0ab7963#p1",
+            "sc-00ede6f1b0ab7963#p2",
+            "sc-00ede6f1b0ab7963#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": false,
+            "abstain_reason": null,
+            "answer": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5th May, 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 of the IPC [sc-00ede6f1b0ab7963#p2].",
+            "citations": [
+              "sc-6e834988794a57db#p2",
+              "sc-00ede6f1b0ab7963#p2"
+            ]
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 23
+        }
+      ],
+      "type": "multi_document_comparison"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "In Puran Mal v. State of Haryana, the linked case cited regarding bail cancellation was X vs. State of Telangana and Anr. [(2018) 16 SCC 511] [sc-7434b6b8089af958#p11]. The principle established, as r"
+      ],
+      "primary_cause": "retrieval_miss",
+      "review_method": "ai",
+      "review_notes": "Followed the citation link and opened the linked case, but only its opening paragraphs, not gold p12 containing the cancellation principle. Possible judge issue: p11 explicitly names X v State of Telangana with the same reporter, yet the first factual claim is marked unsupported.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": false,
+      "abstain_reason": null,
+      "answer": "In Puran Mal v. State of Haryana, the linked case cited regarding bail cancellation was X vs. State of Telangana and Anr. [(2018) 16 SCC 511] [sc-7434b6b8089af958#p11]. The principle established, as referenced in the context of bail orders in serious offences, is that such orders must be supported by reasons [sc-7434b6b8089af958#p11].",
+      "cited_paragraphs": {
+        "sc-7434b6b8089af958#p11": "11. In the judgment of a Coordinate Bench in the ca se of Jaibunisha vs. Meharban & Anr. [(2022) SCC OnLine S C 58] and Criminal Appeal No.227 of 2022 (Sabir vs. Bhoora & Nadeem & Anr.) decided on 15th February, 2022 by this very Bench, the need of a bail order in serious offences to be supported by reason was emphasised. Same view was taken by a Coordinate Bench in the case of Brijmani Devi vs. Pappu Kumar & Anr. [(2021) SCC Online SC 12 80]. This question had been dealt with in the case of X vs. State of Telangana and Anr. [(2018) 16 SCC 511]."
+      },
+      "gold_paragraphs": {
+        "sc-7434b6b8089af958#p11": "11. In the judgment of a Coordinate Bench in the ca se of Jaibunisha vs. Meharban & Anr. [(2022) SCC OnLine S C 58] and Criminal Appeal No.227 of 2022 (Sabir vs. Bhoora & Nadeem & Anr.) decided on 15th February, 2022 by this very Bench, the need of a bail order in serious offences to be supported by reason was emphasised. Same view was taken by a Coordinate Bench in the case of Brijmani Devi vs. Pappu Kumar & Anr. [(2021) SCC Online SC 12 80]. This question had been dealt with in the case of X vs. State of Telangana and Anr. [(2018) 16 SCC 511].",
+        "sc-b33182ffc94144f2#p12": "12. In a consistent line of precedent this Court has emphasised the distinction between the rejection of bail in a non-bailable case at the initial stage and the cancellation of bail after it has been granted. In adverting to the distinction, a Bench of two learned Judges of this Court in Dolatram v State of Haryana 4 observed that: “Rejection of a bail in a non-bailable case at the initial stage and the cancellation of bail so granted, have to be considered and dealt with on different basis.  Very cogent and overwhelming circumstances are necessary for an order directing the cancellation of the bail, already granted.  Generally speaking, the grounds for cancellation of the bail, already granted, broadly (illustrative and not exhaustive) are: interference or attempt to interfere wit h the due course of administration of justice or evasion of attempt t o evade the due course of justice or abuse of the concession granted to the accused in any manner.  The satisfaction of the court , on the basis of material placed on the record of the possibility of the accused absconding is yet another reason justifying the cancellation of bail.  However, bail once granted should not be cancelled in a mechanical manner without considering whether any supervening circumstances have rendered it no longer conducive to a fair trial to allow the accused to retain his freedom by enjoy ing the concession of bail during the trial.” These principles have been reiterated by another two Judge Bench decision in Central Bureau of Investigation, Hyderabad  v Subramani Gopalakrishnan 5 and more recently in Dataram Singh  v State of Uttar Pradesh 6: “It is also relevant to note that there is differen ce between yardsticks for cancellation of bail and appeal against the or der granting bail. Very cogent and overwhelming circumstances are necessary for an order directing the cancellation of bail al ready granted. Generally speaking, the grounds for cancellation of bail are, interference or attempt to interfere with the due course  of administration of justice or evasion or attempt to evade t he due course of justice or abuse of the concessions granted to the accused in any manner. These are all only few illustrative materials. The 4  (1995) 1 SCC 349 5  (2011) 5 SCC 296 6  2018 (2) SCALE 285 satisfaction of the Court on the basis of the materials pl aced on record of the possibility of the accused absconding is anothe r reason justifying the cancellation of bail. In other words, bail once granted should not be cancelled in a mechanical manner without considering whether any supervening circumstances have rendered it no longer conducive to a fair trial to allow the accused to retain his freedom by enjoying the concession of bail during the trial.”"
+      },
+      "gold_points": [
+        "Puran Mal relied on X vs. State of Telangana",
+        "Bail should not be cancelled mechanically without supervening circumstances"
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "In Puran Mal v. State of Haryana, the linked case cited regarding bail cancellation was X vs. State of Telangana and Anr. [(2018) 16 SCC 511] [sc-7434b6b8089af958#p11]."
+        },
+        {
+          "factual": true,
+          "text": "The principle established, as referenced in the context of bail orders in serious offences, is that such orders must be supported by reasons [sc-7434b6b8089af958#p11]."
+        }
+      ],
+      "judge_points": [
+        true,
+        false
+      ],
+      "judge_support": [
+        {
+          "evidence": [],
+          "supported": false
+        },
+        {
+          "evidence": [
+            {
+              "para_id": "sc-7434b6b8089af958#p11",
+              "quote": "11. In the judgment of a Coordinate Bench in the ca se of Jaibunisha vs. Meharban & Anr. [(2022) SCC OnLine S C 58] and Criminal Appeal No.227 of 2022 (Sabir vs. Bhoora & Nadeem & Anr.) decided on 15th February, 2022 by this very Bench, the need of a bail order in serious offences to be supported "
+            },
+            {
+              "para_id": "sc-7434b6b8089af958#p11",
+              "quote": "by reason was emphasised. Same view was taken by a Coordinate Bench in the case of Brijmani Devi vs. Pappu Kumar & Anr. [(2021) SCC Online SC 12 80]. This question had been dealt with in the case of X vs. State of Telangana and Anr. [(2018) 16 SCC 511]."
+            }
+          ],
+          "supported": true
+        }
+      ],
+      "key": "test:S4:seed-101-citation_tracing-1",
+      "question": "In Puran Mal v. State of Haryana, which linked case was cited regarding bail cancellation, and what principle did it establish?",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [
+          "sc-7434b6b8089af958#p11"
+        ],
+        "gold_citation_mismatch": true,
+        "incomplete_answer": true,
+        "missing_gold": [
+          "sc-b33182ffc94144f2#p12"
+        ],
+        "read_gold": [
+          "sc-7434b6b8089af958#p11"
+        ],
+        "retrieved_gold": [],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": true
+      },
+      "split": "test",
+      "system": "S4",
+      "trace_path": "results/evaluation/live/20261126T171017929623Z/traces/S4-seed-101-citation_tracing-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Puran Mal v. State of Haryana"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "direction": "cites",
+            "doc_id": "sc-7434b6b8089af958"
+          },
+          "kind": "tool_call",
+          "name": "get_citations",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "get_citations",
+          "sequence": 8,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-7434b6b8089af958",
+            "end_para": 11,
+            "start_para": 11
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 12,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-7434b6b8089af958#p11"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-b33182ffc94144f2",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 15
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 16,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-b33182ffc94144f2#p1",
+            "sc-b33182ffc94144f2#p2",
+            "sc-b33182ffc94144f2#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": false,
+            "abstain_reason": null,
+            "answer": "In Puran Mal v. State of Haryana, the linked case cited regarding bail cancellation was X vs. State of Telangana and Anr. [(2018) 16 SCC 511] [sc-7434b6b8089af958#p11]. The principle established, as referenced in the context of bail orders in serious offences, is that such orders must be supported by reasons [sc-7434b6b8089af958#p11].",
+            "citations": [
+              "sc-7434b6b8089af958#p11"
+            ]
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 19
+        }
+      ],
+      "type": "citation_tracing"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the facts and the "
+      ],
+      "primary_cause": "unsupported_claim",
+      "review_method": "ai",
+      "review_notes": "Correctly abstains, but answer text makes uncited factual claims about the read excerpt and the absence of the amount everywhere in the corpus. Limited or truncated reading cannot establish that corpus-wide conclusion. Additional judge concern: both gold points are marked covered although neither the answer nor the reason mentions the second point's surety discussion or cancellation of bail bonds.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": true,
+      "abstain_reason": "The judgment text available in the corpus is truncated before the bond amount is stated, and no other source in the corpus provides the specific surety bond value for this case.",
+      "answer": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the facts and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure.",
+      "cited_paragraphs": {},
+      "gold_paragraphs": {},
+      "gold_points": [
+        "A numerical surety-bond amount for Ash Mohammad v. Shiv Raj Singh cannot be established from the reviewed corpus.",
+        "The judgment discusses the concept of surety and ultimately cancels the bail bonds, but those passages do not state their monetary value."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh."
+        },
+        {
+          "factual": true,
+          "text": "The available excerpt of the judgment (paragraphs 1–4) describes the facts and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure."
+        }
+      ],
+      "judge_points": [
+        true,
+        true
+      ],
+      "judge_support": [
+        {
+          "evidence": [],
+          "supported": false
+        },
+        {
+          "evidence": [],
+          "supported": false
+        }
+      ],
+      "key": "test:S4:seed-150-unanswerable-1",
+      "question": "What was the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh?",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [],
+        "gold_citation_mismatch": false,
+        "incomplete_answer": false,
+        "missing_gold": [],
+        "read_gold": [],
+        "retrieved_gold": [],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": true
+      },
+      "split": "test",
+      "system": "S4",
+      "trace_path": "results/evaluation/live/20261126T171017929623Z/traces/S4-seed-150-unanswerable-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Ash Mohammad v. Shiv Raj Singh"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "k": 8,
+            "query": "surety bond amount Ash Mohammad Shiv Raj Singh"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 8,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-f241fe1c61c6a4c7#p10",
+            "sc-b0539442700c1e77#p8",
+            "sc-b0539442700c1e77#p3",
+            "sc-cfded1e020ca7f5c#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-f2b88e92cd7261a1",
+            "end_para": 15,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 12,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-f2b88e92cd7261a1#p1",
+            "sc-f2b88e92cd7261a1#p2",
+            "sc-f2b88e92cd7261a1#p3",
+            "sc-f2b88e92cd7261a1#p4"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": true,
+            "abstain_reason": "The judgment text available in the corpus is truncated before the bond amount is stated, and no other source in the corpus provides the specific surety bond value for this case.",
+            "answer": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the facts and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure.",
+            "citations": []
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 15
+        }
+      ],
+      "type": "unanswerable"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5 May 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under IPC Sections"
+      ],
+      "primary_cause": "retrieval_miss",
+      "review_method": "ai",
+      "review_notes": "Did not encounter the February-date gold paragraph. The May date is explicitly supported by cited p2 describing a different impugned order; gold p5 refers to an earlier February order in submissions. Flag potential benchmark ambiguity rather than treating the supported May date as necessarily fabricated.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": false,
+      "abstain_reason": null,
+      "answer": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5 May 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under IPC Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 [sc-00ede6f1b0ab7963#p2].",
+      "cited_paragraphs": {
+        "sc-00ede6f1b0ab7963#p2": "2. The appellants, who have been arraigned as accused in sessions case being S.C. No.90 of 20 I 5 arising out of Crime No.118 of 20 I 5, C registered at Raichur Rural Police Station for the offences punishable under Sections 143, 147, 148, 323, 302, 504, 114 read with Section 149 of the Indian Penal Code (IPC) after being taken into custody, in the course of investigation being aspirant for obtaining liberty, preferred an application under Section 439 of the Code of Criminal Procedure D (Cr.P.C.), that is, Criminal Misc. No. 457 of2015 in the court of Principal Sessions Judge at Raichur, which stood dismissed.",
+        "sc-6e834988794a57db#p2": "2. Leave granted. C 3. The complainant, aggrieved by the impugned order of the High Court dated 5th May, 2010, granting anticipatory bail to the respondent Nos.2 to 8 (accused Nos.1 to 7), has filed the above appeal."
+      },
+      "gold_paragraphs": {
+        "sc-00ede6f1b0ab7963#p2": "2. The appellants, who have been arraigned as accused in sessions case being S.C. No.90 of 20 I 5 arising out of Crime No.118 of 20 I 5, C registered at Raichur Rural Police Station for the offences punishable under Sections 143, 147, 148, 323, 302, 504, 114 read with Section 149 of the Indian Penal Code (IPC) after being taken into custody, in the course of investigation being aspirant for obtaining liberty, preferred an application under Section 439 of the Code of Criminal Procedure D (Cr.P.C.), that is, Criminal Misc. No. 457 of2015 in the court of Principal Sessions Judge at Raichur, which stood dismissed.",
+        "sc-6e834988794a57db#p5": "6. Learned counsel appearing for the respondents/ F accused submitted that from the day, namely, 26th February, 2010, when the High Court granted anticipatory bail to these persons, no untoward incident occurred and cooperated with Investigating Officer. He also brought to our notice the earlier order of the High Court dated 26th February, 2010, wherein it G is mentioned that there is serious land dispute between the parties and use of filthy language by cast name, is unacceptable. Relying on this order, the counsel for the accused submitted that no interterence is called for in the order passed by the High Court. H 7. As rightly pointed out by the learned counsel appearing for the appellant/complainant, in the order dated 28th A November, 2008, the learned Sessions Judge, Saran at Chapra, after taking note of all the materials, has concluded as under: \"Having considered the submissions urged at the bar, going through the impugned order and L.C.R. and finding B that the learned Magistrate after perusal of complaint petition, statement of complainant and of four witnesses examined during enquiry has come to the conclusion that against the accused persons offence u/s 147/148/149/ 323/448 of the 1.P.C. and u/s 3 of the S.C. and S.T. Act is made out which appears quite legal, proper and correct C one. At this stage the Magistrate is required only to see as to whether on the basis of the materials available on the record prlma facie case is made out or not? I have also perused the materials placed on the record and the Court is of the opinion that against the accused persons D prima facie case as found by the learned Magistrate is made out and the accused persons have rightly been summoned. In the result finding no merit in this Criminal Revision the same is hereby dismissed.\""
+      },
+      "gold_points": [
+        "Bachu Das v State of Bihar: High Court granted anticipatory bail on 26th February, 2010.",
+        "Virupakshappa Gouda v State of Karnataka: Accused charged under IPC Sections 143, 147, 148, 323, 302, 504, 114, 149."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5 May 2010 [sc-6e834988794a57db#p2]."
+        },
+        {
+          "factual": true,
+          "text": "In Virupakshappa Gouda v State of Karnataka, the accused were charged under IPC Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 [sc-00ede6f1b0ab7963#p2]."
+        }
+      ],
+      "judge_points": [
+        false,
+        true
+      ],
+      "judge_support": [
+        {
+          "evidence": [
+            {
+              "para_id": "sc-6e834988794a57db#p2",
+              "quote": "2. Leave granted. C 3. The complainant, aggrieved by the impugned order of the High Court dated 5th May, 2010, granting anticipatory bail to the respondent Nos.2 to 8 (accused Nos.1 to 7), has filed the above appeal."
+            }
+          ],
+          "supported": true
+        },
+        {
+          "evidence": [
+            {
+              "para_id": "sc-00ede6f1b0ab7963#p2",
+              "quote": "2. The appellants, who have been arraigned as accused in sessions case being S.C. No.90 of 20 I 5 arising out of Crime No.118 of 20 I 5, C registered at Raichur Rural Police Station for the offences punishable under Sections 143, 147, 148, 323, 302, 504, 114 read with Section 149 of the Indian "
+            }
+          ],
+          "supported": true
+        }
+      ],
+      "key": "test:S5:seed-098-multi_document_comparison-1",
+      "question": "Contrast the date of anticipatory bail in Bachu Das v State of Bihar with the specific IPC sections charged in Virupakshappa Gouda v State of Karnataka.",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [
+          "sc-00ede6f1b0ab7963#p2"
+        ],
+        "gold_citation_mismatch": true,
+        "incomplete_answer": true,
+        "missing_gold": [
+          "sc-6e834988794a57db#p5"
+        ],
+        "read_gold": [
+          "sc-00ede6f1b0ab7963#p2"
+        ],
+        "retrieved_gold": [],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": false
+      },
+      "split": "test",
+      "system": "S5",
+      "trace_path": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-098-multi_document_comparison-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Bachu Das v State of Bihar"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "query": "Virupakshappa Gouda v State of Karnataka"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 8,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "query": "Virupakshappa Gouda"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 12,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-6e834988794a57db",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 15
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 16,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-6e834988794a57db#p1",
+            "sc-6e834988794a57db#p2",
+            "sc-6e834988794a57db#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-00ede6f1b0ab7963",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 19
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 20,
+          "truncated": false,
+          "visible_para_ids": [
+            "sc-00ede6f1b0ab7963#p1",
+            "sc-00ede6f1b0ab7963#p2",
+            "sc-00ede6f1b0ab7963#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": false,
+            "abstain_reason": null,
+            "answer": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5 May 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under IPC Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 [sc-00ede6f1b0ab7963#p2].",
+            "citations": [
+              "sc-6e834988794a57db#p2",
+              "sc-00ede6f1b0ab7963#p2"
+            ]
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 23
+        }
+      ],
+      "type": "multi_document_comparison"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "charge sheet was filed within the statutory period",
+        "the charge sheet was not f iled"
+      ],
+      "primary_cause": "unsupported_claim",
+      "review_method": "ai",
+      "review_notes": "The assertion that the charge sheet was filed within the statutory period conflicts with cited p5, which says it was not filed within 90 days. The finality argument is also omitted. The frozen judge marks the contradictory claim supported; flag that inconsistency without revising the score.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": false,
+      "abstain_reason": null,
+      "answer": "In Baba Tek Singh v. Union of India, the petitioner alleged that respondents, holding important government positions and political influence, had him taken into illegal custody on completely false charges on a number of occasions [sc-0b3d0eeec8bccfb9#p1]. In CBI v. Vikas Mishra, the CBI challenged the High Court's order directing release on statutory/default bail under Section 167(2) Cr.P.C., arguing that the charge sheet was filed within the statutory period and that the High Court's order was erroneous [sc-174fe022e8331d81#p1, sc-174fe022e8331d81#p5].",
+      "cited_paragraphs": {
+        "sc-0b3d0eeec8bccfb9#p1": "1. In this petition filed under Article 32 of the Constitution, the petitioner states that he apprehends threat to his life, personal liberty and property at the hands of the respondents. A It is alleged that the respondents want to remove him from his positions as Mohatmim of Gurudwara Gurusar Sahib, Patshahi B Nauvin, Dhanaula, District Barnala (Punjab) and the President of the Baba Gandha Singh Trust (Registered) and to take over the control of the trust and its properties, including three schools at Barnala being run by the Trust. It is further alleged that the respondents hold very important positions in the Government C and wield great political influence. At their behest, the petitioner is being constantly hounded by the police and he has been taken in illegal custody on completely false charges on a number of occasions. The petitioner apprehends that he may even be eliminated at the instance of the respondents. D",
+        "sc-174fe022e8331d81#p1": "1. Feeling aggrieved and dissatisfied with the impugned judgment and order dated 30.09.2022 passed by the High Court of Calcutta in Criminal Miscellaneous Application No. 1638/2022, by which the Division Bench of the High Court has directed to release the respondent – accused on statutory/default bail under Section 167(2) of the Code of Cri minal Procedure (Cr.P.C.), the Central Bureau of Investigation  (CBI) has preferred the present appeal.",
+        "sc-174fe022e8331d81#p5": "2.3 Against the judgment and order passed by the learned Special Judge rejecting the application submitted by the accused – Vikas Mishra for statutory/default bail under Section 167(2) Cr.P.C., the respondent-accused preferred the present application before the High Court. By the impugned judgment and order, the High Court has allowed the said application and has directed to release the respondent on statutory/default bail under Section 167(2) Cr.P .C. as even within 90 days from the date of re-arrest, i.e., from 11.12.2021, the charge sheet was not f iled and which came to be filed only on 19.07.2022. Against the imp ugned judgment and order passed by the High Court directing to release  the respondent-accused Vikas Mishra on statutory/default bail, the CBI has preferred the present appeal."
+      },
+      "gold_paragraphs": {
+        "sc-0b3d0eeec8bccfb9#p1": "1. In this petition filed under Article 32 of the Constitution, the petitioner states that he apprehends threat to his life, personal liberty and property at the hands of the respondents. A It is alleged that the respondents want to remove him from his positions as Mohatmim of Gurudwara Gurusar Sahib, Patshahi B Nauvin, Dhanaula, District Barnala (Punjab) and the President of the Baba Gandha Singh Trust (Registered) and to take over the control of the trust and its properties, including three schools at Barnala being run by the Trust. It is further alleged that the respondents hold very important positions in the Government C and wield great political influence. At their behest, the petitioner is being constantly hounded by the police and he has been taken in illegal custody on completely false charges on a number of occasions. The petitioner apprehends that he may even be eliminated at the instance of the respondents. D",
+        "sc-174fe022e8331d81#p8": "4.1 It is submitted that as such the order granting seven d ays police custody remand attained finality and therefore the CBI should be given the police custody remand of the accused for the remainder period of seven days."
+      },
+      "gold_points": [
+        "Baba Tek Singh alleged illegal custody on false charges.",
+        "CBI v Vikas Mishra argued the custody remand order attained finality."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "In Baba Tek Singh v. Union of India, the petitioner alleged that respondents, holding important government positions and political influence, had him taken into illegal custody on completely false charges on a number of occasions [sc-0b3d0eeec8bccfb9#p1]."
+        },
+        {
+          "factual": true,
+          "text": "In CBI v. Vikas Mishra, the CBI challenged the High Court's order directing release on statutory/default bail under Section 167(2) Cr.P.C., arguing that the charge sheet was filed within the statutory period and that the High Court's order was erroneous [sc-174fe022e8331d81#p1, sc-174fe022e8331d81#p5]."
+        }
+      ],
+      "judge_points": [
+        true,
+        false
+      ],
+      "judge_support": [
+        {
+          "evidence": [
+            {
+              "para_id": "sc-0b3d0eeec8bccfb9#p1",
+              "quote": "important positions in the Government C and wield great political influence. At their behest, the petitioner is being constantly hounded by the police and he has been taken in illegal custody on completely false charges on a number of occasions. The petitioner apprehends that he may even be "
+            }
+          ],
+          "supported": true
+        },
+        {
+          "evidence": [
+            {
+              "para_id": "sc-174fe022e8331d81#p1",
+              "quote": "1. Feeling aggrieved and dissatisfied with the impugned judgment and order dated 30.09.2022 passed by the High Court of Calcutta in Criminal Miscellaneous Application No. 1638/2022, by which the Division Bench of the High Court has directed to release the respondent – accused on statutory/default "
+            },
+            {
+              "para_id": "sc-174fe022e8331d81#p1",
+              "quote": "bail under Section 167(2) of the Code of Cri minal Procedure (Cr.P.C.), the Central Bureau of Investigation  (CBI) has preferred the present appeal."
+            },
+            {
+              "para_id": "sc-174fe022e8331d81#p5",
+              "quote": "and order, the High Court has allowed the said application and has directed to release the respondent on statutory/default bail under Section 167(2) Cr.P .C. as even within 90 days from the date of re-arrest, i.e., from 11.12.2021, the charge sheet was not f iled and which came to be filed only on "
+            },
+            {
+              "para_id": "sc-174fe022e8331d81#p5",
+              "quote": "19.07.2022. Against the imp ugned judgment and order passed by the High Court directing to release  the respondent-accused Vikas Mishra on statutory/default bail, the CBI has preferred the present appeal."
+            }
+          ],
+          "supported": true
+        }
+      ],
+      "key": "test:S5:seed-100-multi_document_comparison-1",
+      "question": "What custody-related allegation was made in Baba Tek Singh, and what finality argument was raised in CBI v Vikas Mishra?",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [
+          "sc-0b3d0eeec8bccfb9#p1"
+        ],
+        "gold_citation_mismatch": true,
+        "incomplete_answer": true,
+        "missing_gold": [
+          "sc-174fe022e8331d81#p8"
+        ],
+        "read_gold": [
+          "sc-0b3d0eeec8bccfb9#p1"
+        ],
+        "retrieved_gold": [
+          "sc-0b3d0eeec8bccfb9#p1"
+        ],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": false
+      },
+      "split": "test",
+      "system": "S5",
+      "trace_path": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-100-multi_document_comparison-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Baba Tek Singh"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "k": 8,
+            "query": "Baba Tek Singh custody allegation"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 8,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-0b3d0eeec8bccfb9#p1",
+            "sc-20ad1ac43b26c255#p16",
+            "sc-20ad1ac43b26c255#p23"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-0b3d0eeec8bccfb9",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 12,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-0b3d0eeec8bccfb9#p1",
+            "sc-0b3d0eeec8bccfb9#p2",
+            "sc-0b3d0eeec8bccfb9#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "query": "CBI v Vikas Mishra"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 15
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 16,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "k": 8,
+            "query": "Vikas Mishra finality CBI"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 19
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 20,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-174fe022e8331d81#p2",
+            "sc-174fe022e8331d81#p5",
+            "sc-dccec73ff117766f#p50"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-174fe022e8331d81",
+            "end_para": 3,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 23
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 24,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-174fe022e8331d81#p1",
+            "sc-174fe022e8331d81#p2"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": false,
+            "abstain_reason": null,
+            "answer": "In Baba Tek Singh v. Union of India, the petitioner alleged that respondents, holding important government positions and political influence, had him taken into illegal custody on completely false charges on a number of occasions [sc-0b3d0eeec8bccfb9#p1]. In CBI v. Vikas Mishra, the CBI challenged the High Court's order directing release on statutory/default bail under Section 167(2) Cr.P.C., arguing that the charge sheet was filed within the statutory period and that the High Court's order was erroneous [sc-174fe022e8331d81#p1, sc-174fe022e8331d81#p5].",
+            "citations": [
+              "sc-0b3d0eeec8bccfb9#p1",
+              "sc-174fe022e8331d81#p1",
+              "sc-174fe022e8331d81#p5"
+            ]
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 27
+        }
+      ],
+      "type": "multi_document_comparison"
+    }
+  },
+  {
+    "adjudication": {
+      "benchmark_or_judge_issue": true,
+      "evidence_quotes": [
+        "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FI"
+      ],
+      "primary_cause": "unsupported_claim",
+      "review_method": "ai",
+      "review_notes": "Correct abstention does not ground factual statements about truncation and absence across all other paragraphs. The final answer supplies no paragraph citations; primary failure is unsupported justification. Additional judge concern: both gold points are marked covered although neither the answer nor the reason mentions the second point's surety discussion or cancellation of bail bonds.",
+      "reviewer": "Codex assistant (model revision unavailable)"
+    },
+    "context": {
+      "abstain": true,
+      "abstain_reason": "The judgment text available in the corpus is truncated before the bond amount is stated, and no other source in the corpus provides the specific surety bond value for this case.",
+      "answer": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FIR, and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure.",
+      "cited_paragraphs": {},
+      "gold_paragraphs": {},
+      "gold_points": [
+        "A numerical surety-bond amount for Ash Mohammad v. Shiv Raj Singh cannot be established from the reviewed corpus.",
+        "The judgment discusses the concept of surety and ultimately cancels the bail bonds, but those passages do not state their monetary value."
+      ],
+      "judge_claims": [
+        {
+          "factual": true,
+          "text": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh."
+        },
+        {
+          "factual": true,
+          "text": "The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FIR, and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure."
+        }
+      ],
+      "judge_points": [
+        true,
+        true
+      ],
+      "judge_support": [
+        {
+          "evidence": [],
+          "supported": false
+        },
+        {
+          "evidence": [],
+          "supported": false
+        }
+      ],
+      "key": "test:S5:seed-150-unanswerable-1",
+      "question": "What was the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh?",
+      "signals": {
+        "abstention_mismatch": false,
+        "encountered_gold": [],
+        "gold_citation_mismatch": false,
+        "incomplete_answer": false,
+        "missing_gold": [],
+        "read_gold": [],
+        "retrieved_gold": [],
+        "retrieved_not_read": [],
+        "terminal_failure": false,
+        "unfaithful_answer": true
+      },
+      "split": "test",
+      "system": "S5",
+      "trace_path": "results/evaluation/live/20261126T171017929623Z/traces/S5-seed-150-unanswerable-1-a1.jsonl",
+      "trace_steps": [
+        {
+          "arguments": {
+            "query": "Ash Mohammad v. Shiv Raj Singh"
+          },
+          "kind": "tool_call",
+          "name": "lookup_case",
+          "sequence": 3
+        },
+        {
+          "kind": "tool_result",
+          "name": "lookup_case",
+          "sequence": 4,
+          "truncated": false,
+          "visible_para_ids": []
+        },
+        {
+          "arguments": {
+            "k": 8,
+            "query": "surety bond amount Ash Mohammad Shiv Raj Singh"
+          },
+          "kind": "tool_call",
+          "name": "search_judgments",
+          "sequence": 7
+        },
+        {
+          "kind": "tool_result",
+          "name": "search_judgments",
+          "sequence": 8,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-f241fe1c61c6a4c7#p10",
+            "sc-b0539442700c1e77#p8",
+            "sc-b0539442700c1e77#p3",
+            "sc-cfded1e020ca7f5c#p3"
+          ]
+        },
+        {
+          "arguments": {
+            "doc_id": "sc-f2b88e92cd7261a1",
+            "end_para": 15,
+            "start_para": 1
+          },
+          "kind": "tool_call",
+          "name": "read_document",
+          "sequence": 11
+        },
+        {
+          "kind": "tool_result",
+          "name": "read_document",
+          "sequence": 12,
+          "truncated": true,
+          "visible_para_ids": [
+            "sc-f2b88e92cd7261a1#p1",
+            "sc-f2b88e92cd7261a1#p2",
+            "sc-f2b88e92cd7261a1#p3",
+            "sc-f2b88e92cd7261a1#p4"
+          ]
+        },
+        {
+          "arguments": {
+            "abstain": true,
+            "abstain_reason": "The judgment text available in the corpus is truncated before the bond amount is stated, and no other source in the corpus provides the specific surety bond value for this case.",
+            "answer": "The corpus evidence does not state the specific monetary value of the surety bond in Ash Mohammad v. Shiv Raj Singh. The available excerpt of the judgment (paragraphs 1–4) describes the appeal, the FIR, and the bail application but is truncated before any bond amount is recorded, and no other paragraph in the corpus supplies that figure.",
+            "citations": []
+          },
+          "kind": "tool_call",
+          "name": "finish",
+          "sequence": 15
+        }
+      ],
+      "type": "unanswerable"
+    }
+  }
+]

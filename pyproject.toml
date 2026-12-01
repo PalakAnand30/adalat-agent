@@ -13,7 +13,9 @@ dependencies = [
     "fonttools>=4.60,<5",
     "gradio>=6,<7",
     "httpx>=0.28,<1",
+    "matplotlib>=3.10,<4",
     "numpy>=2,<3",
+    "pandas>=2.2,<4",
     "pyarrow>=19,<24",
     "pydantic>=2.10,<3",
     "pypdf>=7,<8",
@@ -31,6 +33,9 @@ adalat-agent = "adalat_agent.cli:main"
 dev = [
     "pytest>=8.3,<10",
     "ruff>=0.11,<1",
+]
+screenshots = [
+    "playwright>=1.50,<2",
 ]
 
 [tool.hatch.build.targets.wheel]

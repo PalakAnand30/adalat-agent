@@ -1,0 +1,128 @@
+{
+  "correctness": 1.0,
+  "faithfulness": 0.5,
+  "final_answer": {
+    "abstain": false,
+    "abstain_reason": null,
+    "answer": "In Sarabjeet Singh Mokha, the appellant's submissions cited the 2010 decision Smt. Pebam Ningol Miko Devi v. State of Manipur & Ors. [sc-678191f0ef6814b2#p21]. That case raised the issue of delay in forwarding a detenu's representation under the National Security Act, specifically an unexplained delay of more than two months by the State Government in forwarding the representation to the Central Government, which prevented timely consideration [sc-678191f0ef6814b2#p21].",
+    "citations": [
+      "sc-678191f0ef6814b2#p21"
+    ]
+  },
+  "gold_points": [
+    "The appellant's submissions cited Pebam Ningol Mikoi Devi v. State of Manipur.",
+    "In that case, counsel complained of delay in forwarding the representation and an absence of adequate reasons in the State's affidavits or pleadings."
+  ],
+  "gold_support": [
+    "sc-545fca3f9de48f54#p14",
+    "sc-678191f0ef6814b2#p11"
+  ],
+  "key": "test:S4:seed-105-citation_tracing-1",
+  "label": {
+    "failed": true,
+    "key": "test:S4:seed-105-citation_tracing-1",
+    "method": "trace_rule",
+    "primary_cause": "citation_error",
+    "rationale": "All gold points covered, but the judge found unsupported claims and the citation list differs from gold. Alternate evidence remains a caveat.",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": false,
+      "missing_gold": [
+        "sc-545fca3f9de48f54#p14",
+        "sc-678191f0ef6814b2#p11"
+      ],
+      "read_gold": [],
+      "retrieved_gold": [],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": true
+    },
+    "split": "test",
+    "system": "S4",
+    "type": "citation_tracing"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Sarabjeet Singh Mokha"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 10,
+        "query": "delay in forwarding representation detenu Sarabjeet Singh Mokha"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-678191f0ef6814b2#p21",
+        "sc-678191f0ef6814b2#p22",
+        "sc-5cf32e5d9afa35d9#p4"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-545fca3f9de48f54",
+        "end_para": 59,
+        "start_para": 57
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 12,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-545fca3f9de48f54#p57",
+        "sc-545fca3f9de48f54#p58"
+      ]
+    },
+    {
+      "details": {
+        "error": "Malformed model action: Return a single JSON record with operation and input"
+      },
+      "kind": "validation_error",
+      "sequence": 15
+    },
+    {
+      "arguments": {
+        "abstain": false,
+        "abstain_reason": null,
+        "answer": "In Sarabjeet Singh Mokha, the appellant's submissions cited the 2010 decision Smt. Pebam Ningol Miko Devi v. State of Manipur & Ors. [sc-678191f0ef6814b2#p21]. That case raised the issue of delay in forwarding a detenu's representation under the National Security Act, specifically an unexplained delay of more than two months by the State Government in forwarding the representation to the Central Government, which prevented timely consideration [sc-678191f0ef6814b2#p21].",
+        "citations": [
+          "sc-678191f0ef6814b2#p21"
+        ]
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 18
+    }
+  ],
+  "question": "In the appellant's submissions in Sarabjeet Singh Mokha, which 2010 decision was cited on delay in forwarding a detenu's representation, and what delay issue was raised in that case?",
+  "source_trace": "results/evaluation/live/20261126T171017929623Z/traces/S4-seed-105-citation_tracing-1-a2.jsonl",
+  "split": "test",
+  "system": "S4",
+  "type": "citation_tracing"
+}

@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-54bf27fa39eb50c2#p87", "sc-54bf27fa39eb50c2#p5"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and does not contain evidence of any 2025 Supreme Court guidelines on UAPA default bail following Fakhrey Alam v. State of U.P.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Huidrom Konungjao Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Kazmi"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "Kazmi custody extension detention"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-545fca3f9de48f54#p8", "sc-bd06cf6d827ad381#p12", "sc-55aae045194f8c90#p22"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-bd06cf6d827ad381", "end_para": 14, "start_para": 12}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-bd06cf6d827ad381#p12"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-f621013e38c318ff", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-f621013e38c318ff#p1", "sc-f621013e38c318ff#p2", "sc-f621013e38c318ff#p3"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "The corpus does not contain a holding in Huidrom Konungjao Singh on the requirement for the detaining authority's awareness; the available excerpt only records the detention order and service of grounds [sc-f621013e38c318ff#p2, sc-f621013e38c318ff#p3]. In Kazmi, the State's extension of custody was challenged because the 90-day period under Section 167(2) Cr.P.C. had expired and the custody had been declared illegal, yet the Chief Metropolitan Magistrate allowed the prosecution's extension application without considering the pending Section 167(2) application [sc-bd06cf6d827ad381#p12]. A direct comparison of the two requirements cannot be made from the available evidence.", "citations": ["sc-f621013e38c318ff#p2", "sc-f621013e38c318ff#p3", "sc-bd06cf6d827ad381#p12"]}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

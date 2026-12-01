@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-0a48d9bb5c5602a4#p9", "sc-a85e164e5d1dc418#p16"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved corpus evidence does not contain the judgment text for Ranjit Singh v. State of M.P. or details regarding the specific custody direction and bail opportunity in that case.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

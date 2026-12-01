@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Sarabjeet Singh Mokha delay in forwarding detenu's representation", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-5cf32e5d9afa35d9#p4", "sc-545fca3f9de48f54#p57", "sc-678191f0ef6814b2#p21"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-545fca3f9de48f54", "end_para": 60, "start_para": 50}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-545fca3f9de48f54#p50", "sc-545fca3f9de48f54#p51"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-545fca3f9de48f54", "end_para": 60, "start_para": 57}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-545fca3f9de48f54#p57", "sc-545fca3f9de48f54#p58"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-545fca3f9de48f54", "end_para": 60, "start_para": 57}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-545fca3f9de48f54#p57", "sc-545fca3f9de48f54#p58"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-545fca3f9de48f54", "end_para": 60, "start_para": 57}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-545fca3f9de48f54#p57", "sc-545fca3f9de48f54#p58"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Insufficient evidence to determine the delay issue raised in Sarabjeet Singh Mokha case", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

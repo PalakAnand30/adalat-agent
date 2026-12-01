@@ -1,0 +1,143 @@
+{
+  "correctness": 1.0,
+  "faithfulness": 0.5,
+  "final_answer": {
+    "abstain": false,
+    "abstain_reason": null,
+    "answer": "In Mohammed Siddique, the larger-bench decision cited on multiplier selection for Section 166 death claims is Reshma Kumari and Ors. v. Madan Mohan and Anr. (2013). That decision directed that in Section 166 death cases where the deceased is 15 years and above, Claims Tribunals shall select the multiplier as indicated in Column (4) of the table prepared in Sarla Verma, read with paragraph 42 of that judgment [sc-040681d828af7404#p70].",
+    "citations": [
+      "sc-040681d828af7404#p70"
+    ]
+  },
+  "gold_points": [
+    "Mohammed Siddique cites Reshma Kumari v. Madan Mohan.",
+    "Reshma Kumari directs use of Column (4) of the Sarla Verma table for Section 166 death claims above age 15; it says there is no need to rely on the Second Schedule for those cases."
+  ],
+  "gold_support": [
+    "sc-df41d7d250e32da6#p26",
+    "sc-040681d828af7404#p70"
+  ],
+  "key": "dev:S5:seed-029-citation_tracing-1",
+  "label": {
+    "failed": true,
+    "key": "dev:S5:seed-029-citation_tracing-1",
+    "method": "trace_rule",
+    "primary_cause": "citation_error",
+    "rationale": "All gold points covered, but the judge found unsupported claims and the citation list differs from gold. Alternate evidence remains a caveat.",
+    "signals": {
+      "abstention_mismatch": false,
+      "encountered_gold": [
+        "sc-040681d828af7404#p70"
+      ],
+      "gold_citation_mismatch": true,
+      "incomplete_answer": false,
+      "missing_gold": [
+        "sc-df41d7d250e32da6#p26"
+      ],
+      "read_gold": [
+        "sc-040681d828af7404#p70"
+      ],
+      "retrieved_gold": [
+        "sc-040681d828af7404#p70"
+      ],
+      "retrieved_not_read": [],
+      "terminal_failure": false,
+      "unfaithful_answer": true
+    },
+    "split": "dev",
+    "system": "S5",
+    "type": "citation_tracing"
+  },
+  "public_steps": [
+    {
+      "arguments": {
+        "query": "Mohammed Siddique"
+      },
+      "kind": "tool_call",
+      "name": "lookup_case",
+      "sequence": 3
+    },
+    {
+      "kind": "tool_result",
+      "name": "lookup_case",
+      "sequence": 4,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "k": 10,
+        "query": "multiplier selection Section 166 death claim table deceased persons above 15"
+      },
+      "kind": "tool_call",
+      "name": "search_judgments",
+      "sequence": 7
+    },
+    {
+      "kind": "tool_result",
+      "name": "search_judgments",
+      "sequence": 8,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-a387b640e594e0c4#p31",
+        "sc-040681d828af7404#p61",
+        "sc-040681d828af7404#p70"
+      ]
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-040681d828af7404",
+        "end_para": 72,
+        "start_para": 70
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 11
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 12,
+      "truncated": false,
+      "visible_para_ids": []
+    },
+    {
+      "arguments": {
+        "doc_id": "sc-040681d828af7404",
+        "end_para": 71,
+        "start_para": 69
+      },
+      "kind": "tool_call",
+      "name": "read_document",
+      "sequence": 15
+    },
+    {
+      "kind": "tool_result",
+      "name": "read_document",
+      "sequence": 16,
+      "truncated": true,
+      "visible_para_ids": [
+        "sc-040681d828af7404#p69",
+        "sc-040681d828af7404#p70"
+      ]
+    },
+    {
+      "arguments": {
+        "abstain": false,
+        "abstain_reason": null,
+        "answer": "In Mohammed Siddique, the larger-bench decision cited on multiplier selection for Section 166 death claims is Reshma Kumari and Ors. v. Madan Mohan and Anr. (2013). That decision directed that in Section 166 death cases where the deceased is 15 years and above, Claims Tribunals shall select the multiplier as indicated in Column (4) of the table prepared in Sarla Verma, read with paragraph 42 of that judgment [sc-040681d828af7404#p70].",
+        "citations": [
+          "sc-040681d828af7404#p70"
+        ]
+      },
+      "kind": "tool_call",
+      "name": "finish",
+      "sequence": 19
+    }
+  ],
+  "question": "In Mohammed Siddique, which larger-bench decision was cited on multiplier selection for Section 166 death claims, and what table did that decision direct tribunals to use for deceased persons above 15?",
+  "source_trace": "results/evaluation/live/20261124T123404125067Z/traces/S5-seed-029-citation_tracing-1-a1.jsonl",
+  "split": "dev",
+  "system": "S5",
+  "type": "citation_tracing"
+}

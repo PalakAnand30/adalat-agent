@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-316082022e824dc5#p19", "sc-b0539442700c1e77#p8", "sc-f241fe1c61c6a4c7#p10"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence mentions Ash Mohammad v. Shiv Raj Singh only as a citation for legal principles [sc-316082022e824dc5#p19] and does not contain the specific monetary value of the surety bond in that case.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Bachu Das v State of Bihar"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Virupakshappa Gouda v State of Karnataka"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"query": "Virupakshappa Gouda"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-6e834988794a57db", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-6e834988794a57db#p1", "sc-6e834988794a57db#p2", "sc-6e834988794a57db#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-00ede6f1b0ab7963", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-00ede6f1b0ab7963#p1", "sc-00ede6f1b0ab7963#p2", "sc-00ede6f1b0ab7963#p3"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Bachu Das v State of Bihar, the High Court granted anticipatory bail on 5th May, 2010 [sc-6e834988794a57db#p2]. In Virupakshappa Gouda v State of Karnataka, the accused were charged under Sections 143, 147, 148, 323, 302, 504, and 114 read with Section 149 of the IPC [sc-00ede6f1b0ab7963#p2].", "citations": ["sc-6e834988794a57db#p2", "sc-00ede6f1b0ab7963#p2"]}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

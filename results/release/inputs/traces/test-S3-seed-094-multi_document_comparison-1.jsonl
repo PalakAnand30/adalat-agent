@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "TOFAN SINGH detention period THE STATE OF MANIPUR witnesses", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-678191f0ef6814b2#p7", "sc-e193e782db4d977a#p1", "sc-678191f0ef6814b2#p11"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-678191f0ef6814b2", "end_para": 11, "start_para": 7}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-678191f0ef6814b2#p7"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-e193e782db4d977a", "end_para": 2, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-e193e782db4d977a#p1"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Insufficient evidence to answer the question about the witnesses procured in TOFAN SINGH and the detention period in THE STATE OF MANIPUR.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

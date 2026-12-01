@@ -1,0 +1,11 @@
+{"data": {"arguments": {"query": "Sant Singh v Sukhdev Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Sant Singh v Sukhdev Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"query": "Sant Singh v Sukhdev Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"query": "Sant Singh v Sukhdev Singh"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-54e7c75e7eb582b6", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus metadata indicates that the judgments are dated 2010 through 2024. Since the question requires a 2025 clarification, the corpus cannot establish the existence of such a clarification.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 23}

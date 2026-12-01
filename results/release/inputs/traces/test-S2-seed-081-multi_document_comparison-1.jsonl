@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-3c1bd8309cc83401#p9", "sc-49b6d6c7c2f5cb63#p48"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence does not contain the specific High Court reasoning from Ethiraj or the bail-related submission from Kumar Singh required to perform the requested contrast.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

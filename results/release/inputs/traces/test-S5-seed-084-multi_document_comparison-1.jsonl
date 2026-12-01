@@ -1,0 +1,9 @@
+{"data": {"arguments": {"query": "Prakash Kadam"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Prakash Kadam complainant approached High Court date"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-21a2e54cab708fed#p67", "sc-10d81f1f9e357a4c#p8", "sc-7ddb69a91f5e04f5#p2"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-83af995764b2a542", "end_para": 3, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-83af995764b2a542#p1", "sc-83af995764b2a542#p2", "sc-83af995764b2a542#p3"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"query": "Pebam Ningol Mikoi Devi"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus does not contain the case 'Pebam Ningol Mikoi Devi', and the available excerpts from Prakash Kadam do not state the specific date the complainant approached the High Court.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

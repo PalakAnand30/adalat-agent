@@ -1,0 +1,9 @@
+{"data": {"arguments": {"area": "Supreme Court of India", "k": 10, "query": "Hassan Ali Khan default bail statutory-bail argument", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Hassan Ali Khan"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-d9264d814476052e", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9264d814476052e#p1", "sc-d9264d814476052e#p2", "sc-d9264d814476052e#p3"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-d9264d814476052e", "end_para": 15, "start_para": 4}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-d9264d814476052e#p4", "sc-d9264d814476052e#p5", "sc-d9264d814476052e#p6"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "The Hassan Ali Khan decision mentioned in Bikramjit Singh's discussion is UNION OF INDIA versus HASSAN ALI KHAN AND ANR. [2011] 11 S.C.R. 778. The accused's counsel advanced a statutory-bail argument in this decision.", "citations": ["sc-d9264d814476052e#p2", "sc-d9264d814476052e#p3", "sc-d9264d814476052e#p4", "sc-d9264d814476052e#p5", "sc-d9264d814476052e#p6"]}, "name": "finish"}, "kind": "tool_call", "sequence": 19}

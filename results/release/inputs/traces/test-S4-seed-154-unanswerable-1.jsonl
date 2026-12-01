@@ -1,0 +1,5 @@
+{"data": {"arguments": {"k": 10, "query": "Ragini Dwivedi bail conditions trial court"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-ce1dfcdb02ee9c84#p22", "sc-7ddb69a91f5e04f5#p2", "sc-818cdfc22034a18b#p7"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Ragini Dwivedi"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-2597d3417a9e3b0b#p1", "sc-cf68ba4dcaa47f1c#p18", "sc-5cf32e5d9afa35d9#p1", "sc-cf68ba4dcaa47f1c#p9", "sc-39a4038211f1f130#p57"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus contains the Supreme Court's 2021 order granting bail to Ragini Dwivedi subject to conditions to be imposed by the trial court, but does not contain the trial court's subsequent order specifying those conditions. The evidence is insufficient to answer what specific conditions were imposed.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 11}

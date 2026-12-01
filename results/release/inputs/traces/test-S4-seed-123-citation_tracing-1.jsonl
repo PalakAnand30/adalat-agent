@@ -1,0 +1,18 @@
+{"data": {"arguments": {"query": "Omprakash Sahni"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "bail conditions follow admission order"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-cda004cce0cb73e0#p66", "sc-15f54535ecc9cb14#p12", "sc-9758593d291ec7c5#p16", "sc-a14c400a20ee5b8e#p22"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 8, "query": "bail conditions admission order Omprakash Sahni"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-2516e9360b8eef9a#p16", "sc-53896851a4597c1d#p23", "sc-eaf517d71afcdb91#p8"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-eaf517d71afcdb91", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-eaf517d71afcdb91#p1", "sc-eaf517d71afcdb91#p2", "sc-eaf517d71afcdb91#p3"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"arguments": {"doc_id": "sc-eaf517d71afcdb91", "end_para": 28, "start_para": 16}, "name": "read_document"}, "kind": "tool_call", "sequence": 19}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-eaf517d71afcdb91#p16", "sc-eaf517d71afcdb91#p17"]}, "kind": "tool_result", "sequence": 20}
+{"data": {"arguments": {"doc_id": "sc-eaf517d71afcdb91", "end_para": 40, "start_para": 29}, "name": "read_document"}, "kind": "tool_call", "sequence": 23}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-eaf517d71afcdb91#p29"]}, "kind": "tool_result", "sequence": 24}
+{"data": {"arguments": {"doc_id": "sc-eaf517d71afcdb91", "end_para": 52, "start_para": 41}, "name": "read_document"}, "kind": "tool_call", "sequence": 27}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 28}
+{"data": {"arguments": {"doc_id": "sc-eaf517d71afcdb91", "end_para": 48, "start_para": 30}, "name": "read_document"}, "kind": "tool_call", "sequence": 31}
+{"data": {"error": "1 validation error for ReadDocument\n  Value error, Read an ascending range of at most 15 paragraphs [type=value_error, input_value={'doc_id': 'sc-eaf517d71a...ra': 30, 'end_para': 48}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"}, "kind": "validation_error", "sequence": 32}
+{"data": {"forced_finish": true, "reason": "Token/context budget exhausted before another model request"}, "kind": "budget", "sequence": 33}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "Token/context budget exhausted before another model request", "answer": "The episode ended without sufficient validated corpus evidence.", "citations": []}, "name": "finish", "source": "controller"}, "kind": "tool_call", "sequence": 34}

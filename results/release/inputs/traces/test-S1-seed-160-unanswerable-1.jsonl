@@ -1,0 +1,1 @@
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus does not contain the specific judgment text or procedural details for 'Sardar Meena v. State of Rajasthan' required to identify the offences framed by the trial court.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 3}

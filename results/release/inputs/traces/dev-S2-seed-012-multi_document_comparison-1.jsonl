@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-3c1bd8309cc83401#p11", "sc-7631e3653055c2d5#p23"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved corpus evidence does not contain the specific witness-influence argument from Rohit Bishnoi or the unexplained-delay precedent from Saeed Zakir Hussain Malik, making a direct contrast impossible.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

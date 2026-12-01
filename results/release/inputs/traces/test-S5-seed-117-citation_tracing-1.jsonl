@@ -1,0 +1,10 @@
+{"data": {"arguments": {"query": "Mukeshbhai Abhangi"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Mukeshbhai Abhangi bail evidence analysis"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-48f1186184174e93#p32", "sc-cda004cce0cb73e0#p57", "sc-d4130913bae0c49d#p36"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "Mukeshbhai Abhangi"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-1a3c7fed0f4e27c7#p1", "sc-963618b99231bf91#p1", "sc-ca94c38556ffa685#p1", "sc-3649ce76e7f81c84#p1", "sc-cf68ba4dcaa47f1c#p12", "sc-ae4cc087c1ee0666#p1", "sc-42c92a90a8c196e7#p1", "sc-e96f3a34cf74c6e1#p1", "sc-4c6138356af0f739#p1"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"doc_id": "sc-e96f3a34cf74c6e1", "end_para": 15, "start_para": 1}, "name": "read_document"}, "kind": "tool_call", "sequence": 15}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-e96f3a34cf74c6e1#p1", "sc-e96f3a34cf74c6e1#p2", "sc-e96f3a34cf74c6e1#p3", "sc-e96f3a34cf74c6e1#p4"]}, "kind": "tool_result", "sequence": 16}
+{"data": {"error": "Malformed model action: Return a single JSON record with operation and input"}, "kind": "validation_error", "sequence": 19}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The available paragraphs from Mukeshbhai Abhangi do not contain the specific citation or principle regarding the limitation of bail evidence analysis; the evidence gap cannot be resolved within the application budget.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 22}

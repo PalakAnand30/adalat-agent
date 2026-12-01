@@ -39,7 +39,5 @@ jobs:
         run: |
           uv run --locked adalat-agent report-retrieval
           git diff --exit-code -- README.md results/retrieval_sanity
-      - name: Check agent smoke report reproducibility
-        run: |
-          uv run --locked adalat-agent report-agent
-          git diff --exit-code -- README.md results/phase3_smoke
+      - name: Check publication reproducibility without model calls
+        run: uv run --locked adalat-agent reproduce-publication --check

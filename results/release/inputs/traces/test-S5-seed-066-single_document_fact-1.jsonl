@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Mamta v. State (NCT of Delhi)"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 10, "query": "Mamta State NCT Delhi bail second respondent evidentiary weaknesses"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-60beae515ca5869a#p18", "sc-eeb29cff9988023e#p6", "sc-fae7afc2947b639b#p24", "sc-c3345d80f64cd61f#p24"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"k": 10, "query": "Mamta v. State NCT of Delhi"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-eeb29cff9988023e#p15", "sc-a379227d6076bf27#p33", "sc-88dbf0bfa2b5bd8a#p51", "sc-56c8d98ac66c6aae#p12"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The case 'Mamta v. State (NCT of Delhi)' is not present in the corpus, and no evidence regarding the specific evidentiary weaknesses cited by the High Court for the second respondent's bail was found.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

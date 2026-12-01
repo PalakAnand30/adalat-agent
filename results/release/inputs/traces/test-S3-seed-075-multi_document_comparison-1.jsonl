@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "statutory bail Bikramjit Singh vs default bail Ravindran", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-cda004cce0cb73e0#p58", "sc-26d983744fb146b3#p14", "sc-1521e21ca6774874#p39"]}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"doc_id": "sc-cda004cce0cb73e0", "end_para": 58, "start_para": 58}, "name": "read_document"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-cda004cce0cb73e0#p58"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-26d983744fb146b3", "end_para": 14, "start_para": 14}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": false, "visible_para_ids": ["sc-26d983744fb146b3#p14"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "Statutory bail in Bikramjit Singh was granted after 90 days, while default bail in Ravindran was a fundamental right granted after fulfilling the conditions of the first proviso to Section 167(2) of the Cr.P.C.", "citations": ["sc-cda004cce0cb73e0#p58", "sc-26d983744fb146b3#p14"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

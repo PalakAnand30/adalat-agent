@@ -1,0 +1,7 @@
+{"data": {"arguments": {"area": "SC", "query": "Huidrom Konungjao Singh vs State's custody extension action in Kazmi", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"query": "Huidrom Konungjao Singh vs Kazmi"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"area": "SC", "query": "Huidrom Konungjao Singh vs Kazmi", "year_from": 2010, "year_to": 2024}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "search_judgments", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "No matching judgments found for Huidrom Konungjao Singh vs Kazmi within the corpus date range (2010-2024)", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

@@ -1,28 +1,24 @@
 # Scripts
 
-Keep reusable logic in `src/adalat_agent/`; add thin command wrappers here when
-the relevant phase is implemented. Phase 0 provides the installed
-`adalat-agent check-config` command instead of a second validation script.
+Reusable implementation lives in `src/adalat_agent/`. These wrappers support the
+current data pipeline, evaluation recovery and release workflow:
 
-`uv run --locked python scripts/inspect_metadata.py` inspects the real metadata
-schema through the same checksummed downloader as the corpus pipeline. Use
-`--all-years` for configured eligibility counts or `--sample-pdf` to inspect
-the layout of an English judgment. These commands download public source
-objects and log their provenance; they make no inference calls.
+| Script | Purpose |
+| --- | --- |
+| `inspect_metadata.py` | Inspect source metadata and optional PDF layout through the checked downloader |
+| `check_retrieval_alignment.py` | Diagnose embedding-window/index alignment using local model assets |
+| `resume_testset.py` | Resume bounded candidate generation without replacing recorded attempts |
+| `resume_dev_credentials.py` | Resume an explicitly confirmed evaluation while preserving settings and cost limits |
+| `capture_demo.py` | Capture the actual localhost saved-dev replay UI with optional Playwright tooling |
+| `validate_release.py` | Check a curated candidate in a fresh clean clone and package the source release |
+| `audit_publication.py` | Check selected files and reachable Git history for credentials without printing values |
 
-`uv run --locked python scripts/check_retrieval_alignment.py` re-encodes a
-fixed sample of indexed windows and checks whole-paragraph self-retrieval. It
-uses only the cached local embedding model and saves its audit under `results/`.
-This investigates index integrity without changing frozen lookup queries or
-retrieval settings.
+Run scripts with the locked environment, for example `uv run --locked python
+scripts/validate_release.py`. See [BUILD_GUIDE.md](../BUILD_GUIDE.md) for prerequisites
+and the distinction between saved-results reproduction and new inference.
 
-`uv run --locked python scripts/resume_dev_credentials.py --run-id RUN_ID`
-prints the preflight for an existing live dev run. Add `--confirm` to alternate
-`GROQ_API_KEY` and `GROQ_API_KEY2` between episodes. This keeps the configured
-model, frozen source/settings, seeded schedule and cumulative spending cap.
-Credential values are selected in memory and never logged; the append-only
-`credential_sessions.jsonl` records environment-variable names and the wrapper
-hash. Definitive authentication/quota rejections try the other supplied key;
-other failures stop. If both keys reject, progress remains saved for later
-resumption. Groq quotas apply at organization level, so additional keys do not
-necessarily provide additional capacity. No automatic tier upgrade occurs.
+Evaluation recovery scripts require the original local run archive and the same
+frozen protocol. They never authorize additional model calls on their own.
+`capture_demo.py` uses localhost:7861; its episode IDs and screenshot hashes are
+recorded under `docs/images/`. Release validation uses a temporary fixture commit,
+never changes the working repository's HEAD/index and does not push to GitHub.

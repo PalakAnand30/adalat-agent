@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-b0539442700c1e77#p26", "sc-eaf4b687ee662654#p11"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The retrieved evidence does not identify a linked case relied upon in Dharamraj or specify a CrPC section regarding proclamations; the available text discusses Dharam Pal v. State of UP and Sections 385/386/482 in a different context.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

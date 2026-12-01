@@ -1,0 +1,7 @@
+{"data": {"arguments": {"query": "Prem Shankar Prasad"}, "name": "lookup_case"}, "kind": "tool_call", "sequence": 3}
+{"data": {"name": "lookup_case", "truncated": false, "visible_para_ids": []}, "kind": "tool_result", "sequence": 4}
+{"data": {"arguments": {"k": 8, "query": "Prem Shankar Prasad absconder Section 82 anticipatory bail"}, "name": "search_judgments"}, "kind": "tool_call", "sequence": 7}
+{"data": {"name": "search_judgments", "truncated": true, "visible_para_ids": ["sc-fc444ed68219e41d#p17", "sc-8485e602efa0328d#p8", "sc-ab2cd5108c1f5d35#p23"]}, "kind": "tool_result", "sequence": 8}
+{"data": {"arguments": {"doc_id": "sc-ab2cd5108c1f5d35", "end_para": 24, "start_para": 23}, "name": "read_document"}, "kind": "tool_call", "sequence": 11}
+{"data": {"name": "read_document", "truncated": true, "visible_para_ids": ["sc-ab2cd5108c1f5d35#p23", "sc-ab2cd5108c1f5d35#p24"]}, "kind": "tool_result", "sequence": 12}
+{"data": {"arguments": {"abstain": false, "abstain_reason": null, "answer": "In Prem Shankar Prasad v. State of Bihar, the Supreme Court cited Lavesh v. State (NCT of Delhi) [(2012) 8 SCC 730] to establish that a person declared an absconder or proclaimed offender under Section 82 of the Code is not entitled to the relief of anticipatory bail [sc-ab2cd5108c1f5d35#p23].", "citations": ["sc-ab2cd5108c1f5d35#p23"]}, "name": "finish"}, "kind": "tool_call", "sequence": 15}

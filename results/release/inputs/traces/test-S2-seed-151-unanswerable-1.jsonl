@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-2e713c7ae080b151#p11", "sc-7c22b49158bf997c#p24"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The corpus covers judgments from 2010 to 2024 and cannot establish any 2025 developments affecting the multiplier rule in Sube Singh v. Shyam Singh.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}

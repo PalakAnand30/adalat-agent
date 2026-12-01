@@ -1,0 +1,5 @@
+measure,n,accuracy,kappa,accuracy_ci_low,accuracy_ci_high,kappa_ci_low,kappa_ci_high,reference_method,status
+point_agreement_all,80,0.9125,0.820512820513,0.833333333333,0.96945861678,0.638888888889,0.93614216237,ai,
+point_agreement_llm_only,58,0.879310344828,0.753341433779,0.785654761905,0.953125,0.534820315523,0.901423292124,ai,
+faithfulness_claim_agreement,39,0.846153846154,0.697674418605,0.710505093379,0.967741935484,0.454472140762,0.920105134474,ai,
+judge_human_agreement,,,,,,,,human,not_performed_owner_authorized_ai_review

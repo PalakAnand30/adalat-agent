@@ -1,0 +1,2 @@
+{"data": {"truncated": true, "visible_para_ids": ["sc-7d8450eb8386c76e#p74", "sc-0a48d9bb5c5602a4#p31", "sc-1d86bcaed7a3ac03#p15"]}, "kind": "retrieval_context", "sequence": 2}
+{"data": {"arguments": {"abstain": true, "abstain_reason": "The provided corpus evidence does not contain the specific date of anticipatory bail in Bachu Das v State of Bihar nor the specific IPC sections charged in Virupakshappa Gouda v State of Karnataka.", "answer": "", "citations": []}, "name": "finish"}, "kind": "tool_call", "sequence": 5}
