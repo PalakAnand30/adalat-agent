@@ -299,6 +299,11 @@ def _reproduce(root, *, check):
         from .phase_a import check as check_presentation
 
         check_presentation(root)
+    retrieval_study = None
+    if (root / "results/v1_1/retrieval_investigation.json").exists():
+        from .retrieval_investigation import generate as check_retrieval_investigation
+
+        retrieval_study = check_retrieval_investigation(root, check=check)
     directory, rows, histories, judged, traces, paragraphs = load_release(root)
     metrics = json.loads((root / "results/metrics.json").read_text())
     _, bundle_manifest = checked_bundle(root)
@@ -456,6 +461,7 @@ def _reproduce(root, *, check):
         "dataset_hashes": metrics["dataset_hashes"],
         "tables": len(list((root / "results/tables").glob("*.csv"))),
         "human_verified": False,
+        "v1_1_retrieval": retrieval_study,
     }
 
 

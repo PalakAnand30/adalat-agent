@@ -1,0 +1,1044 @@
+{
+  "cohorts": {
+    "dev": {
+      "bm25": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.059091080454745676,
+          "ci_low": 0.051771382789811464,
+          "estimate": 0.055057222803588955,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.4166666666666667,
+            "ci_low": 0.07222222222222222,
+            "estimate": 0.2277777777777778,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.4236022927689594,
+            "ci_low": 0.08758542768959436,
+            "estimate": 0.23877865961199293,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.26666666666666666,
+            "ci_low": 0.0,
+            "estimate": 0.1,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.5333333333333333,
+            "ci_low": 0.1,
+            "estimate": 0.3,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.43333333333333335,
+            "ci_low": 0.06666666666666667,
+            "estimate": 0.23333333333333334,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.4666666666666667,
+            "ci_low": 0.1,
+            "estimate": 0.26666666666666666,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      },
+      "dense_bge_base_v1_5": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.045744187061754926,
+          "ci_low": 0.03857822970643611,
+          "estimate": 0.041284672895562834,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.3081851851851852,
+            "ci_low": 0.05221296296296296,
+            "estimate": 0.15962962962962965,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.3111561996779387,
+            "ci_low": 0.05962801932367149,
+            "estimate": 0.16475040257648954,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "estimate": 0.06666666666666667,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.4666666666666667,
+            "ci_low": 0.1,
+            "estimate": 0.26666666666666666,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.43333333333333335,
+            "ci_low": 0.1,
+            "estimate": 0.23333333333333334,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.43333333333333335,
+            "ci_low": 0.1,
+            "estimate": 0.23333333333333334,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      },
+      "dense_minilm_v1_0": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.021793045444828747,
+          "ci_low": 0.015666994043131127,
+          "estimate": 0.017748633348674048,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.2957519841269841,
+            "ci_low": 0.03396825396825397,
+            "estimate": 0.1311904761904762,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.30732958352361056,
+            "ci_low": 0.05903203204687952,
+            "estimate": 0.14786588062696193,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "estimate": 0.06666666666666667,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.5333333333333333,
+            "ci_low": 0.13333333333333333,
+            "estimate": 0.3,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.36666666666666664,
+            "ci_low": 0.03333333333333333,
+            "estimate": 0.16666666666666666,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.4666666666666667,
+            "ci_low": 0.1,
+            "estimate": 0.26666666666666666,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      },
+      "hybrid_bge_balanced": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.1045239263251642,
+          "ci_low": 0.0906667054461286,
+          "estimate": 0.09647664349758997,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.35396825396825393,
+            "ci_low": 0.06662698412698413,
+            "estimate": 0.1845238095238095,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.3606964869281045,
+            "ci_low": 0.07894432773109243,
+            "estimate": 0.19541316526610647,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "estimate": 0.06666666666666667,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.6,
+            "ci_low": 0.16666666666666666,
+            "estimate": 0.36666666666666664,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.3333333333333333,
+            "ci_low": 0.03333333333333333,
+            "estimate": 0.16666666666666666,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.6,
+            "ci_low": 0.16666666666666666,
+            "estimate": 0.36666666666666664,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      },
+      "hybrid_bge_bm25_weighted": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.10444182129172987,
+          "ci_low": 0.09058821762060688,
+          "estimate": 0.09639897285233019,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.3444444444444444,
+            "ci_low": 0.05555555555555555,
+            "estimate": 0.17777777777777778,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.3594494949494949,
+            "ci_low": 0.07668771043771044,
+            "estimate": 0.19420875420875422,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "estimate": 0.06666666666666667,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.5333333333333333,
+            "ci_low": 0.1,
+            "estimate": 0.3,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.3333333333333333,
+            "ci_low": 0.03333333333333333,
+            "estimate": 0.16666666666666666,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.5333333333333333,
+            "ci_low": 0.1,
+            "estimate": 0.3,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      },
+      "hybrid_minilm_balanced": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.080903468727156,
+          "ci_low": 0.06759441842335945,
+          "estimate": 0.07291609365056502,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.39999999999999997,
+            "ci_low": 0.11659722222222223,
+            "estimate": 0.24166666666666667,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.39999999999999997,
+            "ci_low": 0.12350694444444445,
+            "estimate": 0.24583333333333332,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "estimate": 0.06666666666666667,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.6666666666666666,
+            "ci_low": 0.23333333333333334,
+            "estimate": 0.43333333333333335,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.5666666666666667,
+            "ci_low": 0.16666666666666666,
+            "estimate": 0.36666666666666664,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.6666666666666666,
+            "ci_low": 0.23333333333333334,
+            "estimate": 0.43333333333333335,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      },
+      "hybrid_minilm_bm25_weighted": {
+        "answerable_queries": 15,
+        "latency_seconds": {
+          "ci_high": 0.08084706866397028,
+          "ci_low": 0.06753921039733542,
+          "estimate": 0.07286165815166896,
+          "n": 20
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.5000694444444443,
+            "ci_low": 0.13055555555555556,
+            "estimate": 0.30277777777777776,
+            "n": 15
+          },
+          "mrr_at_50": {
+            "ci_high": 0.5015810723514211,
+            "ci_low": 0.13365633074935399,
+            "estimate": 0.30432816537467694,
+            "n": 15
+          },
+          "recall_at_1": {
+            "ci_high": 0.4,
+            "ci_low": 0.0,
+            "estimate": 0.16666666666666666,
+            "n": 15
+          },
+          "recall_at_10": {
+            "ci_high": 0.7,
+            "ci_low": 0.26666666666666666,
+            "estimate": 0.4666666666666667,
+            "n": 15
+          },
+          "recall_at_5": {
+            "ci_high": 0.5666666666666667,
+            "ci_low": 0.16666666666666666,
+            "estimate": 0.36666666666666664,
+            "n": 15
+          },
+          "recall_at_8": {
+            "ci_high": 0.7,
+            "ci_low": 0.26666666666666666,
+            "estimate": 0.4666666666666667,
+            "n": 15
+          }
+        },
+        "queries": 20,
+        "unanswerable_excluded": 5
+      }
+    },
+    "lexical_lookup": {
+      "bm25": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.04016842641324425,
+          "ci_low": 0.03516283024286773,
+          "estimate": 0.03709752773186968,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.95,
+            "ci_low": 0.7560833333333333,
+            "estimate": 0.8552777777777777,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.95,
+            "ci_low": 0.7560833333333333,
+            "estimate": 0.8552777777777777,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.9,
+            "ci_low": 0.6,
+            "estimate": 0.7666666666666667,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "estimate": 1.0,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 1.0,
+            "ci_low": 0.9,
+            "estimate": 0.9666666666666667,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "estimate": 1.0,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      },
+      "dense_bge_base_v1_5": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.03807083986253323,
+          "ci_low": 0.03327282026926696,
+          "estimate": 0.03527694726847888,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.28703703703703703,
+            "ci_low": 0.0573263888888889,
+            "estimate": 0.16157407407407404,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.2971648925328382,
+            "ci_low": 0.0715305607875334,
+            "estimate": 0.17423036816905818,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.23333333333333334,
+            "ci_low": 0.0,
+            "estimate": 0.1,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 0.4666666666666667,
+            "ci_low": 0.13333333333333333,
+            "estimate": 0.3,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 0.36666666666666664,
+            "ci_low": 0.06666666666666667,
+            "estimate": 0.2,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 0.4,
+            "ci_low": 0.1,
+            "estimate": 0.23333333333333334,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      },
+      "dense_minilm_v1_0": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.01606293874504142,
+          "ci_low": 0.015114270632354116,
+          "estimate": 0.015539802795198435,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.253787037037037,
+            "ci_low": 0.05666666666666667,
+            "estimate": 0.1487037037037037,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.26484025799979743,
+            "ci_low": 0.07087550868965342,
+            "estimate": 0.15970706437811702,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.16666666666666666,
+            "ci_low": 0.0,
+            "estimate": 0.06666666666666667,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 0.46749999999999925,
+            "ci_low": 0.13333333333333333,
+            "estimate": 0.3,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 0.4,
+            "ci_low": 0.1,
+            "estimate": 0.23333333333333334,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 0.4,
+            "ci_low": 0.1,
+            "estimate": 0.23333333333333334,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_bge_balanced": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.07814129727892577,
+          "ci_low": 0.06889314343296671,
+          "estimate": 0.07250882639976529,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.5593551587301586,
+            "ci_low": 0.2759980158730158,
+            "estimate": 0.41298941798941796,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.5666751725942902,
+            "ci_low": 0.3001066763760262,
+            "estimate": 0.4285444151078826,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.43333333333333335,
+            "ci_low": 0.13250000000000003,
+            "estimate": 0.26666666666666666,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 0.9,
+            "ci_low": 0.6,
+            "estimate": 0.7666666666666667,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 0.8,
+            "ci_low": 0.43333333333333335,
+            "estimate": 0.6,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 0.8666666666666667,
+            "ci_low": 0.5333333333333333,
+            "estimate": 0.7,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_bge_bm25_weighted": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.07806403103015327,
+          "ci_low": 0.06881701747777698,
+          "estimate": 0.07243048743112013,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.5908482142857141,
+            "ci_low": 0.31372619047619044,
+            "estimate": 0.44869047619047614,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.596565705128205,
+            "ci_low": 0.33270557710263593,
+            "estimate": 0.4605657904187315,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.43333333333333335,
+            "ci_low": 0.13250000000000003,
+            "estimate": 0.26666666666666666,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 0.9666666666666667,
+            "ci_low": 0.7,
+            "estimate": 0.8333333333333334,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 0.8666666666666667,
+            "ci_low": 0.5333333333333333,
+            "estimate": 0.7,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 0.9333333333333333,
+            "ci_low": 0.6658333333333334,
+            "estimate": 0.8,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_minilm_balanced": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.056070468335383344,
+          "ci_low": 0.05062458516188296,
+          "estimate": 0.05275487226123611,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.6300208333333334,
+            "ci_low": 0.34467361111111117,
+            "estimate": 0.4892592592592593,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.6388265542328042,
+            "ci_low": 0.3597122232664996,
+            "estimate": 0.4991485658590922,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.5008333333333326,
+            "ci_low": 0.16666666666666666,
+            "estimate": 0.3333333333333333,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 0.9333333333333333,
+            "ci_low": 0.7,
+            "estimate": 0.8333333333333334,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 0.8666666666666667,
+            "ci_low": 0.5333333333333333,
+            "estimate": 0.7,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 0.9333333333333333,
+            "ci_low": 0.6333333333333333,
+            "estimate": 0.8,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_minilm_bm25_weighted": {
+        "answerable_queries": 30,
+        "latency_seconds": {
+          "ci_high": 0.05600233921955805,
+          "ci_low": 0.05056423859066854,
+          "estimate": 0.0526939831955436,
+          "n": 30
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.7131230158730159,
+            "ci_low": 0.4136825396825397,
+            "estimate": 0.566984126984127,
+            "n": 30
+          },
+          "mrr_at_50": {
+            "ci_high": 0.7197442279942279,
+            "ci_low": 0.4318671085858586,
+            "estimate": 0.5790818903318903,
+            "n": 30
+          },
+          "recall_at_1": {
+            "ci_high": 0.6,
+            "ci_low": 0.26666666666666666,
+            "estimate": 0.43333333333333335,
+            "n": 30
+          },
+          "recall_at_10": {
+            "ci_high": 0.9333333333333333,
+            "ci_low": 0.7,
+            "estimate": 0.8333333333333334,
+            "n": 30
+          },
+          "recall_at_5": {
+            "ci_high": 0.9,
+            "ci_low": 0.6,
+            "estimate": 0.7666666666666667,
+            "n": 30
+          },
+          "recall_at_8": {
+            "ci_high": 0.9333333333333333,
+            "ci_low": 0.7,
+            "estimate": 0.8333333333333334,
+            "n": 30
+          }
+        },
+        "queries": 30,
+        "unanswerable_excluded": 0
+      }
+    },
+    "synthetic": {
+      "bm25": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.057100378455776084,
+          "ci_low": 0.05459603945486015,
+          "estimate": 0.05583089876890881,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.29658571428571434,
+            "ci_low": 0.15188025793650795,
+            "estimate": 0.22335714285714287,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.301827531733577,
+            "ci_low": 0.15879454806588733,
+            "estimate": 0.22826731458021862,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.23,
+            "ci_low": 0.09,
+            "estimate": 0.16,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.49,
+            "ci_low": 0.29,
+            "estimate": 0.39,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.38,
+            "ci_low": 0.2,
+            "estimate": 0.29,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.45,
+            "ci_low": 0.25,
+            "estimate": 0.35,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      },
+      "dense_bge_base_v1_5": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.03972982406122901,
+          "ci_low": 0.038208894844836326,
+          "estimate": 0.03891195756063098,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.3207660714285714,
+            "ci_low": 0.1752949404761905,
+            "estimate": 0.24449603174603174,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.3289796726884227,
+            "ci_low": 0.18585087821492233,
+            "estimate": 0.254301982657865,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.26,
+            "ci_low": 0.11,
+            "estimate": 0.18,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.51,
+            "ci_low": 0.32,
+            "estimate": 0.42,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.41,
+            "ci_low": 0.23,
+            "estimate": 0.32,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.48,
+            "ci_low": 0.29,
+            "estimate": 0.38,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      },
+      "dense_minilm_v1_0": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.015659141697542508,
+          "ci_low": 0.015453108506313583,
+          "estimate": 0.01556037798844045,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.2319611111111111,
+            "ci_low": 0.10572708333333333,
+            "estimate": 0.16411111111111112,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.2408380714591842,
+            "ci_low": 0.11779607374606584,
+            "estimate": 0.17421313577463707,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.18,
+            "ci_low": 0.06,
+            "estimate": 0.11,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.4102499999999997,
+            "ci_low": 0.23,
+            "estimate": 0.32,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.35,
+            "ci_low": 0.18,
+            "estimate": 0.26,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.4,
+            "ci_low": 0.21,
+            "estimate": 0.3,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_bge_balanced": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.09660640306676213,
+          "ci_low": 0.09320558859123412,
+          "estimate": 0.09487783756892895,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.3603960317460317,
+            "ci_low": 0.20905694444444442,
+            "estimate": 0.2813531746031746,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.3689353471527306,
+            "ci_low": 0.21786787873757604,
+            "estimate": 0.29095515595049465,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.29,
+            "ci_low": 0.13,
+            "estimate": 0.21,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.6,
+            "ci_low": 0.41,
+            "estimate": 0.5,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.48,
+            "ci_low": 0.28,
+            "estimate": 0.38,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.56,
+            "ci_low": 0.37,
+            "estimate": 0.46,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_bge_bm25_weighted": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.09652799764644442,
+          "ci_low": 0.09312648902203365,
+          "estimate": 0.09479988173989114,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.35077589285714283,
+            "ci_low": 0.19025138888888887,
+            "estimate": 0.2670515873015873,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.35382581607065045,
+            "ci_low": 0.19443668665550018,
+            "estimate": 0.27183996782608394,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.29,
+            "ci_low": 0.13,
+            "estimate": 0.21,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.52,
+            "ci_low": 0.34,
+            "estimate": 0.43,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.46,
+            "ci_low": 0.27,
+            "estimate": 0.36,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.5,
+            "ci_low": 0.31,
+            "estimate": 0.4,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_minilm_balanced": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.07283325316850096,
+          "ci_low": 0.07021599439290731,
+          "estimate": 0.07149970096710603,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.3082579365079364,
+            "ci_low": 0.1634243055555555,
+            "estimate": 0.23320238095238097,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.3148514145651094,
+            "ci_low": 0.17085835534971566,
+            "estimate": 0.2409828700071347,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.25,
+            "ci_low": 0.1,
+            "estimate": 0.17,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.54,
+            "ci_low": 0.35,
+            "estimate": 0.44,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.4,
+            "ci_low": 0.21,
+            "estimate": 0.3,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.49,
+            "ci_low": 0.3,
+            "estimate": 0.39,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      },
+      "hybrid_minilm_bm25_weighted": {
+        "answerable_queries": 100,
+        "latency_seconds": {
+          "ci_high": 0.0727782513415732,
+          "ci_low": 0.07016166831886221,
+          "estimate": 0.07144629425602034,
+          "n": 100
+        },
+        "metrics": {
+          "mrr_at_10": {
+            "ci_high": 0.29813501984126983,
+            "ci_low": 0.15670128968253969,
+            "estimate": 0.2250515873015873,
+            "n": 100
+          },
+          "mrr_at_50": {
+            "ci_high": 0.30181046994301464,
+            "ci_low": 0.16177780222866756,
+            "estimate": 0.22978421620870418,
+            "n": 100
+          },
+          "recall_at_1": {
+            "ci_high": 0.23,
+            "ci_low": 0.09,
+            "estimate": 0.16,
+            "n": 100
+          },
+          "recall_at_10": {
+            "ci_high": 0.52,
+            "ci_low": 0.33,
+            "estimate": 0.42,
+            "n": 100
+          },
+          "recall_at_5": {
+            "ci_high": 0.4,
+            "ci_low": 0.22,
+            "estimate": 0.31,
+            "n": 100
+          },
+          "recall_at_8": {
+            "ci_high": 0.49,
+            "ci_low": 0.29975,
+            "estimate": 0.39,
+            "n": 100
+          }
+        },
+        "queries": 100,
+        "unanswerable_excluded": 0
+      }
+    }
+  },
+  "lexical_cohort_used_for_selection": false,
+  "mrr_definition": "Reciprocal rank at common depths 10 and 50, zero beyond depth",
+  "new_api_calls": 0,
+  "primary_selection_cohort": "dev",
+  "status": "complete"
+}

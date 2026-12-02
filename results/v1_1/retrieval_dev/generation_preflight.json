@@ -1,0 +1,18 @@
+{
+  "api_cost_upper_bound_usd": 0.5536864,
+  "input_tokens_upper_bound": 467108,
+  "input_usd_per_million_tokens": 0.8,
+  "max_requests": 150,
+  "model_id": "qwen/qwen3.8-27b",
+  "new_model_calls": 0,
+  "output_tokens_per_request": 300,
+  "output_tokens_upper_bound": 45000,
+  "output_usd_per_million_tokens": 4.0,
+  "plan_sha256": "9ff52e5cb8ed88d4498249b8873378b632cedfaa218403c213f6dba394e5bc35",
+  "prompt_version": "retrieval-dev-v1",
+  "purpose": "synthetic retrieval-dev query generation only; no end-to-end dev inference",
+  "requires_explicit_run_it": true,
+  "sprint_ceiling_usd": 5,
+  "status": "awaiting_approval",
+  "target_accepted_queries": 100
+}

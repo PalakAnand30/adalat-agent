@@ -1,0 +1,15 @@
+{
+  "approval_scope": "Corrective continuation of the already explicitly approved 80-question/system/configuration pairs; original total call/token/USD ceilings retained",
+  "combined_cumulative_ceiling_usd": 2.5820096,
+  "generation_cumulative_ceiling_usd": 1.5820096000000001,
+  "generation_remaining_usd": 1.3783872000000001,
+  "known_sprint_usd": 0.2036224,
+  "original_combined_approval_sha256": "6697317b9d1763b762ac7cad8a3135473afdc5e6db8b90a1b1ffcdcbd7784d20",
+  "prior_generation_calls": 118,
+  "prior_generation_tokens": 133652,
+  "purpose": "Repair the approved dev execution, with shared prompt accounting; no new scientific candidate",
+  "remaining_generation_calls": 402,
+  "remaining_generation_token_allowance": 1508268,
+  "remaining_judge_calls": 357,
+  "sprint_ceiling_usd": 5
+}

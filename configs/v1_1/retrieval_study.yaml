@@ -1,0 +1,32 @@
+# Candidate investigation only; this is not a Phase C pre-registration.
+seed: 42
+index_root: data/indexes_v1_1
+outputs: results/v1_1/retrieval_dev
+cutoffs: [1, 5, 8, 10]
+bootstrap_resamples: 1000
+bootstrap_seed: 42
+candidate_k: 50
+rrf_constant: 60
+fusion_weights:
+  balanced: [1.0, 1.0]
+  bm25_weighted: [2.0, 1.0]
+selection:
+  primary: real_dev_recall_at_8
+  tie_break: real_dev_mrr_at_10
+  report_separately: [real_dev, synthetic, lexical_lookup]
+  unanswerable_gold_metrics: not_applicable
+stronger_encoder:
+  model_id: BAAI/bge-base-en-v1.5
+  revision: a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+  licence: MIT
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  passage_prefix: ""
+  max_sequence_tokens: 512
+  window_overlap_tokens: 64
+  batch_size: 32
+  threads: 4
+  device: cpu
+  normalize_embeddings: true
+  model_cache_dir: data/models/v1_1
+  model_card: https://huggingface.co/BAAI/bge-base-en-v1.5
+optional_reranker: deferred

@@ -138,3 +138,29 @@ enough for publication reproduction, so a clean clone does not need private trac
 `results/v1_1/phase_a/baseline.json` ties protected scientific files to `v1.0`.
 The archived `v1.0` checkout still reproduces its original documentation; the
 current checkout preserves its numerical results and renders the revised text.
+
+## Retrieval investigation on development data
+
+The separate investigation and its confidence intervals are generated from saved
+rankings, development answers and scoring records. These commands make no API
+calls and do not require model weights or retrieval indexes:
+
+```sh
+uv run --locked python scripts/retrieval_study.py check-report
+uv run --locked adalat-agent reproduce-publication --check
+```
+
+To regenerate its Markdown, JSON and diagnostic chart, use `scripts/retrieval_study.py
+report` with the same Python environment. The investigation records its input
+checksums and pinned embedding model metadata. Its cost snapshot is separate
+from the continuing sprint ledger. An initial credential-accounting error and
+its invalidated records are disclosed alongside the corrected evaluation.
+All development work uses new paths; the original test set and publication
+remain protected. New inference requires a separate saved preflight and explicit
+approval; these offline commands never authorize another test evaluation.
+
+The authorized continuation uses `scripts/continue_phase_b.py --confirm --env-file
+.env`. It retains the original approved request, token and spending ceilings;
+it does not authorize a fresh experiment. During quota waits, local progress is
+in `results/v1_1/cache/phase_b_worker.json` and `phase_b_worker.log`. It finishes
+only Phase B, verifies results, commits locally, and stops before the next phase.

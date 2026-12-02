@@ -1,0 +1,15 @@
+{
+  "inner_product": true,
+  "manifest_sha256": "a007993d35976bc5f6413fb5ab71d78ac86fef0b32ad5b4b67e0c1dd6ca33eee",
+  "model_id": "BAAI/bge-base-en-v1.5",
+  "model_max_sequence_tokens": 512,
+  "paragraphs": 11267,
+  "passage_prefix": "",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "query_prefix_tokens_reserved": 8,
+  "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "stored_windows_over_limit": 0,
+  "uncovered_non_whitespace_spans": 0,
+  "unit_norm_vectors": true,
+  "windows": 12203
+}

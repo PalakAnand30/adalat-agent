@@ -1,0 +1,9 @@
+{
+  "approved_cost_bound_usd": 0.5536864,
+  "authorization": "Owner answered Run it to the saved synthetic-query preflight",
+  "end_to_end_dev_inference_authorized": false,
+  "max_posts_including_retries": 150,
+  "plan_sha256": "9ff52e5cb8ed88d4498249b8873378b632cedfaa218403c213f6dba394e5bc35",
+  "scope": "synthetic retrieval-dev generation only",
+  "test_inference_authorized": false
+}

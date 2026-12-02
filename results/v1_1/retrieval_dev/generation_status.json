@@ -1,0 +1,14 @@
+{
+  "accepted_queries": 100,
+  "by_area": {
+    "bail_personal_liberty": 50,
+    "motor_accident_compensation": 50
+  },
+  "known_api_usd": 0.08200960000000002,
+  "post_requests": 154,
+  "queries_sha256": "058f9766343cd4d567c5d80a1ea3227c4d65ef4ef6540eb550731ca1947d1cd2",
+  "sprint_cap_usd": 5,
+  "status": "complete",
+  "target": 100,
+  "uncertain_api_usd": 0.0
+}

@@ -1,0 +1,11 @@
+{
+  "generation": "60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c",
+  "sha256": {
+    "data/indexes/60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c/bm25_tokens.jsonl": "a9135e8cc26e2eb6915be81f54f352e5da43febc61b19f74b18c85ce3736298e",
+    "data/indexes/60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c/dense.faiss": "06756474a9cb6ab27c9d77b715c9f9b0bd6b722f321f58fa98ddf8d42feadf32",
+    "data/indexes/60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c/manifest.json": "20d4d50091aaa2bbce8c4b692beabc9e62e0fcd1bc2fe2cffa0d261fed6c8e8a",
+    "data/indexes/60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c/records.jsonl": "0d0b9cccea67fd29546ab4dff5b94d9bd8a5dc0d5c111a241d82f50137fb90f4",
+    "data/indexes/60679f325febc0eb81435c7e49972c60c45e733599b3ebb346971570da9cdb0c/windows.jsonl": "11ef2758ebfb5d01dc60130596086b1e0ef6fc27eff8998c3416a7a61f100457",
+    "data/indexes/current.json": "9db75d1c0ddd04cce290f39d4bb5d1ff7ce1a18a3829849c16e6e29df6d1a0c9"
+  }
+}

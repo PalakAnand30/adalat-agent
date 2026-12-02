@@ -1,0 +1,100 @@
+{
+  "accepted_queries": 100,
+  "by_area": {
+    "bail_personal_liberty": 50,
+    "motor_accident_compensation": 50
+  },
+  "format_repairs": [
+    {
+      "candidate_id": "retrieval-synthetic-001",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-009",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-011",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-013",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-021",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-030",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-031",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-037",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-045",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-050",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-067",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-073",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-085",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-086",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-089",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-092",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-095",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-097",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-103",
+      "rule": "whitespace-only exact source-span restoration"
+    },
+    {
+      "candidate_id": "retrieval-synthetic-107",
+      "rule": "whitespace-only exact source-span restoration"
+    }
+  ],
+  "max_jaccard": 0.15,
+  "queries_sha256": "058f9766343cd4d567c5d80a1ea3227c4d65ef4ef6540eb550731ca1947d1cd2",
+  "query_text_changed_by_repair": false,
+  "screening_outcomes": {
+    "accepted": 100,
+    "lexical_overlap": 3,
+    "non_verbatim_evidence": 8
+  },
+  "source_records_preserved": true,
+  "status": "complete",
+  "target": 100
+}

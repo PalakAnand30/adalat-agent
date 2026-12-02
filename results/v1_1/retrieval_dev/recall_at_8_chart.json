@@ -1,0 +1,134 @@
+{
+  "dev": {
+    "bm25": {
+      "ci_high": 0.4666666666666667,
+      "ci_low": 0.1,
+      "estimate": 0.26666666666666666,
+      "n": 15
+    },
+    "dense_bge_base_v1_5": {
+      "ci_high": 0.43333333333333335,
+      "ci_low": 0.1,
+      "estimate": 0.23333333333333334,
+      "n": 15
+    },
+    "dense_minilm_v1_0": {
+      "ci_high": 0.4666666666666667,
+      "ci_low": 0.1,
+      "estimate": 0.26666666666666666,
+      "n": 15
+    },
+    "hybrid_bge_balanced": {
+      "ci_high": 0.6,
+      "ci_low": 0.16666666666666666,
+      "estimate": 0.36666666666666664,
+      "n": 15
+    },
+    "hybrid_bge_bm25_weighted": {
+      "ci_high": 0.5333333333333333,
+      "ci_low": 0.1,
+      "estimate": 0.3,
+      "n": 15
+    },
+    "hybrid_minilm_balanced": {
+      "ci_high": 0.6666666666666666,
+      "ci_low": 0.23333333333333334,
+      "estimate": 0.43333333333333335,
+      "n": 15
+    },
+    "hybrid_minilm_bm25_weighted": {
+      "ci_high": 0.7,
+      "ci_low": 0.26666666666666666,
+      "estimate": 0.4666666666666667,
+      "n": 15
+    }
+  },
+  "lexical_lookup": {
+    "bm25": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "estimate": 1.0,
+      "n": 30
+    },
+    "dense_bge_base_v1_5": {
+      "ci_high": 0.4,
+      "ci_low": 0.1,
+      "estimate": 0.23333333333333334,
+      "n": 30
+    },
+    "dense_minilm_v1_0": {
+      "ci_high": 0.4,
+      "ci_low": 0.1,
+      "estimate": 0.23333333333333334,
+      "n": 30
+    },
+    "hybrid_bge_balanced": {
+      "ci_high": 0.8666666666666667,
+      "ci_low": 0.5333333333333333,
+      "estimate": 0.7,
+      "n": 30
+    },
+    "hybrid_bge_bm25_weighted": {
+      "ci_high": 0.9333333333333333,
+      "ci_low": 0.6658333333333334,
+      "estimate": 0.8,
+      "n": 30
+    },
+    "hybrid_minilm_balanced": {
+      "ci_high": 0.9333333333333333,
+      "ci_low": 0.6333333333333333,
+      "estimate": 0.8,
+      "n": 30
+    },
+    "hybrid_minilm_bm25_weighted": {
+      "ci_high": 0.9333333333333333,
+      "ci_low": 0.7,
+      "estimate": 0.8333333333333334,
+      "n": 30
+    }
+  },
+  "synthetic": {
+    "bm25": {
+      "ci_high": 0.45,
+      "ci_low": 0.25,
+      "estimate": 0.35,
+      "n": 100
+    },
+    "dense_bge_base_v1_5": {
+      "ci_high": 0.48,
+      "ci_low": 0.29,
+      "estimate": 0.38,
+      "n": 100
+    },
+    "dense_minilm_v1_0": {
+      "ci_high": 0.4,
+      "ci_low": 0.21,
+      "estimate": 0.3,
+      "n": 100
+    },
+    "hybrid_bge_balanced": {
+      "ci_high": 0.56,
+      "ci_low": 0.37,
+      "estimate": 0.46,
+      "n": 100
+    },
+    "hybrid_bge_bm25_weighted": {
+      "ci_high": 0.5,
+      "ci_low": 0.31,
+      "estimate": 0.4,
+      "n": 100
+    },
+    "hybrid_minilm_balanced": {
+      "ci_high": 0.49,
+      "ci_low": 0.3,
+      "estimate": 0.39,
+      "n": 100
+    },
+    "hybrid_minilm_bm25_weighted": {
+      "ci_high": 0.49,
+      "ci_low": 0.29975,
+      "estimate": 0.39,
+      "n": 100
+    }
+  }
+}

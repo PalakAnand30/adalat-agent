@@ -96,3 +96,22 @@ caches, credentials or private model reasoning. Normalized judge decisions,
 final answers and public tool actions are included for audit and arithmetic
 reproduction. This data notice does not grant a new licence over third-party
 model assets or silently assign a software licence to the repository.
+
+## Additional retrieval development assets
+
+The development investigation uses
+[`BAAI/bge-base-en-v1.5`](https://huggingface.co/BAAI/bge-base-en-v1.5),
+revision `a5beb1e3e68b9ab74eb54cfd186867f64f240e1a`, under the model card's
+MIT licence. Its documented query instruction is applied to queries only;
+passages receive no prefix. Downloaded weights and newly derived embeddings
+stay in ignored directories. The new index manifest records asset checksums,
+window settings and runtime provenance separately from the original index.
+
+The new retrieval-development questions and evidence quotes derive from the
+same Dattam Labs CC BY 4.0 corpus. They were drafted by the configured API
+model and screened automatically, without independent human verification.
+The saved selection policy excludes entire test-gold documents through an
+ID-only projection, and also excludes dev-gold documents. Raw draft records
+remain available; whitespace-only evidence-quote restoration is recorded
+separately and does not change question wording. Corpus attribution and the
+limitations on inferred legal relevance continue to apply.

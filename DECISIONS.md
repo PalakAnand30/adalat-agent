@@ -132,3 +132,109 @@ Prepare the exact GitHub About description/topics without editing the remote.
 The GitHub CLI is absent in this workspace. Finish lint, the full test suite and
 publication reproduction, commit locally with a conventional message, then stop.
 Neither the tag nor the commit is pushed without a new explicit request.
+
+## v1.1 retrieval investigation — development only (in progress)
+
+Keep the original corpus, index, test questions, predictions, scores and scientific
+settings read-only. New experiments use `configs/v1_1/`,
+`data/indexes_v1_1/` and `results/v1_1/`. Verify the baseline hashes before
+work and each development episode. The only permitted test-label access is
+an automatic projection of paragraph IDs to exclude entire test-gold documents
+from synthetic source sampling; no test question, answer or gold text informs
+selection. Also exclude dev-gold documents from synthetic sampling to keep the
+two cohorts distinct.
+
+Sample one paragraph per document, with fixed seed and interleaved legal areas.
+Require a natural paraphrased question and an exact supporting quote. Record
+word-set Jaccard at most 0.15 and question lengths in the saved policy. Preserve
+the API drafts. Restore only whitespace differences when every non-whitespace
+character matches a contiguous source span; never repair substantive content
+or question wording. The first approved physical-POST limit was reached before
+the target count. The owner subsequently approved the saved bounded extension;
+both authorizations and all charges remain recorded. Generation and the later
+development evaluation have distinct approval scopes.
+
+Audit prefixes, token-window coverage, vector norms and index similarity before
+attributing poor retrieval to a setup error. Compare the original MiniLM with
+one stronger CPU encoder, BGE base English v1.5, pinned to the revision in the
+new configuration and data notice. Follow its official query-only instruction,
+reserve instruction tokens in query windows, and retain overlapping passage
+windows mapped to the original paragraph IDs. Use exact inner-product search
+over normalized embeddings. Keep optional E5 and cross-encoder experiments
+deferred to limit candidate search, CPU time and added complexity.
+
+Compare lexical, dense and hybrid rankings with equal candidate depths; test
+balanced RRF and a single BM25-weighted alternative. Preserve the dense window
+offsets when constructing hybrid snippets, matching the original behavior.
+Report Recall@1/5/8/10 and reciprocal ranks at common depths 10 and 50, with
+question-bootstrap intervals. Exclude unanswerable questions from retrieval
+gold metrics. Report real dev, synthetic and the old lexical diagnostic as
+separate cohorts. Choose the two end-to-end candidates by real-dev Recall@8,
+then real-dev MRR@10, with a stable name tie-break; neither synthetic nor lexical
+diagnostic scores decide this shortlist.
+
+The pending end-to-end development plan uses the unchanged S2/S4 prompts,
+generation limits and evaluator. Alternate the two existing credential
+environment variables, share response caching, and enforce the shared USD 5
+sprint ledger. A separate printed preflight and owner approval are required
+before this API work. Include judging explicitly in that approval, with a
+bounded call allowance and additional spending caps, rather than assuming
+the earlier synthetic-generation approval covers it. No test evaluation or
+Phase C pre-registration is authorized by Phase B.
+
+The development driver initially paused on any model error. A locally rejected
+over-limit request exposed that unnecessary pause. Retain that terminal answer
+as a measured failure and continue the remaining approved episodes, without
+retrying it or changing the agent, prompts, limits or evaluator. Record the
+driver resume and per-session source hashes; this changes scheduling, not
+scientific settings. Cost exhaustion still pauses the run.
+
+Further diagnosis superseded the initial interpretation of those errors. The
+new two-client credential wrapper delegated admission bounds to the first
+client while completing some calls through the second. Independent adaptive
+prefix observations could disagree, including during evidence clipping. This
+was an implementation error in the new wrapper, not a retrieval result. Mark
+the initial end-to-end execution invalid; preserve its answers, scores, source
+hashes and costs for audit. It does not enter configuration selection or the
+reported semantic comparisons.
+
+Both credentials now share the same `PromptBudget` object, reproducing one
+original ModelClient's behavior across key changes. A regression test observes
+a prefix through either client and verifies that both admission bounds agree.
+Repeat the same approved development pairs in a new output directory, using
+cached identical requests where applicable. No agent prompt, model setting,
+scientific limit, gold label or evaluator is changed. Durable counters include
+the invalid attempt and cap the corrective continuation at the original total
+generation calls and token allowance, total judge calls, role spending limits
+and sprint ceiling. The printed repair preflight records remaining allowances;
+this is a bounded repair of the approved comparison, not another candidate
+experiment. Comparative costs use the corrected execution, and the report
+separately discloses invalidated setup charges and total sprint spending.
+
+Provider quota rejections are operational interruptions, not completed semantic
+answers. Preserve them in append-only history and resume only HTTP-429 episodes;
+never retry a normally completed answer. Directly try the other available key
+on rejection, and do not advance credential rotation for a cache hit. Saved
+provider messages subsequently confirmed daily token limits on both distinct
+credential organizations. Respect each reported refill time, waiting in bounded
+intervals without new model calls or increased spending limits. Keep the pending
+request in memory while waiting so its completed trajectory does not need to
+restart repeatedly. Record routing attempts and external quota queue durations.
+Shared counters count backend attempts across fallback, corrections and scoring;
+definitively rejected requests consume a call slot but generate no tokens.
+
+Reported active latency excludes explicitly recorded external quota queues,
+matching the exclusion of idle gaps in the original evaluation, and retains
+HTTP retry waits and earlier recorded attempt time. Full raw timing and queue
+durations remain available separately. A single local continuation script owns
+the remaining sequential API work, generates the report from saved inputs,
+checks unchanged sources and frozen artifacts, runs lint/tests/offline
+reproduction, and commits only Phase B paths. It stops if guards fail and never
+starts Phase C or pushes remotely. Its live status and quota cooldowns are local
+operational files under the ignored response-cache directory.
+
+## v1.1 retrieval investigation — completed
+
+Recommend `hybrid_minilm_balanced` from the saved development comparison. The rule uses mean S2/S4 answerable correctness, then the predeclared real-dev retrieval shortlist order. Full estimates and paired intervals are in `results/v1_1/retrieval_investigation.md`; selection is provisional and does not establish a held-out improvement. No abstention-instruction candidate was tested. The initial wrapper error is disclosed and its invalidated answers excluded. Quota failures are retained as append-only attempts and resumed with direct key fallback and shared prompt accounting. External quota queueing is separately logged and excluded from active latency, while HTTP retries and earlier recorded attempt time remain included. Normally completed answers are never retried. No test evaluation occurred.
+
+Finish local lint, tests and offline reproduction before the local commit. Stop here; Phase C requires the owner's next instruction, a committed pre-registration and separate API cost approval. Do not push.

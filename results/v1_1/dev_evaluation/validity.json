@@ -1,0 +1,14 @@
+{
+  "affected_scope": "All end-to-end dev outputs of this initial execution; retrieval comparisons unaffected",
+  "corrected_outputs": "results/v1_1/dev_evaluation_corrected",
+  "episodes": 80,
+  "generation_calls_counted_toward_original_approval": 118,
+  "generation_tokens_counted_toward_original_approval": 133652,
+  "judge_calls_counted_toward_original_approval": 43,
+  "known_sprint_usd_after_initial_attempt": 0.2036224,
+  "local_admission_model_errors": 24,
+  "preserved_predictions_sha256": "a8efa87ca8f3ab5088be1ab11c4d934cfb9b9918ee2b7bafdcf12d8102251319",
+  "preserved_scores_sha256": "c2017c1a8aaf05022060347cee95a6074f65fecbcf3259cfa90bccbe7a316097",
+  "reason": "New credential wrapper had independent PromptBudget state per key; admission and completion could disagree",
+  "valid": false
+}

@@ -1,0 +1,35 @@
+{
+  "actual_index_truncation_detected": false,
+  "candidate_k_per_retriever": 50,
+  "dense_windows": 15633,
+  "faiss_class": "IndexFlatIP",
+  "faiss_metric": 0,
+  "inner_product": true,
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_max_sequence_tokens": 256,
+  "norms": {
+    "max": 1.0000001192092896,
+    "mean": 1.0,
+    "min": 0.9999998807907104,
+    "unit_length": true
+  },
+  "paragraph_reduction": "Maximum window cosine per paragraph before fusion",
+  "paragraph_token_quantiles": {
+    "p100": 5412.0,
+    "p50": 142.0,
+    "p95": 572.6999999999989
+  },
+  "paragraphs": 11267,
+  "passage_prefix": "",
+  "prefix_required": false,
+  "prefix_source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+  "query_prefix": "",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "rrf_constant": 60,
+  "scope": "Mechanical corpus/index audit; no test-level semantic inspection",
+  "simple_setup_bug_found": false,
+  "stored_windows_over_limit": 0,
+  "uncovered_non_whitespace_spans": 0,
+  "whole_paragraph_over_limit_count": 2842,
+  "whole_paragraph_over_limit_fraction": 0.2522410579568652
+}

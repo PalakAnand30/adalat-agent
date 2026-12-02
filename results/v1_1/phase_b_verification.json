@@ -1,0 +1,38 @@
+{
+  "approval_usage": {
+    "generation": {
+      "conservative_tokens_used": 825716,
+      "logical_calls": 433
+    },
+    "judge": {
+      "conservative_tokens_used": 124865,
+      "logical_calls": 153
+    }
+  },
+  "checks": {
+    "pytest": {
+      "exit_code": 0,
+      "summary": [
+        "283 passed in 16.65s"
+      ]
+    },
+    "reproduction": {
+      "exit_code": 0,
+      "summary": [
+        "}"
+      ]
+    },
+    "ruff": {
+      "exit_code": 0,
+      "summary": [
+        "All checks passed!"
+      ]
+    }
+  },
+  "known_sprint_usd": 0.6244631999999999,
+  "new_test_evaluations": 0,
+  "recommended_configuration": "hybrid_minilm_balanced",
+  "test_sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c",
+  "test_unchanged": true,
+  "uncertain_sprint_usd": 0.0
+}
