@@ -304,6 +304,11 @@ def _reproduce(root, *, check):
         from .retrieval_investigation import generate as check_retrieval_investigation
 
         retrieval_study = check_retrieval_investigation(root, check=check)
+    posthoc_result = None
+    if (root / "results/v1_1/test_evaluation/metrics.json").exists():
+        from .posthoc import generate as posthoc_generate
+
+        posthoc_result = posthoc_generate(root, check=check)
     directory, rows, histories, judged, traces, paragraphs = load_release(root)
     metrics = json.loads((root / "results/metrics.json").read_text())
     _, bundle_manifest = checked_bundle(root)
@@ -462,6 +467,7 @@ def _reproduce(root, *, check):
         "tables": len(list((root / "results/tables").glob("*.csv"))),
         "human_verified": False,
         "v1_1_retrieval": retrieval_study,
+        "v1_1_test": posthoc_result,
     }
 
 
@@ -665,4 +671,12 @@ Credentials, full PDFs, model weights and response caches stay local.
 [Full report](results/report.md) · [Charts](results/charts/) ·
 [Failure examples](results/error_examples.md) · [CV bullets](cv_bullets.md)
 """
+    if (root / "results/v1_1/test_evaluation/metrics.json").exists():
+        from .posthoc import summary
+
+        text = text.replace(
+            "## Try it without API keys",
+            summary(root, brief=True) + "## Try it without API keys",
+            1,
+        )
     (root / "README.md").write_text(text.replace("\n debugging", "\ndebugging"), encoding="utf-8")

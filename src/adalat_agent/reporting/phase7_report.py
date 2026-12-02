@@ -468,6 +468,10 @@ def render(root, metrics, analysis, retrieval):
         "![Primary failure categories](charts/failure_taxonomy.png)\n\n"
         "Each chart also has an SVG export.\n\n" + limitations
     )
+    if (root / "results/v1_1/test_evaluation/metrics.json").exists():
+        from .posthoc import summary
+
+        report += "\n" + summary(root, brief=False)
     (root / "results/report.md").write_text(report, encoding="utf-8")
     (root / "results/phase7/findings.md").write_text(
         findings.replace("(phase7/issue_review.json)", "(issue_review.json)") + limitations,

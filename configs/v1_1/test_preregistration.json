@@ -1,0 +1,214 @@
+{
+  "abstention_instruction_changed": false,
+  "agent": {
+    "budgets": {
+      "max_output_tokens_per_call": 2048,
+      "max_read_paragraphs": 15,
+      "max_steps": 12,
+      "max_tool_result_characters": 2500,
+      "max_total_tokens": 32000,
+      "truncation_marker": "[TRUNCATED: tool result exceeds configured character limit]",
+      "validation_error_retries": 1
+    },
+    "disclaimer": "This is a research prototype, not legal advice.",
+    "prompt_version": "agent-v7",
+    "seed": 42,
+    "temperature": 0.0,
+    "tools": [
+      "search_judgments",
+      "read_document",
+      "get_citations",
+      "lookup_case",
+      "finish"
+    ],
+    "trace_dir": "results/traces"
+  },
+  "bootstrap": {
+    "confidence_level": 0.95,
+    "resamples": 1000,
+    "seed": 42
+  },
+  "cache_policy": "Test-only cache; no v1.0 test cache; resume identical requests only",
+  "configuration": "hybrid_minilm_balanced",
+  "dev_evidence_sha256": "be74e6049354b4be2a0ec822a27d78c2e7a4a9a774b343825441bdf2a14c1550",
+  "dev_selection_evidence": {
+    "hybrid_minilm_balanced": {
+      "S2": {
+        "ci_high": 0.5,
+        "ci_low": 0.1,
+        "estimate": 0.3,
+        "n": 15
+      },
+      "S4": {
+        "ci_high": 0.6333333333333333,
+        "ci_low": 0.16666666666666666,
+        "estimate": 0.4,
+        "n": 15
+      }
+    },
+    "hybrid_minilm_bm25_weighted": {
+      "S2": {
+        "ci_high": 0.4341666666666659,
+        "ci_low": 0.1,
+        "estimate": 0.26666666666666666,
+        "n": 15
+      },
+      "S4": {
+        "ci_high": 0.6,
+        "ci_low": 0.16666666666666666,
+        "estimate": 0.36666666666666664,
+        "n": 15
+      }
+    }
+  },
+  "execution_policy": "One fixed evaluation; preserve attempts; resume quota interruptions; never retry normally completed answers",
+  "failure_policy": "primary-failure-v1; original rules then fixed AI residual review",
+  "failure_review_limitations": "Residual review uses saved judge decisions and answer/gold-point text; it is not independent gold/judge validation",
+  "interpretation": "Dev-selected replication; no new retriever was selected",
+  "judge": {
+    "format_attempts": 4,
+    "max_output_tokens": 900,
+    "model": {
+      "api_key_env": "GROQ_API_KEY2",
+      "availability": "catalogue_verified",
+      "backend": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "base_url_env": null,
+      "context_window": 131072,
+      "input_usd_per_million_tokens": 0.8,
+      "json_mode": "object",
+      "max_input_tokens": 7000,
+      "model_id": "qwen/qwen3.8-27b",
+      "output_usd_per_million_tokens": 4.0,
+      "pricing_source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+      "request_options": {
+        "reasoning_effort": "none",
+        "reasoning_format": "hidden"
+      },
+      "request_timeout_seconds": 120,
+      "revision": null,
+      "tool_protocol": "json"
+    },
+    "rubric": "judge-v2-ai-reference",
+    "seed": 42,
+    "temperature": 0
+  },
+  "label": "v1.1, configuration selected on dev after v1.0 results",
+  "model": {
+    "api_key_env": "GROQ_API_KEY2",
+    "availability": "catalogue_verified",
+    "backend": "groq",
+    "base_url": "https://api.groq.com/openai/v1",
+    "base_url_env": null,
+    "context_window": 131072,
+    "input_usd_per_million_tokens": 0.8,
+    "json_mode": "object",
+    "max_input_tokens": 7000,
+    "model_id": "qwen/qwen3.8-27b",
+    "output_usd_per_million_tokens": 4.0,
+    "pricing_source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+    "request_options": {
+      "reasoning_effort": "none",
+      "reasoning_format": "hidden"
+    },
+    "request_timeout_seconds": 120,
+    "revision": null,
+    "tool_protocol": "json"
+  },
+  "outputs": "results/v1_1/test_evaluation",
+  "phase_approval": "Owner requested continue to Phase C",
+  "questions_per_system": 60,
+  "retrieval": {
+    "bm25": {
+      "b": 0.75,
+      "epsilon": 0.25,
+      "implementation": "rank_bm25",
+      "k1": 1.5
+    },
+    "dense": {
+      "batch_size": 32,
+      "device": "cpu",
+      "index_type": "IndexFlatIP",
+      "max_sequence_tokens": 256,
+      "model_cache_dir": "data/models",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "normalize_embeddings": true,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "threads": 4,
+      "window_overlap_tokens": 32
+    },
+    "fusion": {
+      "candidate_k": 50,
+      "method": "reciprocal_rank_fusion",
+      "rank_constant": 60
+    },
+    "index_dir": "data/indexes",
+    "sanity": {
+      "min_paragraph_words": 60,
+      "queries": 30,
+      "query_words": 12,
+      "recall_at": [
+        1,
+        5,
+        8,
+        10
+      ],
+      "seed": 42
+    },
+    "top_k": 8
+  },
+  "retrieval_changed_from_v1_0": false,
+  "routing": "Shared prompt accounting; provider cooldowns excluded from active latency and separately logged",
+  "s5_generation_upper_bound_usd": 6.254592,
+  "s5_included": false,
+  "s5_omission": "Its full conservative generation bound exceeds the USD 1 extra allowance",
+  "source_sha256": {
+    "configs/agent.yaml": "6c1021de1378e832e0ea7bb8ba102649574fb64a804180bbd36d45466a3a8b74",
+    "configs/data.yaml": "5600fddc2ca06e3d09bcff66e01506fe688c750eed16d5574bb59ebecf0580d2",
+    "configs/eval.yaml": "db8db3a834e4c1e43cb041f631adf4ce2bf72f38adc05678f67d79cd55d5f8dd",
+    "configs/models.yaml": "db16112db78267ec4d9e20041d2494b93c88626401036f313b67d79102b65f6c",
+    "configs/retrieval.yaml": "01f0c5ea4e401e88f0dec8c442ac3276267ce254aa84bd65db3b7912ee351022",
+    "src/adalat_agent/agent/__init__.py": "c9ccf2c9f7ab21a23753938c81a2b82b1eca6c2fe822b7e1879b152c9572597b",
+    "src/adalat_agent/agent/loop.py": "568ece9fad9927be96539fc3edada7df96c73a4d20e60ba54861dc0981d9502e",
+    "src/adalat_agent/agent/prompts.py": "2fb51a51e427d86f265756c161405b0a29e7392942aa722566b9e2e25beb21fe",
+    "src/adalat_agent/agent/trace.py": "9b4a388b37929c354ac6069611a92abf77cc6d59cda56660e5a202fffaa0582d",
+    "src/adalat_agent/agent/workflow.py": "f705f1d09712327ce2b3c64f999faddcde38d065405fe5192ba88b48d035364f",
+    "src/adalat_agent/baselines/__init__.py": "dae1798a43075a1014f39e8b55a26c47c8dd5f188feaa41193be00062ce4be61",
+    "src/adalat_agent/baselines/systems.py": "5e07ec3453dea83792197ef83276ad0f941b71550b0af82dfc0c9f0d13f60b82",
+    "src/adalat_agent/config.py": "3d360bca64eb106a94ea9ae5f57bd66ef7145ed1c35b2d4a2990300686e54695",
+    "src/adalat_agent/eval/bootstrap.py": "2dba3dc37505b181d8463512cd2b08efc7d56a98fe4a717d2eae83ccca2f853b",
+    "src/adalat_agent/eval/failures.py": "3370a1a31cb5e0232fc7f75f92ad962d78e25f990ded0dca6c33c9a8d046229b",
+    "src/adalat_agent/eval/judging.py": "698d993f96691d76ee8c5d7931aecb1bf6f9c9ad0867ab51aee36dc5c4b1e3aa",
+    "src/adalat_agent/eval/ledger.py": "9d4e1d77781f7ab2250b8a67be5eafa5674cce9369676a9536f63820593d5a32",
+    "src/adalat_agent/eval/metrics.py": "da980c97ddbdf900c030361a7913c423d7264fdeb306c899885579b93e190b3d",
+    "src/adalat_agent/eval/phase6.py": "923ccd4531bd9f55b16572e6e0cbd86d1a605462e31144658ace90cf199d303a",
+    "src/adalat_agent/eval/posthoc.py": "d2a4d49f5a97f5ee1ad2377831f5b770fa8d6ced6276044ca2e2c919fb01fb9d",
+    "src/adalat_agent/eval/posthoc_metrics.py": "6ebb3307b5a1c1a3a3627132ce3415c8a769b74b6a62cb86819b1a224c21d3f3",
+    "src/adalat_agent/eval/posthoc_protocol.py": "017068a9b35136b462433ece851dc3bd0e15441855f6839a15a6fe38b0bbfece",
+    "src/adalat_agent/models/__init__.py": "a71467fbc4b95bb6ae86888e57de478cceccc514573cf5f75eb88587e373bf5d",
+    "src/adalat_agent/models/budget.py": "73a91e9c9478592f2f3688b0cb6e91d8ee4aaf58cf176511d872f95f79deb03c",
+    "src/adalat_agent/models/cache.py": "dc9c0ca26254754708353efc644930c5a8a7579d76d9443c0fbb2129206006a7",
+    "src/adalat_agent/models/client.py": "7c67cf44c09dc2f96186f0c52e62b1870afeafffafa5a5d85d18527da8fbe7ce",
+    "src/adalat_agent/models/fixture.py": "427aab063798da8fc94dd761c047d0270c027b5c21cafcc4e7d058446d28e1e9",
+    "src/adalat_agent/retrieval/core.py": "069a87e8ad5daef60d54f0591e79f750a0f8c6740361740e2ab9c11223ee2abd",
+    "src/adalat_agent/retrieval/dev_evaluation.py": "556e4ce9e926cca80724313c781703587c5322b78240c61893172003b9e6a3ba",
+    "src/adalat_agent/retrieval/embeddings.py": "96833383ddf6db2cdccfa7977e9947ea6cce09a92c3e44b15e3cfb83ddd74ec6",
+    "src/adalat_agent/retrieval/store.py": "4b2b497c2d4b07754f01d6b970bfb77333d098402d9b9e05ee333ec927da188b",
+    "src/adalat_agent/schemas.py": "e710faeafcfbc6733cb1f6eeb775725b94296f759625490b68e2357ac216c464",
+    "src/adalat_agent/tools/__init__.py": "ce51730b024a6b233a2a6352422d3e372192648f4ca6b6a3132a0fef5e84a4f5",
+    "src/adalat_agent/tools/runtime.py": "f3a2e5560a216e9ae7714b4817f3399e12ae20395d165d25dda5f14961eaed5d",
+    "src/adalat_agent/tools/schemas.py": "15a91eb9720a7c6b8003b10a60627677203c90b30724f6b9bf9a63df0fc875f7",
+    "uv.lock": "970383f396bdc2e4d263f9fcbc00ec07f1991a46b43e948e0ea929123334cc15"
+  },
+  "stage_usd_caps": {
+    "failure_review": 0.4,
+    "generation": 2.4,
+    "judge": 1.2
+  },
+  "systems": [
+    "S2",
+    "S4"
+  ],
+  "test_file": "results/release/inputs/test.jsonl",
+  "test_sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+}

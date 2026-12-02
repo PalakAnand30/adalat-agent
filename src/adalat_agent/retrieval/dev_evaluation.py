@@ -109,13 +109,24 @@ def prepare_dev(root):
 class KeyPool:
     """Alternate configured credentials without changing the scientific model settings."""
 
-    def __init__(self, root, model, ledger, env_file=None, *, allowance=None, wait_for_quota=False):
+    def __init__(
+        self,
+        root,
+        model,
+        ledger,
+        env_file=None,
+        *,
+        allowance=None,
+        wait_for_quota=False,
+        cache_directory=None,
+    ):
         load_env_file(env_file)
         keys = [k for k in (model.api_key_env, "GROQ_API_KEY") if os.environ.get(k)]
         keys = list(dict.fromkeys(keys))
         if not keys:
             raise ValueError("No configured API credentials")
-        cache = ResponseCache(root / "results/v1_1/cache/responses")
+        self.cache_directory = cache_directory or root / "results/v1_1/cache/responses"
+        cache = ResponseCache(self.cache_directory)
         self.clients = [
             HTTPModelClient(model.model_copy(update={"api_key_env": k}), cache, ledger)
             for k in keys
@@ -129,7 +140,6 @@ class KeyPool:
         self.wait_for_quota = wait_for_quota
         self.quota_path = root / "results/v1_1/cache/credential_availability.json"
         self.cooldowns = json.loads(self.quota_path.read_text()) if self.quota_path.exists() else {}
-        self.cache_directory = root / "results/v1_1/cache/responses"
 
     def __getattr__(self, name):
         return getattr(self.clients[0], name)

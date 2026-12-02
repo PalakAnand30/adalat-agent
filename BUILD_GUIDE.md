@@ -78,7 +78,7 @@ not legal advice.
 ## New evaluations
 
 For the v1.1 sprint, [ADALAT_V1_1_SPEC.md](ADALAT_V1_1_SPEC.md) Section 0 takes
-precedence: only the documentation review is currently authorized. Keep the
+precedence. Documentation and development investigation are complete. Keep the
 existing test questions, gold and v1.0 predictions/scores frozen. Investigations
 use dev only; a later test evaluation needs explicit phase approval and a
 configuration committed before evaluation. Every API task requires an estimate
@@ -164,3 +164,24 @@ The authorized continuation uses `scripts/continue_phase_b.py --confirm --env-fi
 it does not authorize a fresh experiment. During quota waits, local progress is
 in `results/v1_1/cache/phase_b_worker.json` and `phase_b_worker.log`. It finishes
 only Phase B, verifies results, commits locally, and stops before the next phase.
+
+## Pre-registered post-hoc test comparison
+
+The selected configuration is registered in `configs/v1_1/test_preregistration.json`
+and committed with the corresponding decision-log section before test inference.
+The study retains balanced MiniLM retrieval, so this is a post-hoc replication;
+it cannot attribute score changes to a new retrieval configuration.
+
+```sh
+uv run --locked python scripts/phase_c.py preflight
+# Only after explicit approval of the printed estimate:
+uv run --locked python scripts/phase_c.py run --confirm --env-file .env
+```
+
+The single fixed S2/S4 evaluation has separate output, cache and counter paths.
+It resumes quota interruptions and never retries a normally completed answer.
+Local status is in `results/v1_1/cache/phase_c_worker.json`. The continuation
+generates the comparison, verifies it, commits locally and stops before Phase D.
+After completion, `scripts/phase_c.py check-report` reproduces all new metrics
+without credentials or model assets. The ordinary publication check verifies
+both original and post-hoc results and the generated README/report sections.
