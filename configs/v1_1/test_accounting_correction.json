@@ -1,0 +1,21 @@
+{
+  "completed_pairs_retained": 4,
+  "discovery": "Static accounting inspection before any judging; unrelated to test answer quality",
+  "generation_outputs_invalidated": [],
+  "judging_had_started": false,
+  "normally_completed_answers_rerun": false,
+  "original_registration_sha256": "3465d8c8fbdd48ffc6ff3bb2443f387ead962904d3f7091f7d2df81859425a58",
+  "reason": "Judge coverage/faithfulness substage could overwrite the billing-stage tag; enforce role tag after context merge",
+  "scientific_parameters_unchanged": true,
+  "source_corrections": {
+    "src/adalat_agent/eval/posthoc.py": {
+      "new_sha256": "10cd8b1e1420c82c6c4e33cc109ebd90df4ae1eca2c9a246f5ab3937a8384bbb",
+      "old_sha256": "d2a4d49f5a97f5ee1ad2377831f5b770fa8d6ced6276044ca2e2c919fb01fb9d"
+    },
+    "src/adalat_agent/eval/posthoc_protocol.py": {
+      "new_sha256": "851e620b47d5d1fc39a04090052b1861797cddd01c743d9f88df2f8121ad3769",
+      "old_sha256": "017068a9b35136b462433ece851dc3bd0e15441855f6839a15a6fe38b0bbfece"
+    }
+  },
+  "unchanged_scientific_parameters_sha256": "e925d78d037c5c93bdb2a8842963b11e73905b0058e51ecfee1f0964283271c8"
+}

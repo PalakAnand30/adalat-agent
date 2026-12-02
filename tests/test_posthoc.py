@@ -131,6 +131,20 @@ def test_stage_cap_cannot_spend_another_stage_allowance(tmp_path):
     assert len(read_jsonl(ledger_path)) == 2
 
 
+def test_judge_substage_cannot_override_billing_stage(tmp_path):
+    from types import SimpleNamespace
+
+    class Pool:
+        def complete(self, *args, **kwargs):
+            return SimpleNamespace(model_dump=lambda: {"fixture": True})
+
+    ledger = SimpleNamespace(context={})
+    judge = posthoc.TestJudge(tmp_path, Pool(), ledger, "judge")
+    judge.call([], {"split": "test", "stage": "coverage", "task_id": "fixture", "system_id": "S2"})
+    assert ledger.context["stage"] == "judge"
+    assert ledger.context["judge_substage"] == "coverage"
+
+
 def prediction(task, system, question, answerable, trace):
     return Prediction(
         task_id=task,

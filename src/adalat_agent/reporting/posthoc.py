@@ -163,6 +163,10 @@ def derive(root):
     ]
     if (directory / "adjudications.jsonl").exists():
         sources.append(directory / "adjudications.jsonl")
+    correction_path = root / "configs/v1_1/test_accounting_correction.json"
+    correction = json.loads(correction_path.read_text()) if correction_path.exists() else None
+    if correction:
+        sources.append(correction_path)
     sources += [root / name for name in events]
     return {
         "label": LABEL,
@@ -185,6 +189,7 @@ def derive(root):
             "ceiling_usd": 5,
         },
         "sources_sha256": {str(p.relative_to(root)): sha256_file(p) for p in sources},
+        "operational_correction": correction,
     }
 
 
@@ -326,6 +331,16 @@ def render(metrics, *, heading=True):
         "Cells show estimates [95% question-bootstrap CI].\n\n"
     )
     systems = metrics["versions"]
+    if metrics.get("operational_correction"):
+        fix = metrics["operational_correction"]
+        text += (
+            "A billing-stage metadata bug was corrected before judging began. "
+            f"The {fix['completed_pairs_retained']} completed generation pairs were retained; "
+            "no completed answer was rerun. Scientific settings and the original "
+            "registration stayed unchanged. The correction enforces the already approved "
+            "stage cost limits and is documented in the decision log and "
+            "`configs/v1_1/test_accounting_correction.json`.\n\n"
+        )
     names = [(version, s) for s in ("S2", "S4") for version in ("v1.0", "v1.1")]
     measures = [
         m for m, v in systems["v1.1"]["S2"].items() if isinstance(v, dict) and "estimate" in v

@@ -135,6 +135,12 @@ def run_generation(root, *, confirm=False, env_file=None):
     )
     if state["preflight_sha256"] != sha256_file(directory / "preflight.json"):
         raise ValueError("Cannot resume with another approval")
+    runtime = agent_provenance(root)
+    sessions = state.setdefault(
+        "execution_sessions", [{"runtime": state["runtime"], "completed_at_start": 0}]
+    )
+    if records:
+        sessions.append({"runtime": runtime, "completed_at_start": len(done)})
     corpus = None
     state["status"] = "running"
     write_json(path, state)
@@ -154,7 +160,7 @@ def run_generation(root, *, confirm=False, env_file=None):
                 f"{system}-{q['id']}",
                 {
                     "split": "test",
-                    "runtime": state["runtime"],
+                    "runtime": runtime,
                     "registration_sha256": approval["preregistration_sha256"],
                     "registration_commit": commit,
                     "test_sha256": registration["test_sha256"],
@@ -242,7 +248,12 @@ class TestJudge:
     def call(self, msgs, context):
         if context["split"] != "test":
             raise ValueError("Unexpected split in pre-registered scoring")
-        self.ledger.context = {"phase": "C", "stage": self.stage, **context}
+        self.ledger.context = {
+            **context,
+            "phase": "C",
+            "stage": self.stage,
+            "judge_substage": context.get("stage"),
+        }
         response = self.pool.complete(
             msgs, [], max_output_tokens=MAX_OUTPUT, seed=42, temperature=0.0
         )

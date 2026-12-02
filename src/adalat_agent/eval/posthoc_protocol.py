@@ -158,12 +158,56 @@ def register(root):
     return record
 
 
+def operational_correction(root, record):
+    """A committed, disclosed bookkeeping fix cannot change any registered setting."""
+    path = root / "configs/v1_1/test_accounting_correction.json"
+    if not path.exists():
+        return {}
+    fix = json.loads(path.read_text())
+    if fix["original_registration_sha256"] != sha256_file(root / REGISTRATION):
+        raise ValueError("Operational correction references another registration")
+    allowed = {"src/adalat_agent/eval/posthoc.py", "src/adalat_agent/eval/posthoc_protocol.py"}
+    changes = fix["source_corrections"]
+    if set(changes) != allowed or any(
+        changes[n]["old_sha256"] != record["source_sha256"][n] for n in changes
+    ):
+        raise ValueError("Correction cannot override model, prompt, evaluator or retrieval sources")
+    commit = subprocess.run(
+        ["git", "log", "-1", "--format=%H", "--", str(path.relative_to(root))],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=True,
+    ).stdout.strip()
+    if not commit:
+        raise ValueError("Operational correction must be committed before resuming")
+    saved = subprocess.run(
+        ["git", "show", f"{commit}:{path.relative_to(root)}"],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=True,
+    ).stdout
+    log = subprocess.run(
+        ["git", "show", f"{commit}:DECISIONS.md"],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=True,
+    ).stdout
+    if content_hash(json.loads(saved)) != content_hash(fix) or sha256_file(path) not in log:
+        raise ValueError("Committed correction or its decision-log disclosure differs")
+    return {name: value["new_sha256"] for name, value in changes.items()}
+
+
 def checked_registration(root):
     protect_index(root)
     record = json.loads((root / REGISTRATION).read_text())
     if sha256_file(root / TEST_FILE) != record["test_sha256"]:
         raise ValueError("Frozen test hash changed")
+    corrections = operational_correction(root, record)
     for name, digest in record["source_sha256"].items():
+        digest = corrections.get(name, digest)
         if sha256_file(root / name) != digest:
             raise ValueError(f"Pre-registered scientific source/settings changed: {name}")
     result = subprocess.run(

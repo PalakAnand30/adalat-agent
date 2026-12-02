@@ -250,3 +250,11 @@ No retrieval change was selected, so this is a post-hoc replication rather than 
 Use a new test-only response cache and separate output/counter paths. Retain shared prompt accounting across keys and quota-aware resumption. Resume operational quota interruptions without retrying a normally completed answer. Active latency excludes separately logged external quota queues. Failure labels retain the original automatic precedence and use a fixed AI review for residual cases; they remain diagnostic hypotheses.
 
 Commit this registration before inference. Phase approval does not authorize API spending: print a separate full generation/judging/analysis estimate and wait for the owner's explicit Run it. Enforce the shared sprint ceiling and the approved stage call, token and USD limits. Stop after Phase C; do not perform human-spot-check work or push remotely.
+
+## v1.1 operational correction — stage-cost metadata
+
+Before judging began, static inspection found that the grader substage (coverage/faithfulness) could overwrite the cost-ledger stage. Reverse the metadata merge priority so the registered judge/failure-review role always wins, retaining the substage separately. This corrects enforcement of existing stage caps; it changes no model request, prompt, evaluator, retrieval setting, scientific limit or gold label. No judged output required replacement.
+
+Safely pause with no active billing reservation, retain every completed generation pair, and resume the same registered evaluation. An unfinished episode may resume from cached requests. Preserve its partial trace. Add a regression test for the actual adapter context and per-session runtime provenance. The original registration and preflight remain immutable. A committed exception allows only the two disclosed bookkeeping-source revisions; all original model, prompt, evaluator and retrieval hashes remain enforced.
+
+Correction record: `configs/v1_1/test_accounting_correction.json`, SHA-256 `4891743b8cef4ca8fd12002c917dca8b21c7e07ccccb566867926215c471a829`. This is the Section 0 bug-correction exception, not a second configuration or test evaluation. Disclose it in the comparison report.
