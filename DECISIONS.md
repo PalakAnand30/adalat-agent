@@ -292,3 +292,9 @@ Use all generated answers for citations, abstention, trajectory, generation cost
 A separately committed adapter handles reporting eligibility and residual failure review with the exact original residual-review prompt and validators; the original registered scientific sources remain hash-protected. The adapter and continuation sources are pinned in the authorization. The original API role/call/token/spending caps still apply. No new test generation, model selection, judge tuning, manual validation claim, Phase D work or remote push is authorized.
 
 Authorization: `results/v1_1/test_evaluation/missing_score_reporting_authorization.json`, SHA-256 `367a1dae36e9567865cf2e04488e935ae1b1c379131a990115a0f5cd51e9e827`.
+
+## v1.1 residual-review payload packing correction
+
+The residual diagnostic stage locally rejected an over-limit serialized JSON request before inference. Remove JSON syntax whitespace only when the original conservative input bound exceeds the existing limit. Preserve every field and text value, the fixed instruction, model, seed, limits and original validators. A round-trip regression test checks exact data preservation. Retain the completed review and resume only unfinished analysis; do not increase any call/token/cost allowance. This is an operational packing correction under the specification’s bug-fix rule, not test-driven judge tuning. The unchanged original scientific sources remain protected, and the revised adapter hash and prior authorization hash are recorded in the reporting authorization. Disclose the correction in the generated comparison.
+
+Updated authorization SHA-256: `85c6187cd0cc6c04fb9c880ab70f18fc8f8186c656c17687698c9d4e99a60b69`.

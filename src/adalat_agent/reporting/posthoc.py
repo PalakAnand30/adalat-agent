@@ -499,7 +499,7 @@ def missing_note(metrics):
     count = len(metrics["missing_judge_scores"])
     total = sum(s["n_questions"] for s in metrics["versions"]["v1.1"].values())
     retry = metrics["judge_recovery"]
-    return (
+    note = (
         f"**Scoring exception:** {count} of {total} answers has no valid judge score. "
         f"The owner-approved {retry['additional_fresh_replies']} extra formatting attempts "
         "also failed the unchanged citation validator. No score was imputed. "
@@ -511,6 +511,13 @@ def missing_note(metrics):
         "from the original complete-scoring protocol. See the saved recovery outcome "
         "and reporting authorization."
     )
+    if metrics["missing_score_reporting"].get("implementation_revisions"):
+        note += (
+            " Residual review also encountered a local request-size guard; lossless "
+            "JSON whitespace compaction fixed it without clipping evidence or changing "
+            "the rubric. Completed reviews were retained."
+        )
+    return note
 
 
 def generate(root, *, check=False):

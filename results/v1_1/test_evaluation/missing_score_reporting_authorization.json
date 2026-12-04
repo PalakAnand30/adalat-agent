@@ -1,9 +1,23 @@
 {
   "authorized_at": "2026-12-04T13:13:23.056940+00:00",
+  "implementation_revisions": [
+    {
+      "additional_spending_authorized": false,
+      "compacted_input_bound": 6931,
+      "completed_reviews_retained": 1,
+      "input_limit": 7000,
+      "new_sha256": "35e13433ef5b1c73e6417f408f614505f214d1f1401d43c8937e672da7b0643a",
+      "old_sha256": "412605f9197fe86b0d30a60fa101a37106773e20a5c37e2b76ac6cd3b97a30ae",
+      "original_input_bound": 7026,
+      "previous_authorization_sha256": "367a1dae36e9567865cf2e04488e935ae1b1c379131a990115a0f5cd51e9e827",
+      "reason": "A residual-review payload exceeded the local conservative input guard by 26 bytes. Remove JSON syntax whitespace only for over-limit payloads; preserve all fields, text values, rubric and validators. Retain completed reviews; resume unfinished analysis within the original caps.",
+      "source": "src/adalat_agent/eval/posthoc_missing.py"
+    }
+  ],
   "implementation_sha256": {
     "scripts/continue_phase_c_scoring.py": "05b6cef209c2ac16806c08e9cfeaf2306fd9027f6ac4352cc75af69c1be33629",
     "scripts/phase_c.py": "b5b663e9bad41f42c86f2b9dabd60ed1503c9dc13f1a2e9a2bfcefa7ce78b791",
-    "src/adalat_agent/eval/posthoc_missing.py": "412605f9197fe86b0d30a60fa101a37106773e20a5c37e2b76ac6cd3b97a30ae"
+    "src/adalat_agent/eval/posthoc_missing.py": "35e13433ef5b1c73e6417f408f614505f214d1f1401d43c8937e672da7b0643a"
   },
   "missing_keys": [
     "test:S4:seed-106-citation_tracing-1"

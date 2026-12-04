@@ -133,3 +133,22 @@ def test_residual_judge_prompt_is_identical_to_original():
         pytest.fail("No residual-review instruction found")
 
     assert instruction("posthoc.py") == instruction("posthoc_missing.py")
+
+
+def test_json_packing_preserves_every_value_and_only_changes_over_limit_requests():
+    from adalat_agent.eval.posthoc_missing import pack_payload
+    from adalat_agent.models.budget import prompt_token_upper_bound
+    from adalat_agent.schemas import Message
+
+    payload = {f"field_{i}": " keep  exact spaces Ω " for i in range(30)}
+    messages = [
+        Message(role="system", content="Fixed rubric"),
+        Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
+    ]
+    original = prompt_token_upper_bound([m.model_dump() for m in messages], [])
+    assert pack_payload(messages, original) is messages
+    packed = pack_payload(messages, original - 1)
+    assert packed[0] is messages[0]
+    assert json.loads(packed[1].content) == payload
+    assert messages[1].content != packed[1].content
+    assert prompt_token_upper_bound([m.model_dump() for m in packed], []) < original

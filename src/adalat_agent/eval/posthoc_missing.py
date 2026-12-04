@@ -17,6 +17,7 @@ from adalat_agent.eval.posthoc import (
     validate_adjudication,
 )
 from adalat_agent.eval.posthoc_protocol import DIRECTORY
+from adalat_agent.models.budget import prompt_token_upper_bound
 from adalat_agent.schemas import Message
 
 AUTHORIZATION = DIRECTORY / "missing_score_reporting_authorization.json"
@@ -137,6 +138,14 @@ def missing_label(key, system, kind):
     }
 
 
+def pack_payload(messages, input_limit):
+    """Remove JSON syntax whitespace only when needed; never clip evidence."""
+    if prompt_token_upper_bound([m.model_dump() for m in messages], []) <= input_limit:
+        return messages
+    content = json.dumps(json.loads(messages[1].content), ensure_ascii=False, separators=(",", ":"))
+    return [messages[0], messages[1].model_copy(update={"content": content})]
+
+
 def run_failures(root, *, confirm=False, env_file=None):
     permission = approved(root, confirm)
     if permission is None:
@@ -194,6 +203,7 @@ def run_failures(root, *, confirm=False, env_file=None):
                         ),
                         Message(role="user", content=json.dumps(payload, ensure_ascii=False)),
                     ]
+                    msgs = pack_payload(msgs, config.models.large.max_input_tokens)
                     result, calls = validated_call(
                         client,
                         msgs,
