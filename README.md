@@ -44,6 +44,11 @@ computation.[^latency] Full confidence intervals and citation/faithfulness metri
     pure model time and exact test-tail causes cannot be separated.
     See the [latency explanation](results/report.md#cost-tokens-and-latency).
 
+## v1.1: retrieval fixes (post-hoc)
+
+**v1.1, configuration selected on dev after v1.0 results.** Original retrieval retained.
+
+Correctness: RAG 45.8% (n=60); agent 49.2% (n=59). Paired difference: +2.5 pp [-6.0, +10.2] (95% CI, n=59); no clear advantage. RAG costs about 1/6.9 as much. Missing judge scores: 1; no imputation. Authorized exceptions and full v1.0/v1.1 comparisons: [report](results/v1_1/test_evaluation/report.md).
 ## Try it without API keys
 
 Python 3.11 and [uv](https://docs.astral.sh/uv/) are required:

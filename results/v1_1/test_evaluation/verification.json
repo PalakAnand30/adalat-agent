@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "pytest": {
+      "exit_code": 0,
+      "summary": [
+        "298 passed in 15.20s"
+      ]
+    },
+    "reproduction": {
+      "exit_code": 0,
+      "summary": [
+        "}"
+      ]
+    },
+    "ruff": {
+      "exit_code": 0,
+      "summary": [
+        "All checks passed!"
+      ]
+    }
+  },
+  "known_sprint_usd": 1.5473687999999992,
+  "single_registered_evaluation": true,
+  "test_sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c",
+  "uncertain_sprint_usd": 0.05218400000000001,
+  "usage": {
+    "failure_review": {
+      "conservative_tokens_used": 16683,
+      "logical_calls": 14
+    },
+    "generation": {
+      "conservative_tokens_used": 849403,
+      "logical_calls": 626
+    },
+    "judge": {
+      "conservative_tokens_used": 123273,
+      "logical_calls": 194
+    }
+  }
+}

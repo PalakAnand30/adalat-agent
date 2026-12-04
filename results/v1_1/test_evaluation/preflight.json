@@ -1,0 +1,41 @@
+{
+  "additional_usd_cap": 3.9999999999999996,
+  "cumulative_usd_cap": 4.624463199999999,
+  "episodes": 120,
+  "generation_planning_usd_from_dev": 0.8102855999999999,
+  "max_model_calls": 1900,
+  "max_tokens": 11310880,
+  "new_model_calls": 0,
+  "preregistration_commit": "5103509c6b943e7cdcfb7c1f2c441790d56ee83c",
+  "preregistration_sha256": "3465d8c8fbdd48ffc6ff3bb2443f387ead962904d3f7091f7d2df81859425a58",
+  "requires_explicit_run_it": true,
+  "scope": "v1.1, configuration selected on dev after v1.0 results",
+  "sprint_known_usd": 0.6244631999999999,
+  "sprint_uncertain_usd": 0.0,
+  "sprint_usd_cap": 5,
+  "stages": {
+    "failure_review": {
+      "additional_usd_cap": 0.4,
+      "max_calls": 120,
+      "max_tokens": 948000,
+      "usd_bound": 1.104
+    },
+    "generation": {
+      "additional_usd_cap": 2.4,
+      "max_calls": 780,
+      "max_tokens": 2462880,
+      "usd_bound": 7.0821119999999995
+    },
+    "judge": {
+      "additional_usd_cap": 1.2,
+      "max_calls": 1000,
+      "max_tokens": 7900000,
+      "usd_bound": 9.2
+    }
+  },
+  "systems": [
+    "S2",
+    "S4"
+  ],
+  "unconstrained_usd_bound": 17.386111999999997
+}

@@ -83,6 +83,12 @@ def test_missing_score_keeps_generation_cost_denominator_and_excludes_only_judge
     assert system["answers_without_factual_claims"] == 1  # Only the scored empty answer.
     assert metrics["failure_unclassified_judge_errors"] == 1
     assert metrics["failure_scored_agent_answers"] == 1
+    assert metrics["missing_correctness_bounds"]["S4"] == {
+        "lower": 0.5,
+        "upper": 1.0,
+        "n_questions": 2,
+        "n_missing": 1,
+    }
     assert metrics["paired_differences"]["S4_v1_1_minus_S4_v1_0"]["answer_correctness"]["n"] == 1
     assert metrics["paired_differences"]["S4_v1_1_minus_S4_v1_0"]["cost_usd_per_task"]["n"] == 2
     row = next(r for r in metrics["question_rows"] if r["key"] == "test:S4:a")
@@ -91,6 +97,9 @@ def test_missing_score_keeps_generation_cost_denominator_and_excludes_only_judge
     generate(missing_case)
     assert generate(missing_case, check=True)["status"] == "reproduced"
     assert "Scoring exception" in (missing_case / DIRECTORY / "report.md").read_text()
+    from adalat_agent.reporting.posthoc import summary
+
+    assert "Missing judge scores: 1; no imputation" in summary(missing_case, brief=True)
 
 
 def test_missing_exception_cannot_exclude_additional_items_or_rewrite_prior_scores(missing_case):

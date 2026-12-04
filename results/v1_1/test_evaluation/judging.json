@@ -1,0 +1,10 @@
+{
+  "failed_judging_items": 1,
+  "missing_keys": [
+    "test:S4:seed-106-citation_tracing-1"
+  ],
+  "new_model_calls": 0,
+  "no_score_imputed": true,
+  "scored_answers": 119,
+  "status": "complete_with_missing_scores"
+}

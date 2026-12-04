@@ -242,6 +242,21 @@ def derive(root):
         "missing_score_reporting": exception,
         "judge_recovery": recovery,
         "missing_judge_scores": sorted(missing),
+        "missing_correctness_bounds": {
+            s: {
+                "lower": sum(r["answer_correctness"] or 0 for r in sample) / len(sample),
+                "upper": (
+                    sum(r["answer_correctness"] or 0 for r in sample)
+                    + sum(r["answer_correctness"] is None for r in sample)
+                )
+                / len(sample),
+                "n_questions": len(sample),
+                "n_missing": sum(r["answer_correctness"] is None for r in sample),
+            }
+            for s in registration["systems"]
+            for sample in [[r for r in rows if r["system"] == s]]
+            if any(r["answer_correctness"] is None for r in sample)
+        },
         "failure_scored_agent_answers": len(classified),
         "failure_unclassified_judge_errors": len(labels) - len(classified),
     }
@@ -298,12 +313,41 @@ def summary(root, *, brief):
         return ""
     metrics = json.loads(path.read_text())
     heading = "## v1.1: retrieval fixes (post-hoc)\n\n"
+    if brief:
+        systems = metrics["versions"]["v1.1"]
+        rag, agent = (systems[s]["answer_correctness"] for s in ("S2", "S4"))
+        paired = metrics["paired_differences"]["S4_v1_1_minus_S2_v1_1"]["answer_correctness"]
+        rag_cost = systems["S2"]["cost_usd_per_task"]["estimate"]
+        agent_cost = systems["S4"]["cost_usd_per_task"]["estimate"]
+        cost_note = (
+            f"RAG costs about 1/{agent_cost / rag_cost:.1f} as much. "
+            if rag_cost and agent_cost
+            else "See per-system costs. "
+        )
+        conclusion = (
+            "no clear advantage"
+            if paired["ci_low"] <= 0 <= paired["ci_high"]
+            else "exploratory difference"
+        )
+        return (
+            heading + f"**{metrics['label']}.** Original retrieval retained.\n\n"
+            f"Correctness: RAG {rag['estimate'] * 100:.1f}% (n={rag['n']}); "
+            f"agent {agent['estimate'] * 100:.1f}% (n={agent['n']}). "
+            f"Paired difference: {paired['estimate'] * 100:+.1f} pp "
+            f"[{paired['ci_low'] * 100:+.1f}, {paired['ci_high'] * 100:+.1f}] "
+            f"(95% CI, n={paired['n']}); {conclusion}. "
+            f"{cost_note}"
+            f"Missing judge scores: {len(metrics['missing_judge_scores'])}; no imputation. "
+            "Authorized exceptions and full v1.0/v1.1 comparisons: "
+            "[report](results/v1_1/test_evaluation/report.md).\n"
+        )
     intro = (
         f"**{metrics['label']}.** The dev investigation retained the original balanced "
         "MiniLM hybrid, with unchanged prompts and abstention instructions. This is a "
         "replication with no selected retrieval change; score differences cannot be "
         "attributed to a new encoder or fusion setting. Original results remain above.\n\n"
     )
+    intro += findings(metrics) + "\n\n"
     rows = [
         [
             s,
@@ -345,7 +389,7 @@ def summary(root, *, brief):
         f"[Full metric, type and failure comparison]({target}).\n\n"
     )
     if metrics.get("missing_judge_scores"):
-        text += missing_note(metrics) + "\n\n"
+        text += missing_note(metrics, brief=True) + "\n\n"
     if not brief:
         text += render(metrics, heading=False).replace(
             "(error_examples.md)", "(v1_1/test_evaluation/error_examples.md)"
@@ -407,6 +451,7 @@ def render(metrics, *, heading=True):
     systems = metrics["versions"]
     if metrics.get("missing_judge_scores"):
         text += missing_note(metrics) + "\n\n"
+    text += findings(metrics) + "\n\n"
     if metrics.get("operational_correction"):
         fix = metrics["operational_correction"]
         text += (
@@ -437,7 +482,9 @@ def render(metrics, *, heading=True):
     text += (
         "Citation and answerable-correctness differences use answerable questions; "
         "abstention uses its corresponding split. Faithfulness uses the intersection "
-        "of answers with factual claims. Latency quantiles and tool-validity ratios "
+        "of answers with factual claims. When scored cohorts differ, paired differences "
+        "need not equal differences between headline means. Latency quantiles and "
+        "tool-validity ratios "
         "are recomputed inside each paired bootstrap draw.\n\n"
     )
     pairs = metrics["paired_differences"]
@@ -495,10 +542,18 @@ def render(metrics, *, heading=True):
     return text
 
 
-def missing_note(metrics):
+def missing_note(metrics, *, brief=False):
     count = len(metrics["missing_judge_scores"])
     total = sum(s["n_questions"] for s in metrics["versions"]["v1.1"].values())
     retry = metrics["judge_recovery"]
+    if brief:
+        return (
+            f"**Scoring exception:** {count} of {total} answers has no valid judge score "
+            "after the authorized extra attempts. No score was imputed. Judged metrics "
+            "and paired comparisons use available matching scores; every cell shows n. "
+            "Generation metrics retain all answers. The full report discloses the "
+            "protocol exception, missingness limits and lossless diagnostic JSON packing fix."
+        )
     note = (
         f"**Scoring exception:** {count} of {total} answers has no valid judge score. "
         f"The owner-approved {retry['additional_fresh_replies']} extra formatting attempts "
@@ -517,7 +572,40 @@ def missing_note(metrics):
             "JSON whitespace compaction fixed it without clipping evidence or changing "
             "the rubric. Completed reviews were retained."
         )
+    for system, bounds in metrics["missing_correctness_bounds"].items():
+        note += (
+            f" Allowing any score from zero to one for the missing item(s), {system}'s "
+            f"mean over all {bounds['n_questions']} questions lies between "
+            f"{bounds['lower'] * 100:.1f}% and {bounds['upper'] * 100:.1f}%. "
+            "These are identification bounds, not imputed scores or confidence intervals."
+        )
     return note
+
+
+def findings(metrics):
+    current = metrics["versions"]["v1.1"]
+    rag_cost = current["S2"]["cost_usd_per_task"]["estimate"]
+    agent_cost = current["S4"]["cost_usd_per_task"]["estimate"]
+    cost_sentence = (
+        f"Single-shot RAG costs about 1/{agent_cost / rag_cost:.1f} of the API agent "
+        "per generated answer. "
+        if rag_cost and agent_cost
+        else ""
+    )
+    difference = metrics["paired_differences"]["S4_v1_1_minus_S2_v1_1"]["answer_correctness"]
+    interval_note = (
+        "Its interval includes zero, so these matched scored questions do not establish "
+        "an overall agent advantage."
+        if difference["ci_low"] <= 0 <= difference["ci_high"]
+        else "Its interval excludes zero within the matched scored cohort; this remains "
+        "an exploratory post-hoc comparison."
+    )
+    return (
+        cost_sentence + "Paired agent-minus-RAG correctness (percentage points) is "
+        f"{cell(difference, 'answer_correctness')}. {interval_note} "
+        "The original retriever was retained, so "
+        "these differences provide no evidence that a retrieval fix improved performance."
+    )
 
 
 def generate(root, *, check=False):

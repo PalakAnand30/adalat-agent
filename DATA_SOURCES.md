@@ -115,3 +115,16 @@ ID-only projection, and also excludes dev-gold documents. Raw draft records
 remain available; whitespace-only evidence-quote restoration is recorded
 separately and does not change question wording. Corpus attribution and the
 limitations on inferred legal relevance continue to apply.
+
+## Post-hoc comparison artifacts
+
+`results/v1_1/test_evaluation/` contains the separately saved comparison over the
+already released frozen questions. Its selected paragraph text, answer citations
+and public tool traces derive from the same Dattam Labs corpus and retain the
+CC BY 4.0 attribution above. The transformations remain extraction, cleaning,
+segmentation and excerpt selection; answers and evaluation annotations are
+model-generated. Normalized judge replies, including rejected formatting
+attempts, are retained for audit. Raw provider caches and credentials stay local.
+The disclosed missing-score exception changes reporting eligibility, without
+changing frozen questions, gold labels or original results. It adds no human
+validation claim and no new data source.
