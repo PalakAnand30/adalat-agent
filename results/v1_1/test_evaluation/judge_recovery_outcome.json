@@ -1,0 +1,19 @@
+{
+  "additional_fresh_replies": 4,
+  "additional_known_usd": 0.009530400000000001,
+  "additional_usage_tokens": 7641,
+  "existing_scores_unchanged": true,
+  "key": "test:S4:seed-106-citation_tracing-1",
+  "new_score_imputed": false,
+  "packet": 0,
+  "predictions_unchanged": true,
+  "reasons": [
+    "Evidence must respect the claim's inline citations",
+    "Evidence must respect the claim's inline citations",
+    "Evidence must respect the claim's inline citations",
+    "Evidence must respect the claim's inline citations"
+  ],
+  "recorded_at": "2026-12-04T13:04:45.507935+00:00",
+  "rejected_responses_retained": true,
+  "status": "exhausted_without_valid_score"
+}

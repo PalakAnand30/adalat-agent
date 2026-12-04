@@ -1,0 +1,20 @@
+{
+  "additional_api_calls": 0,
+  "additional_api_tokens": 0,
+  "additional_api_usd": 0,
+  "failed_keys": [
+    "test:S4:seed-106-citation_tracing-1"
+  ],
+  "other_pending_scoring_and_failure_analysis_remain_under_original_approval": true,
+  "policy": [
+    "Preserve every existing prediction and valid score. Keep the failed score absent; never substitute zero, perfect support or an assistant-authored score.",
+    "Use all registered predictions for citation overlap, abstention, trajectory, generation cost and latency metrics, which do not need judge decisions.",
+    "Use valid judged answers only for correctness and faithfulness; report their actual denominators and missing counts. Use matching eligible question IDs for paired judged-metric comparisons.",
+    "Keep all original v1.0 metrics unchanged. Clearly label the post-hoc scoring exception in new metrics, report and README.",
+    "Leave the unscorable item outside score-dependent failure attribution and report it separately as unclassified because judging failed; do not count it as an agent failure or success.",
+    "Preserve source hashes, raw rejected responses, original four-format-attempt protocol and the separately approved four additional attempts. No evaluator or judge prompt changes."
+  ],
+  "recovery_outcome_sha256": "665888b8d74730fd0e6c48cfe73ce74e067d1433346e4962958887c8312ee417",
+  "scope": "Finish the originally registered evaluation with one explicitly unscorable judge item; no new generation or grading attempts for that item.",
+  "status": "awaiting_owner_approval_reporting_exception"
+}

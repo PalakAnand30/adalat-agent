@@ -1,0 +1,18 @@
+{
+  "authorized_at": "2026-12-04T13:13:23.056940+00:00",
+  "implementation_sha256": {
+    "scripts/continue_phase_c_scoring.py": "05b6cef209c2ac16806c08e9cfeaf2306fd9027f6ac4352cc75af69c1be33629",
+    "scripts/phase_c.py": "b5b663e9bad41f42c86f2b9dabd60ed1503c9dc13f1a2e9a2bfcefa7ce78b791",
+    "src/adalat_agent/eval/posthoc_missing.py": "412605f9197fe86b0d30a60fa101a37106773e20a5c37e2b76ac6cd3b97a30ae"
+  },
+  "missing_keys": [
+    "test:S4:seed-106-citation_tracing-1"
+  ],
+  "no_further_retries_for_missing_item": true,
+  "original_judge_prompts_and_validators_unchanged": true,
+  "original_stage_and_sprint_caps_apply": true,
+  "owner_reply": "Report the missing score and finish Phase C (Recommended)",
+  "proposal_sha256": "5b6bff6a2a9c5e70a1bcda5e332146e16a47e5ce39ecf587ee4a3f090cf2515d",
+  "status": "authorized",
+  "test_sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+}

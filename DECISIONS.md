@@ -258,3 +258,37 @@ Before judging began, static inspection found that the grader substage (coverage
 Safely pause with no active billing reservation, retain every completed generation pair, and resume the same registered evaluation. An unfinished episode may resume from cached requests. Preserve its partial trace. Add a regression test for the actual adapter context and per-session runtime provenance. The original registration and preflight remain immutable. A committed exception allows only the two disclosed bookkeeping-source revisions; all original model, prompt, evaluator and retrieval hashes remain enforced.
 
 Correction record: `configs/v1_1/test_accounting_correction.json`, SHA-256 `4891743b8cef4ca8fd12002c917dca8b21c7e07ccccb566867926215c471a829`. This is the Section 0 bug-correction exception, not a second configuration or test evaluation. Disclose it in the comparison report.
+
+## v1.1 authorized judge-format recovery
+
+Generation finished for every registered pair. The unchanged judge exhausted its
+formatting allowance on one faithfulness packet because its evidence mappings did
+not respect inline citations. Preserve the failed replies and every completed
+score. The owner explicitly approved the saved recovery proposal with “ok”: one
+additional cycle of at most four requests for that packet, with the same model,
+seed, prompts, output allowance and validators, within the existing spending caps.
+The original pre-registration remains unchanged; this is an explicitly authorized
+exception to its formatting-attempt limit, not a second test generation.
+
+Archive the rejected cache records with their checksums before replacing only
+those cache entries. The approved recovery also exhausted its allowance without
+a valid support response. Record the outcome, usage and charges in
+`results/v1_1/test_evaluation/judge_recovery_outcome.json`; retain both cycles in
+the append-only judge history. Do not retry this item again or invent a score.
+
+Continue only the untouched judging jobs through the original scorer, under the
+original role and sprint caps. Record exhausted items separately and skip them on
+resume. This changes scheduling only; incomplete judging still blocks the final
+comparison, failure analysis and completion checks. A separate proposal to report
+missing judged metrics is awaiting the owner's decision. Do not silently exclude
+the item, alter the judge rubric, claim completion, start Phase D or push.
+
+## v1.1 authorized missing-score reporting exception
+
+The owner explicitly selected “Report the missing score and finish Phase C”. All untouched judging jobs have finished. Retain the one exhausted judge item as missing, without inventing a score or making more grading attempts. This is a disclosed exception to complete scoring in the original pre-registration; the original scoring rubric, validator, prompts and every completed score remain unchanged.
+
+Use all generated answers for citations, abstention, trajectory, generation cost and latency. Use available scores for correctness and faithfulness and matching eligible questions for paired differences. Show every metric denominator. Do not describe missing judging as an agent success, failure or no-claim answer. Exclude it from score-dependent failure attribution and show it separately as unclassified. Failure rates use the scored agent cohort. Original v1.0 results remain complete and unchanged; bootstrap intervals do not capture potentially systematic scoring missingness.
+
+A separately committed adapter handles reporting eligibility and residual failure review with the exact original residual-review prompt and validators; the original registered scientific sources remain hash-protected. The adapter and continuation sources are pinned in the authorization. The original API role/call/token/spending caps still apply. No new test generation, model selection, judge tuning, manual validation claim, Phase D work or remote push is authorized.
+
+Authorization: `results/v1_1/test_evaluation/missing_score_reporting_authorization.json`, SHA-256 `367a1dae36e9567865cf2e04488e935ae1b1c379131a990115a0f5cd51e9e827`.

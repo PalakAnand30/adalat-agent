@@ -185,3 +185,14 @@ generates the comparison, verifies it, commits locally and stops before Phase D.
 After completion, `scripts/phase_c.py check-report` reproduces all new metrics
 without credentials or model assets. The ordinary publication check verifies
 both original and post-hoc results and the generated README/report sections.
+
+If judging exhausts its formatting allowance, completed answers and scores are
+retained. `scripts/continue_phase_c_scoring.py --confirm --env-file .env` scores
+only untouched items after a recorded exhausted recovery; it cannot publish an
+incomplete comparison. A missing-score reporting exception requires a separately
+saved owner authorization, committed before residual API analysis. The approved
+exception preserves all generation metrics, reports judged-metric denominators,
+and leaves the affected answer unclassified in failure analysis. It never
+substitutes a score or authorizes another grading attempt. The ordinary
+`scripts/phase_c.py run` then verifies that authorization and finishes only the
+already approved comparison, checks and local commit.

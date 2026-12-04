@@ -1,0 +1,24 @@
+{
+  "additional_failed_packet_bounds": {
+    "max_calls": 4,
+    "max_input_tokens": 28000,
+    "max_output_tokens": 3600,
+    "max_total_tokens": 31600,
+    "max_usd": 0.0368
+  },
+  "archive_directory": "results/v1_1/cache/test_responses/rejected_judge_cycle_1",
+  "authorized_at": "2026-12-04T12:35:49.954977+00:00",
+  "cache_replacement_cycles_authorized": 1,
+  "judge_call_rows_at_authorization": 104,
+  "judge_usage_at_authorization": {
+    "conservative_tokens_used": 96950,
+    "logical_calls": 163
+  },
+  "original_stage_and_sprint_caps_apply": true,
+  "owner_reply": "ok",
+  "proposal_sha256": "e0c232f899cac5f875506dfde2d4d2b91e4ed798461e84439b77518f30aaab09",
+  "scope": "Allow one additional cycle of at most four fresh requests only for this invalid faithfulness packet. Archive rejected cache records without deleting or overwriting them. Preserve all valid scores and every generated answer. Keep model, seed, temperature, prompts and validators unchanged. Disclose the extra formatting attempts in the report. Continue other unscored answers under the original approval; never retry a valid score.",
+  "score_rows_preserved": 93,
+  "status": "authorized",
+  "unchanged_validator_required": true
+}

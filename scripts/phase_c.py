@@ -26,6 +26,12 @@ from adalat_agent.reporting.posthoc import generate
 def run(root, env_file):
     registration, _ = checked_registration(root)
     approval = json.loads((root / DIRECTORY / "preflight.json").read_text())
+    judge_action, failure_action = run_judge, run_failures
+    if (root / DIRECTORY / "missing_score_reporting_authorization.json").exists():
+        from adalat_agent.eval.posthoc_missing import finish_judging
+        from adalat_agent.eval.posthoc_missing import run_failures as failures_with_missing
+
+        judge_action, failure_action = finish_judging, failures_with_missing
     print(json.dumps(approval, indent=2), flush=True)
     if (root / DIRECTORY / "verification.json").exists():
         generate(root, check=True)
@@ -51,12 +57,12 @@ def run(root, env_file):
         try:
             for stage, action in (
                 ("generation", run_generation),
-                ("judge", run_judge),
-                ("failure_review", run_failures),
+                ("judge", judge_action),
+                ("failure_review", failure_action),
             ):
                 status(stage, status="running")
                 result = action(root, confirm=True, env_file=env_file)
-                if result["status"] != "complete":
+                if result["status"] not in ("complete", "complete_with_missing_scores"):
                     raise ValueError(f"{stage} stopped at its original approval guard")
             status("reporting", status="running")
             generate(root)
@@ -76,6 +82,8 @@ def run(root, env_file):
                     "so this is a clearly labelled post-hoc replication. Failure taxonomy is "
                     "recomputed with original automatic precedence and saved residual AI "
                     "review; labels remain diagnostic. No human validation is claimed. "
+                    "The separately authorized missing-score exception, if present, is "
+                    "disclosed with per-metric denominators; no missing score was imputed. "
                     "Stop after local checks and commit; wait for the next phase and do not push.\n"
                 )
             status("verification", status="running")
@@ -146,6 +154,13 @@ def run(root, env_file):
                     "results/v1_1",
                     "BUILD_GUIDE.md",
                     "DATA_SOURCES.md",
+                    "scripts/phase_c.py",
+                    "scripts/continue_phase_c_scoring.py",
+                    "src/adalat_agent/eval/posthoc_missing.py",
+                    "src/adalat_agent/reporting/posthoc.py",
+                    "tests/test_posthoc_continuation.py",
+                    "tests/test_posthoc_missing.py",
+                    "tests/test_posthoc.py",
                 ],
                 cwd=root,
                 check=True,

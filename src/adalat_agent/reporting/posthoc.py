@@ -11,6 +11,7 @@ from adalat_agent.eval.ledger import ledger_state, read_jsonl
 from adalat_agent.eval.metrics import aggregate, interval
 from adalat_agent.eval.posthoc import failure_payload, validate_adjudication
 from adalat_agent.eval.posthoc_metrics import headline, paired_delta, question_rows, verify_score
+from adalat_agent.eval.posthoc_missing import missing_authorization, missing_label
 from adalat_agent.eval.posthoc_protocol import DIRECTORY, LABEL, LEDGER, REGISTRATION, TEST_FILE
 from adalat_agent.schemas import Prediction, TestItem
 
@@ -22,8 +23,14 @@ def derive(root):
     directory = root / DIRECTORY
     registration = json.loads((root / REGISTRATION).read_text())
     generation = json.loads((directory / "generation.json").read_text())
+    exception = missing_authorization(root)
+    missing = set(exception["missing_keys"]) if exception else set()
     for file in ("generation.json", "judging.json", "failures.json"):
-        if json.loads((directory / file).read_text())["status"] != "complete":
+        status = json.loads((directory / file).read_text())["status"]
+        allowed_missing = (
+            file == "judging.json" and missing and status == "complete_with_missing_scores"
+        )
+        if status != "complete" and not allowed_missing:
             raise ValueError("Do not report an incomplete post-hoc evaluation")
     if sha256_file(root / TEST_FILE) != registration["test_sha256"]:
         raise ValueError("Frozen test hash changed")
@@ -46,11 +53,18 @@ def derive(root):
         predicted[p.system_id, p.task_id] = p
     expected = {(s, q) for s in registration["systems"] for q in items}
     scores = {r["key"]: r for r in read_jsonl(directory / "scores.jsonl")}
-    if set(predicted) != expected or set(scores) != {f"test:{s}:{q}" for s, q in expected}:
+    expected_keys = {f"test:{s}:{q}" for s, q in expected}
+    if (
+        set(predicted) != expected
+        or set(scores) | missing != expected_keys
+        or set(scores) & missing
+    ):
         raise ValueError("Predictions and scores must cover the registered pairs exactly")
     paragraphs = json.loads((directory / "paragraphs.json").read_text())
     for (system, task), p in predicted.items():
-        verify_score(items[task], p, scores[f"test:{system}:{task}"], paragraphs)
+        key = f"test:{system}:{task}"
+        if key not in missing:
+            verify_score(items[task], p, scores[key], paragraphs)
     events = {
         r["prediction"]["trace_path"]: read_jsonl(root / r["prediction"]["trace_path"])
         for r in history
@@ -58,13 +72,28 @@ def derive(root):
     snapshot = directory / "cost_ledger.jsonl"
     if not snapshot.exists():
         raise ValueError("Seal the cost ledger before publication")
-    rows = question_rows(items, predicted, scores, history, events, read_jsonl(snapshot))
+    # Nulls are reporting placeholders, never saved judge scores. Generation-only
+    # metrics retain every question; the original interval code excludes nulls.
+    score_view = {
+        **scores,
+        **{k: {"correctness": None, "faithfulness": None, "factual_support": []} for k in missing},
+    }
+    rows = question_rows(items, predicted, score_view, history, events, read_jsonl(snapshot))
+    for row in rows:
+        if row["key"] in missing:
+            row.update(factual_claims=None, judge_score_missing=True)
     original = [
         r
         for r in read_jsonl(root / "results/release/inputs/question_metrics.jsonl")
         if r["split"] == "test" and r["system"] in registration["systems"]
     ]
-    versions = {"v1.0": headline(original), "v1.1": headline(rows)}
+    versions = {
+        "v1.0": headline(original),
+        "v1.1": {
+            s: aggregate_available([r for r in rows if r["system"] == s])
+            for s in registration["systems"]
+        },
+    }
     old_metrics = json.loads((root / "results/metrics.json").read_text())
     if versions["v1.0"] != {s: old_metrics["systems"][s] for s in registration["systems"]}:
         raise ValueError("Original headline metrics did not reproduce")
@@ -89,7 +118,7 @@ def derive(root):
     by_type = {
         t: {
             version: {
-                s: aggregate([r for r in sample if r["type"] == t and r["system"] == s])
+                s: aggregate_available([r for r in sample if r["type"] == t and r["system"] == s])
                 for s in registration["systems"]
             }
             for version, sample in (("v1.0", original), ("v1.1", rows))
@@ -103,6 +132,12 @@ def derive(root):
         if system != "S4":
             continue
         key = f"test:{system}:{task}"
+        if key in missing:
+            label = missing_label(key, system, items[task].type)
+            if saved_labels.get(key) != label:
+                raise ValueError("Missing judge score must remain explicitly unclassified")
+            labels.append(label)
+            continue
         decision = automatic_label(items[task], p, scores[key])
         label = {
             "key": key,
@@ -127,10 +162,11 @@ def derive(root):
         labels.append(label)
     if len(saved_labels) != len(labels):
         raise ValueError("Extra failure labels outside the registered agent")
+    classified = [r for r in labels if r["method"] != "unscored_judge_error"]
     failures = {
         cause: {
             "count": sum(r["primary_cause"] == cause for r in labels),
-            "rate": interval([int(r["primary_cause"] == cause) for r in labels]),
+            "rate": interval([int(r["primary_cause"] == cause) for r in classified]),
         }
         for cause in CAUSES
     }
@@ -167,6 +203,19 @@ def derive(root):
     correction = json.loads(correction_path.read_text()) if correction_path.exists() else None
     if correction:
         sources.append(correction_path)
+    recovery = None
+    if exception:
+        for name in (
+            "judge_recovery_proposal.json",
+            "judge_recovery_authorization.json",
+            "judge_recovery_outcome.json",
+            "missing_score_reporting_proposal.json",
+            "missing_score_reporting_authorization.json",
+            "judge_errors.jsonl",
+            "judge_calls.jsonl",
+        ):
+            sources.append(directory / name)
+        recovery = json.loads((directory / "judge_recovery_outcome.json").read_text())
     sources += [root / name for name in events]
     return {
         "label": LABEL,
@@ -190,7 +239,30 @@ def derive(root):
         },
         "sources_sha256": {str(p.relative_to(root)): sha256_file(p) for p in sources},
         "operational_correction": correction,
+        "missing_score_reporting": exception,
+        "judge_recovery": recovery,
+        "missing_judge_scores": sorted(missing),
+        "failure_scored_agent_answers": len(classified),
+        "failure_unclassified_judge_errors": len(labels) - len(classified),
     }
+
+
+def aggregate_available(rows):
+    """Preserve original formulas and exclude unknown claims from count summaries."""
+    available = [r for r in rows if not r.get("judge_score_missing")]
+    missing = len(rows) - len(available)
+    if not missing:
+        return aggregate(rows)
+    result = aggregate(
+        [{**r, "factual_claims": 0} if r.get("judge_score_missing") else r for r in rows]
+    )
+    result.update(
+        claims_evaluated=sum(r["factual_claims"] for r in available),
+        answers_without_factual_claims=sum(r["factual_claims"] == 0 for r in available),
+        missing_judge_scores=missing,
+        scored_questions=len(available),
+    )
+    return result
 
 
 def percent_metric(name):
@@ -202,11 +274,11 @@ def percent_metric(name):
 
 def cell(value, metric):
     if value["estimate"] is None:
-        return "not applicable"
+        return f"not applicable; n={value['n']}"
     scale = 100 if percent_metric(metric) else 1
     digits = 6 if "usd" in metric else 1 if scale == 100 else 2
     numbers = [f"{value[k] * scale:.{digits}f}" for k in ("estimate", "ci_low", "ci_high")]
-    return f"{numbers[0]} [{numbers[1]}, {numbers[2]}]"
+    return f"{numbers[0]} [{numbers[1]}, {numbers[2]}]; n={value['n']}"
 
 
 def table(headers, rows):
@@ -272,6 +344,8 @@ def summary(root, *, brief):
         "and quota conditions limit attribution. "
         f"[Full metric, type and failure comparison]({target}).\n\n"
     )
+    if metrics.get("missing_judge_scores"):
+        text += missing_note(metrics) + "\n\n"
     if not brief:
         text += render(metrics, heading=False).replace(
             "(error_examples.md)", "(v1_1/test_evaluation/error_examples.md)"
@@ -331,6 +405,8 @@ def render(metrics, *, heading=True):
         "Cells show estimates [95% question-bootstrap CI].\n\n"
     )
     systems = metrics["versions"]
+    if metrics.get("missing_judge_scores"):
+        text += missing_note(metrics) + "\n\n"
     if metrics.get("operational_correction"):
         fix = metrics["operational_correction"]
         text += (
@@ -394,6 +470,12 @@ def render(metrics, *, heading=True):
         "gold or judges. Cause labels are diagnostic hypotheses. "
         "[Saved examples](error_examples.md) retain public tool actions.\n\n"
     )
+    if metrics.get("missing_judge_scores"):
+        text += (
+            f"Taxonomy rates use {metrics['failure_scored_agent_answers']} scored agent answers. "
+            f"A further {metrics['failure_unclassified_judge_errors']} answer is unclassified "
+            "because judging failed; it is not counted as an agent success or failure.\n\n"
+        )
     text += (
         "## Cost, latency and limitations\n\n"
         f"Sprint known configured-price charges: ${metrics['sprint_cost']['known_usd']:.6f}; "
@@ -411,6 +493,24 @@ def render(metrics, *, heading=True):
         "predictions and v1.0 scores remain unchanged. No extra test candidate was evaluated.\n"
     )
     return text
+
+
+def missing_note(metrics):
+    count = len(metrics["missing_judge_scores"])
+    total = sum(s["n_questions"] for s in metrics["versions"]["v1.1"].values())
+    retry = metrics["judge_recovery"]
+    return (
+        f"**Scoring exception:** {count} of {total} answers has no valid judge score. "
+        f"The owner-approved {retry['additional_fresh_replies']} extra formatting attempts "
+        "also failed the unchanged citation validator. No score was imputed. "
+        "Correctness and faithfulness use available scores; paired comparisons use "
+        "matching eligible questions. Every metric cell reports its n. Citation overlap, "
+        "abstention, trajectory, cost and latency retain all generated answers. "
+        "Missingness may be systematic; confidence intervals do not account for it. "
+        "This explicitly approved reporting exception and the extra attempts deviate "
+        "from the original complete-scoring protocol. See the saved recovery outcome "
+        "and reporting authorization."
+    )
 
 
 def generate(root, *, check=False):
