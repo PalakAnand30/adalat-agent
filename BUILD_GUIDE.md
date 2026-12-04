@@ -122,12 +122,20 @@ With that demo running, `uv run --locked --group screenshots python
 scripts/capture_demo.py` captures actual browser screenshots. Source episode IDs
 and image hashes are recorded in `docs/images/screenshots.json`.
 
-`uv run --locked python scripts/validate_release.py` creates a disposable candidate
-Git repository, clones it into a separate directory, installs a fresh locked
-virtual environment and verifies lint, tests and report reproduction. Its fixture
-commit never changes the working repository's HEAD/index. It writes the source
-archive and checksums under ignored `dist/`. Review the public file selection and
-secret scan before any actual GitHub push.
+`uv run --locked python scripts/validate_release.py` checks separate clean clones
+of the historical `v1.0` tag and the current release candidate. Each gets a fresh
+locked environment, lint, formatting, configuration, full tests and offline
+publication reproduction. Dependencies install from the local uv cache; warm it
+with the README's `uv sync --locked` first. Its temporary fixture commit never
+changes the working repository's HEAD/index or historical release records.
+
+Validation records and the checked source snapshot go to
+`results/v1_1/publication/`; detailed logs stay in the ignored cache. The versioned
+source archive and checksum go to ignored `dist/adalat-agent-v1.1-source.tar.gz`.
+Validation-control records are excluded from their own source snapshot to avoid
+circular hashes. The final archive additionally includes those records. The
+script scans the candidate for configured credential values and performs no
+inference or remote publication.
 
 ## Offline documentation review
 
@@ -246,3 +254,18 @@ or historical scores. Once actual author labels exist, the provenance section
 adds the limited author spot-check and its intervals; otherwise it retains the
 automated-evaluation wording. This is not independent expert validation of the
 whole benchmark.
+
+## Final publication
+
+`adalat-agent reproduce-publication` regenerates original figures alongside the
+versioned comparison's PNG/SVG charts. Saved chart-input JSON retains the plotted
+values and scored denominators; `--check` validates these inputs and numerical
+outputs without comparing platform-dependent image bytes. The unscored judge
+item remains separate from agent failures.
+
+`results/v1_1/publication/metrics.json` derives the final CV facts from the original
+metrics, corpus statistics, retrieval investigation and post-hoc comparison.
+The three generated bullets link every numerical claim to those fields. The
+retrieval bullet reports the retained configuration and the observed paired
+change; it makes no claim that an encoder fix improved performance. Existing
+test inputs, judge scores and historical evaluation metrics remain sealed.

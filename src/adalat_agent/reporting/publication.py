@@ -318,9 +318,13 @@ def _reproduce(root, *, check):
         retrieval_study = check_retrieval_investigation(root, check=check)
     posthoc_result = None
     if (root / "results/v1_1/test_evaluation/metrics.json").exists():
+        from .final_publication import generate as publication_facts
         from .posthoc import generate as posthoc_generate
+        from .posthoc_charts import charts as posthoc_charts
 
         posthoc_result = posthoc_generate(root, check=check)
+        posthoc_charts(root, check=check)
+        publication_facts(root, check=check)
     directory, rows, histories, judged, traces, paragraphs = load_release(root)
     metrics = json.loads((root / "results/metrics.json").read_text())
     _, bundle_manifest = checked_bundle(root)
@@ -521,6 +525,10 @@ def render_publication(root, metrics, analysis):
         + "\n",
         encoding="utf-8",
     )
+    if (root / "results/v1_1/publication/metrics.json").exists():
+        from .final_publication import render_cv
+
+        render_cv(root)
     from .phase_a import check, takeaway
 
     facts, _ = check(root)
@@ -568,7 +576,7 @@ Built by **Palak Anand with AI-assisted coding using OpenAI Codex** for implemen
 
 {takeaway(facts)}
 
-### Main results
+### Main results (v1.0)
 
 {headline_table}
 The {unanswerable} unanswerable questions lift overall correctness; answerable-only scores
@@ -647,8 +655,9 @@ confidence; system differences are paired. Type comparisons are exploratory.
   labels do not establish understanding or causation.
 - The local/API comparison changes model family, backend and hardware together. Provider
   aliases and retry conditions limit timing comparisons.
-- Next work should obtain independent annotations, investigate retrieval on dev, and compare
-  deliberate citation-following strategies and repeated seeds before new test evaluation.
+- Dev retrieval audit found no setup fault; original hybrid retained.
+  [Study](results/v1_1/retrieval_investigation.md).
+  Next: independent annotations, better evidence visibility and repeated seeds.
 
 ## Reproduce
 
@@ -675,7 +684,7 @@ src/adalat_agent/        Data pipeline, retrieval, tools, agent, baselines and m
   reporting/            Reproducible tables, figures and documentation
   demo/                 Live research and saved dev replay
 results/                Metrics, full report, charts and checksummed evidence
-results/v1_1/           Separate documentation review and future versioned results
+results/v1_1/           Development diagnostics, post-hoc comparison and optional review
 scripts/                Data diagnostics and release/reproduction checks
 tests/                  Unit/integration tests and small regression fixtures
 ```
@@ -689,7 +698,7 @@ Credentials, full PDFs, model weights and response caches stay local.
 
         text = text.replace(
             "## Try it without API keys",
-            summary(root, brief=True) + "## Try it without API keys",
+            summary(root, brief=True) + "\n## Try it without API keys",
             1,
         )
     (root / "README.md").write_text(text.replace("\n debugging", "\ndebugging"), encoding="utf-8")

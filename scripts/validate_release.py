@@ -60,23 +60,26 @@ def main():
     root = Path.cwd()
     head = command(["git", "rev-parse", "HEAD"], root).strip()
     index = sha256_file(root / ".git/index")
-    output = root / "results/release"
+    output = root / "results/v1_1/publication"
     output.mkdir(parents=True, exist_ok=True)
-    logs = output / "validation_logs"
-    logs.mkdir(exist_ok=True)
-    paths = release_paths(root)
+    logs = root / "results/v1_1/cache/publication_validation"
+    logs.mkdir(parents=True, exist_ok=True)
+    controls = {output / "validation.json", output / "source_manifest.json"}
+    paths = [p for p in release_paths(root) if p not in controls]
+    source_hashes = {str(p.relative_to(root)): sha256_file(p) for p in paths}
     clean_env = {
         k: v
         for k, v in os.environ.items()
         if not any(x in k.upper() for x in ("API_KEY", "TOKEN", "SECRET"))
         and k not in ("PYTHONPATH", "VIRTUAL_ENV", "UV_PROJECT_ENVIRONMENT")
     }
-    clean_env["GRADIO_ANALYTICS_ENABLED"] = "False"
-    clean_env["HF_HUB_OFFLINE"] = "1"
+    clean_env.update(GRADIO_ANALYTICS_ENABLED="False", HF_HUB_OFFLINE="1")
     checks = []
+    test_counts = {}
     with tempfile.TemporaryDirectory(prefix="adalat-release-") as temporary:
         base = Path(temporary)
-        fixture, clone = base / "candidate", base / "clean-clone"
+        clean_env["MPLCONFIGDIR"] = str(base / "matplotlib")
+        fixture, clone, baseline = base / "candidate", base / "clean-clone", base / "v1.0"
         fixture.mkdir()
         for path in paths:
             target = fixture / path.relative_to(root)
@@ -100,167 +103,137 @@ def main():
         )
         fixture_commit = command(["git", "rev-parse", "HEAD"], fixture).strip()
         command(["git", "clone", "--quiet", "--no-local", str(fixture), str(clone)], base)
-        jobs = [
-            ("dependencies", ["uv", "sync", "--locked", "--offline"]),
-            (
-                "import_location",
-                [
-                    "uv",
-                    "run",
-                    "--locked",
-                    "--offline",
-                    "python",
-                    "-c",
-                    "import adalat_agent,pathlib; "
-                    "p=pathlib.Path(adalat_agent.__file__); "
-                    "assert p.is_relative_to(pathlib.Path.cwd()); "
-                    "print('Imports resolve inside the clean clone')",
-                ],
-            ),
-            ("lint", ["uv", "run", "--locked", "--offline", "ruff", "check", "."]),
-            ("format", ["uv", "run", "--locked", "--offline", "ruff", "format", "--check", "."]),
-            (
-                "configuration",
-                ["uv", "run", "--locked", "--offline", "adalat-agent", "check-config"],
-            ),
-            (
-                "reproduce",
-                ["uv", "run", "--locked", "--offline", "adalat-agent", "reproduce-publication"],
-            ),
-            (
-                "check",
-                [
-                    "uv",
-                    "run",
-                    "--locked",
-                    "--offline",
-                    "adalat-agent",
-                    "reproduce-publication",
-                    "--check",
-                ],
-            ),
-            ("tests", ["uv", "run", "--locked", "--offline", "pytest", "--junitxml=tests.xml"]),
-        ]
-        for name, args in jobs:
-            print(f"Clean clone: {name}", flush=True)
-            text = command(args, clone, env=clean_env)
-            (logs / (name + ".txt")).write_text(text, encoding="utf-8")
-            checks.append(
-                {
-                    "name": name,
-                    "status": "passed",
-                    "command": args,
-                    "log_sha256": sha256_file(logs / (name + ".txt")),
-                }
+        # A second genuine clone checks the untouched historical tag, separately
+        # from the candidate's combined original/post-hoc reproduction.
+        command(
+            [
+                "git",
+                "clone",
+                "--quiet",
+                "--no-local",
+                "--single-branch",
+                "--branch",
+                "v1.0",
+                str(root),
+                str(baseline),
+            ],
+            base,
+        )
+        baseline_commit = command(["git", "rev-parse", "HEAD"], baseline).strip()
+        for version, checkout in (("v1.0", baseline), ("v1.1", clone)):
+            jobs = [
+                ("dependencies", ["uv", "sync", "--locked", "--offline"]),
+                (
+                    "import_location",
+                    [
+                        "uv",
+                        "run",
+                        "--locked",
+                        "--offline",
+                        "python",
+                        "-c",
+                        "import adalat_agent,pathlib; p=pathlib.Path(adalat_agent.__file__); "
+                        "assert p.is_relative_to(pathlib.Path.cwd()); "
+                        "print('Imports resolve inside this clean clone')",
+                    ],
+                ),
+                ("lint", ["uv", "run", "--locked", "--offline", "ruff", "check", "."]),
+                (
+                    "format",
+                    ["uv", "run", "--locked", "--offline", "ruff", "format", "--check", "."],
+                ),
+                (
+                    "configuration",
+                    ["uv", "run", "--locked", "--offline", "adalat-agent", "check-config"],
+                ),
+                (
+                    "reproduce",
+                    ["uv", "run", "--locked", "--offline", "adalat-agent", "reproduce-publication"],
+                ),
+                (
+                    "check",
+                    [
+                        "uv",
+                        "run",
+                        "--locked",
+                        "--offline",
+                        "adalat-agent",
+                        "reproduce-publication",
+                        "--check",
+                    ],
+                ),
+                ("tests", ["uv", "run", "--locked", "--offline", "pytest", "--junitxml=tests.xml"]),
+            ]
+            for name, args in jobs:
+                print(f"Clean clone {version}: {name}", flush=True)
+                text = command(args, checkout, env=clean_env)
+                log = logs / f"{version}-{name}.txt"
+                log.write_text(text, encoding="utf-8")
+                checks.append(
+                    {
+                        "version": version,
+                        "name": name,
+                        "status": "passed",
+                        "command": args,
+                        "log_sha256": sha256_file(log),
+                    }
+                )
+            suite = ET.parse(checkout / "tests.xml").getroot()
+            test_counts[version] = sum(int(s.attrib["tests"]) for s in suite.findall("testsuite"))
+            shutil.copyfile(checkout / "tests.xml", logs / f"{version}-tests.xml")
+            changes = command(["git", "diff", "--name-only"], checkout).splitlines()
+            allowed = (
+                "results/charts/",
+                "results/v1_1/test_evaluation/charts/",
+                "results/v1_1/retrieval_dev/recall_at_8.",
             )
-        shutil.copyfile(clone / "tests.xml", logs / "tests.xml")
-        # Scientific text and tables must be identical. Raster/vector pixels
-        # are not compared across platforms; same-host hashes are recorded.
-        changed = command(["git", "diff", "--name-only"], clone).splitlines()
-        unexpected = [p for p in changed if not p.startswith("results/charts/")]
-        if unexpected:
-            raise ValueError("Clean reproduction changed release files: " + ", ".join(unexpected))
+            unexpected = [
+                p for p in changes if not (p.startswith(allowed) and p.endswith((".png", ".svg")))
+            ]
+            if unexpected:
+                raise ValueError(f"{version} reproduction changed source/text/data: {unexpected}")
     if (
         command(["git", "rev-parse", "HEAD"], root).strip() != head
         or sha256_file(root / ".git/index") != index
     ):
         raise ValueError("Working repository HEAD/index changed")
+    if any(sha256_file(root / p) != h for p, h in source_hashes.items()):
+        raise ValueError("Source files changed during isolated validation")
     result = {
         "status": "passed",
-        "validation_scope": "Disposable local candidate Git clone",
-        "remote_publication": "not performed by this validation; publication is a separate step",
-        "fixture_commit": fixture_commit,
-        "working_repository_commit": head,
-        "working_repository_head_and_index_unchanged": True,
-        "fresh_virtual_environment": True,
-        "installed_from_lockfile": True,
-        "credentials_removed_from_environment": True,
-        "new_model_calls": 0,
-        "checks": checks,
-        "chart_files_changed_in_same_host_clone": changed,
-        "input_manifest_sha256": sha256_file(root / "results/release/inputs/manifest.json"),
-    }
-    write_json(output / "validation.json", result)
-    metrics = json.loads((root / "results/metrics.json").read_text())
-    suite = ET.parse(logs / "tests.xml").getroot()
-    test_count = sum(int(s.attrib["tests"]) for s in suite.findall("testsuite"))
-    phase8 = root / "results/phase8"
-    phase8.mkdir(exist_ok=True)
-    artifacts = [
-        root / "README.md",
-        root / "cv_bullets.md",
-        root / "results/metrics.json",
-        root / "results/phase7/analysis.json",
-        output / "validation.json",
-        output / "inputs/manifest.json",
-        root / "docs/images/screenshots.json",
-    ]
-    artifacts += sorted((root / "docs/images").glob("demo_*.png"))
-    complete = {
-        "phase": 8,
-        "status": "local_release_complete; external publication pending",
-        "human_verified": False,
-        "new_model_calls": 0,
-        "test_count": test_count,
-        "dataset_hashes": metrics["dataset_hashes"],
-        "cumulative_cost": metrics["cumulative_cost"],
-        "working_repository_head_and_index_unchanged": True,
-        "remote_publication": False,
-        "artifacts": {str(p.relative_to(root)): sha256_file(p) for p in artifacts},
-        "source_sha256": {
-            str(p.relative_to(root)): sha256_file(p)
-            for p in sorted((root / "src/adalat_agent").rglob("*.py"))
-        },
-        "lockfile_sha256": sha256_file(root / "uv.lock"),
-        "screenshots": "Actual browser replay of saved dev answers, visually inspected",
-        "release_archive": "dist/adalat-agent-source.tar.gz",
-        "clean_clone": "passed in a fresh locked environment; see release/validation.json",
-    }
-    write_json(phase8 / "completion.json", complete)
-    for name in ("results/manifest.json", "results/evaluation/implementation_status.json"):
-        path = root / name
-        state = json.loads(path.read_text())
-        state.update(
-            status="phase8_local_release_ready",
-            phase8={
-                "completion_path": "results/phase8/completion.json",
-                "validation_path": "results/release/validation.json",
-                "human_verified": False,
-                "new_model_calls": 0,
-                "remote_publication": False,
-            },
-        )
-        if "phase" in state:
-            state.update(
-                phase="8",
-                phase_complete=False,
-                publication_status="local release complete; remote publication pending",
-                offline_tests=f"passed; {test_count} tests in a fresh clean clone",
-            )
-        write_json(path, state)
-    final_paths = release_paths(root)
-    manifest = {
-        "schema_version": "source-release-v1",
+        "scope": "Separate clean clones of v1.0 tag and v1.1 candidate",
+        "historical_tag_commit": baseline_commit,
+        "candidate_fixture_commit": fixture_commit,
         "working_repository_commit": head,
         "working_tree_snapshot": True,
+        "fresh_locked_environments": True,
+        "dependency_installation": "uv sync --locked --offline",
+        "credentials_removed": True,
+        "new_model_calls": 0,
         "remote_publication": False,
-        "files": {
-            str(p.relative_to(root)): sha256_file(p)
-            for p in final_paths
-            if p != output / "source_manifest.json"
-        },
+        "working_repository_head_and_index_unchanged": True,
+        "test_counts": test_counts,
+        "checks": checks,
     }
-    write_json(output / "source_manifest.json", manifest)
-    archive = root / "dist/adalat-agent-source.tar.gz"
+    write_json(output / "validation.json", result)
+    write_json(
+        output / "source_manifest.json",
+        {
+            "schema_version": "versioned-source-snapshot-v1",
+            "working_tree_snapshot": True,
+            "files": source_hashes,
+            "excluded_control_records": [str(p.relative_to(root)) for p in sorted(controls)],
+        },
+    )
+    archive = root / "dist/adalat-agent-v1.1-source.tar.gz"
     archive.parent.mkdir(exist_ok=True)
     with tarfile.open(archive, "w:gz") as tar:
         for path in release_paths(root):
             tar.add(path, arcname=Path("adalat-agent") / path.relative_to(root), recursive=False)
-    (archive.parent / "SHA256SUMS").write_text(
-        sha256_file(archive) + "  " + archive.name + "\n", encoding="utf-8"
+    archive.with_suffix(archive.suffix + ".sha256").write_text(
+        sha256_file(archive) + "  " + archive.name + "\n"
     )
     print(json.dumps(result, indent=2))
-    print(f"Source archive: {archive.name} ({archive.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":

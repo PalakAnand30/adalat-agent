@@ -303,3 +303,13 @@ Taxonomy rates use 59 scored agent answers. A further 1 answer is unclassified b
 Sprint known configured-price charges: $1.547369; uncertain liability: $0.052184; ceiling: $5.00. CPU hardware costs are excluded. Per-system known cost includes recorded generation attempts, not judging. Reported tokens and steps describe latest terminal trajectories, including cache hits. Active latency includes HTTP attempts and retries, excluding explicit external quota queues and idle gaps. Full queue times remain in saved question metrics. Cache reuse and provider limits prevent treating latency as pure compute time.
 
 Selection on a small dev set and use of the already published frozen test set make this a post-hoc replication, not a new unbiased confirmation. Shared model/label errors, exact gold citation overlap and unversioned provider aliases limit conclusions. Confidence intervals do not capture systematic annotation error. Gold, v1.0 predictions and v1.0 scores remain unchanged. No extra test candidate was evaluated.
+
+## Comparison charts
+
+![Correctness by type and version](v1_1/test_evaluation/charts/correctness_by_type.png)
+
+![Correctness versus cost by version](v1_1/test_evaluation/charts/correctness_vs_cost.png)
+
+![Agent diagnostic counts and scoring missingness](v1_1/test_evaluation/charts/failure_comparison.png)
+
+Each figure has an SVG export and saved numerical chart inputs. Scored denominators are shown; the unclassified judge item is not an agent failure.

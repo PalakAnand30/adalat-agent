@@ -15,7 +15,7 @@ debugging, tests and documentation. [Design decisions](DECISIONS.md) explain the
 
 On this corpus, single-shot RAG achieved 88.7% of the API agent's overall correctness at about 1/7.3 of its API cost; the paired correctness interval does not establish an overall agent advantage.
 
-### Main results
+### Main results (v1.0)
 
 | System | Overall correctness (%) [95% CI] | Answerable-only (%) [95% CI] | API USD/task | Active p50 / p95 (s) |
 | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ computation.[^latency] Full confidence intervals and citation/faithfulness metri
 **v1.1, configuration selected on dev after v1.0 results.** Original retrieval retained.
 
 Correctness: RAG 45.8% (n=60); agent 49.2% (n=59). Paired difference: +2.5 pp [-6.0, +10.2] (95% CI, n=59); no clear advantage. RAG costs about 1/6.9 as much. Missing judge scores: 1; no imputation. Authorized exceptions and full v1.0/v1.1 comparisons: [report](results/v1_1/test_evaluation/report.md).
+
 ## Try it without API keys
 
 Python 3.11 and [uv](https://docs.astral.sh/uv/) are required:
@@ -106,8 +107,9 @@ Gold labels, calibration references and semantic failure review were produced us
   labels do not establish understanding or causation.
 - The local/API comparison changes model family, backend and hardware together. Provider
   aliases and retry conditions limit timing comparisons.
-- Next work should obtain independent annotations, investigate retrieval on dev, and compare
-  deliberate citation-following strategies and repeated seeds before new test evaluation.
+- Dev retrieval audit found no setup fault; original hybrid retained.
+  [Study](results/v1_1/retrieval_investigation.md).
+  Next: independent annotations, better evidence visibility and repeated seeds.
 
 ## Reproduce
 
@@ -134,7 +136,7 @@ src/adalat_agent/        Data pipeline, retrieval, tools, agent, baselines and m
   reporting/            Reproducible tables, figures and documentation
   demo/                 Live research and saved dev replay
 results/                Metrics, full report, charts and checksummed evidence
-results/v1_1/           Separate documentation review and future versioned results
+results/v1_1/           Development diagnostics, post-hoc comparison and optional review
 scripts/                Data diagnostics and release/reproduction checks
 tests/                  Unit/integration tests and small regression fixtures
 ```

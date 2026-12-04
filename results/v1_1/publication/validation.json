@@ -1,0 +1,250 @@
+{
+  "candidate_fixture_commit": "ee492fb80fc8598648924965f10b9b818c674d56",
+  "checks": [
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--offline"
+      ],
+      "log_sha256": "b5d75c08410f799c24ccaa77db8e29f877a10b4368cf5793cb5e9231371b542f",
+      "name": "dependencies",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "python",
+        "-c",
+        "import adalat_agent,pathlib; p=pathlib.Path(adalat_agent.__file__); assert p.is_relative_to(pathlib.Path.cwd()); print('Imports resolve inside this clean clone')"
+      ],
+      "log_sha256": "104c76d9557007fcb7b614f4efa06c80f1d768fae148c1c4fef6c5f36988be45",
+      "name": "import_location",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "ruff",
+        "check",
+        "."
+      ],
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "name": "lint",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "log_sha256": "0e25936f296d6783c9ed43fd68bade26a8911c0a0482012f92297f6a797443ff",
+      "name": "format",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "adalat-agent",
+        "check-config"
+      ],
+      "log_sha256": "8f2b3888ea7cdc57d50f868fb97094c0a710bac7881ea0de387440b52c8869aa",
+      "name": "configuration",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "adalat-agent",
+        "reproduce-publication"
+      ],
+      "log_sha256": "046543f8b89d479e2b853d9c377a5ab7106725abe04254624c8978a7e8198992",
+      "name": "reproduce",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "adalat-agent",
+        "reproduce-publication",
+        "--check"
+      ],
+      "log_sha256": "c46df415214955f61664c6d23146f7caa8d1496ba81d54405804ae26f94a8b08",
+      "name": "check",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "pytest",
+        "--junitxml=tests.xml"
+      ],
+      "log_sha256": "6cbfbd2ed5e811b50ad814a1c59ba7dbc8ac4971968c459acc73433881c58450",
+      "name": "tests",
+      "status": "passed",
+      "version": "v1.0"
+    },
+    {
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--offline"
+      ],
+      "log_sha256": "cb800515cf224f700c0600057e4facb7645996e3b0af88eb232b50232259ca29",
+      "name": "dependencies",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "python",
+        "-c",
+        "import adalat_agent,pathlib; p=pathlib.Path(adalat_agent.__file__); assert p.is_relative_to(pathlib.Path.cwd()); print('Imports resolve inside this clean clone')"
+      ],
+      "log_sha256": "104c76d9557007fcb7b614f4efa06c80f1d768fae148c1c4fef6c5f36988be45",
+      "name": "import_location",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "ruff",
+        "check",
+        "."
+      ],
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "name": "lint",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "log_sha256": "1e2a3e2494e870c6c9673511106baaea0670f3f2754bba81ff924dc4a504d597",
+      "name": "format",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "adalat-agent",
+        "check-config"
+      ],
+      "log_sha256": "8f2b3888ea7cdc57d50f868fb97094c0a710bac7881ea0de387440b52c8869aa",
+      "name": "configuration",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "adalat-agent",
+        "reproduce-publication"
+      ],
+      "log_sha256": "a31f1ee615fb3c426ce59ba676aaa16ed86ee94fb5ed433d3656d7513829d163",
+      "name": "reproduce",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "adalat-agent",
+        "reproduce-publication",
+        "--check"
+      ],
+      "log_sha256": "695096329f061cc703455d0d631814be26bd55d998a2c0b13d7a9e60c1ffe52c",
+      "name": "check",
+      "status": "passed",
+      "version": "v1.1"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "pytest",
+        "--junitxml=tests.xml"
+      ],
+      "log_sha256": "8b5d7eea744d0dd82010f8f65317097dd99b8ccfc68ffb3b57d0821224c19f9e",
+      "name": "tests",
+      "status": "passed",
+      "version": "v1.1"
+    }
+  ],
+  "credentials_removed": true,
+  "dependency_installation": "uv sync --locked --offline",
+  "fresh_locked_environments": true,
+  "historical_tag_commit": "2141cb1aa366432f95640373cda92e56766e2cf0",
+  "new_model_calls": 0,
+  "remote_publication": false,
+  "scope": "Separate clean clones of v1.0 tag and v1.1 candidate",
+  "status": "passed",
+  "test_counts": {
+    "v1.0": 265,
+    "v1.1": 310
+  },
+  "working_repository_commit": "8118693edcc4dc9a7d16a1a2cf8ac7630947f79c",
+  "working_repository_head_and_index_unchanged": true,
+  "working_tree_snapshot": true
+}

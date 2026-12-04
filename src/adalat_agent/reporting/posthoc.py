@@ -391,8 +391,10 @@ def summary(root, *, brief):
     if metrics.get("missing_judge_scores"):
         text += missing_note(metrics, brief=True) + "\n\n"
     if not brief:
-        text += render(metrics, heading=False).replace(
-            "(error_examples.md)", "(v1_1/test_evaluation/error_examples.md)"
+        text += (
+            render(metrics, heading=False)
+            .replace("(error_examples.md)", "(v1_1/test_evaluation/error_examples.md)")
+            .replace("(charts/", "(v1_1/test_evaluation/charts/")
         )
     return text
 
@@ -538,6 +540,14 @@ def render(metrics, *, heading=True):
         "errors, exact gold citation overlap and unversioned provider aliases limit conclusions. "
         "Confidence intervals do not capture systematic annotation error. Gold, v1.0 "
         "predictions and v1.0 scores remain unchanged. No extra test candidate was evaluated.\n"
+    )
+    text += (
+        "\n## Comparison charts\n\n"
+        "![Correctness by type and version](charts/correctness_by_type.png)\n\n"
+        "![Correctness versus cost by version](charts/correctness_vs_cost.png)\n\n"
+        "![Agent diagnostic counts and scoring missingness](charts/failure_comparison.png)\n\n"
+        "Each figure has an SVG export and saved numerical chart inputs. "
+        "Scored denominators are shown; the unclassified judge item is not an agent failure.\n"
     )
     return text
 

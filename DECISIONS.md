@@ -347,3 +347,36 @@ start Phase E or push without the owner's instruction.
 ## v1.1 optional author spot-check tooling — completed
 
 The blinded worksheet, portable draft flow, strict label importer, question-cluster statistics and conditional publication hooks are implemented and checked. Browser navigation, local resume, download/import and rejection of a different worksheet passed without external network requests. The saved verification records lint, formatting, the full test suite and reproduction of both original and post-hoc results. Frozen inputs and existing publication numbers are unchanged. No API calls, completed human labels or human-results JSON were produced. Review remains optional; stop here and wait for the next phase.
+
+## v1.1 final publication — Phase E
+
+Regenerate all presentation from saved results without new inference. Preserve
+the original evaluation, explicitly label its README table v1.0, and keep the
+post-hoc comparison alongside it. Replace outdated future-work wording with a
+link to the completed dev retrieval investigation. No original numerical metric,
+question, gold point, score, model setting or retrieval index is changed.
+
+Derive `results/v1_1/publication/metrics.json` from the sealed original metrics,
+corpus statistics, dev investigation and versioned test comparison. Generate
+exactly three CV bullets, with source-field comments: implementation/benchmark,
+agent-versus-RAG cost and paired correctness, and retrieval diagnosis/selection
+with its observed post-hoc effect. State null findings plainly; the unchanged
+retriever cannot establish that a retrieval fix improved performance.
+
+Add separate PNG/SVG comparison charts with saved numerical inputs, preserving
+the original figures. Show the available-score denominators and display the
+unclassified judge item separately from agent failure categories. Correctness
+intervals do not account for potentially systematic scoring missingness. Existing
+source hashes and the optional review sample remain intact. No completed human
+labels are manufactured, and absent actual author labels provenance stays
+automated.
+
+Validate separate clean Git clones of the untouched v1.0 tag and a snapshot of
+the final candidate, with fresh locked environments, full checks and offline
+reproduction. Keep validation outputs under the new publication directory and
+leave historical release metadata alone. Exclude validation-control files from
+their own source manifest to avoid circular hashes; document the candidate
+snapshot rather than implying that the pre-validation HEAD contains the changes.
+Detailed local logs and the source archive stay ignored. Preserve the working
+HEAD/index throughout validation, then make the final conventional local commit.
+Stop and report; do not push or edit GitHub metadata without the owner's request.

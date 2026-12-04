@@ -1,0 +1,72 @@
+{
+  "benchmark": {
+    "documents": 420,
+    "paragraphs": 11267,
+    "systems": 5,
+    "test_questions": 60
+  },
+  "bootstrap": {
+    "confidence_level": 0.95,
+    "resamples": 1000,
+    "seed": 42
+  },
+  "comparison": {
+    "agent_correctness": {
+      "ci_high": 0.6101694915254238,
+      "ci_low": 0.3644067796610169,
+      "estimate": 0.4915254237288136,
+      "n": 59
+    },
+    "agent_cost_usd": {
+      "ci_high": 0.012214153333333333,
+      "ci_low": 0.009580619666666665,
+      "estimate": 0.010838906666666669,
+      "n": 60
+    },
+    "agent_to_rag_cost_ratio": 6.869052346951711,
+    "label": "v1.1, configuration selected on dev after v1.0 results",
+    "missing_judge_scores": 1,
+    "paired_agent_change": {
+      "ci_high": 0.008474576271186418,
+      "ci_low": -0.09322033898305082,
+      "estimate": -0.03389830508474578,
+      "n": 59
+    },
+    "paired_agent_minus_rag": {
+      "ci_high": 0.1016949152542373,
+      "ci_low": -0.059533898305084744,
+      "estimate": 0.025423728813559365,
+      "n": 59
+    },
+    "rag_correctness": {
+      "ci_high": 0.575,
+      "ci_low": 0.3333333333333333,
+      "estimate": 0.4583333333333333,
+      "n": 60
+    },
+    "rag_cost_usd": {
+      "ci_high": 0.0016358979999999996,
+      "ci_low": 0.0015249283333333332,
+      "estimate": 0.0015779333333333333,
+      "n": 60
+    },
+    "retrieval_changed": false
+  },
+  "retrieval": {
+    "answerable_dev_questions": 15,
+    "audit_scope": "prefixes, window coverage, normalization and index similarity",
+    "configurations": 7,
+    "paraphrased_queries": 100,
+    "selection": "hybrid_minilm_balanced",
+    "simple_setup_bug_found": false,
+    "window_coverage_faults": 0
+  },
+  "schema_version": "final-publication-v1.1",
+  "sources_sha256": {
+    "results/corpus_stats.json": "c398d668364fc5cd1c14d99d346c03739d9e21ad05cba617debc547b5af6df2a",
+    "results/metrics.json": "7ed35648bfc51c4e99ccfab2e894b06aaa5efab07a28e8afa3bb3d413a0da6f8",
+    "results/v1_1/retrieval_investigation.json": "be74e6049354b4be2a0ec822a27d78c2e7a4a9a774b343825441bdf2a14c1550",
+    "results/v1_1/test_evaluation/metrics.json": "cf866d8c71ea9fcbfa944c5793e641e31cf601de2a0118799cac7574e14e7fc8"
+  },
+  "test_sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+}
