@@ -128,3 +128,9 @@ attempts, are retained for audit. Raw provider caches and credentials stay local
 The disclosed missing-score exception changes reporting eligibility, without
 changing frozen questions, gold labels or original results. It adds no human
 validation claim and no new data source.
+
+The optional worksheet under `results/v1_1/spot_check/` displays selected frozen
+questions, answers and full support paragraphs under the same corpus attribution
+and CC BY 4.0 terms above. Its empty template is not a human annotation. Actual
+author labels, if supplied later, remain separate from the frozen benchmark;
+their authorship is recorded explicitly, without a new source of judgment text.

@@ -1,0 +1,41 @@
+{
+  "human_review_completed": false,
+  "join_sha256": "2b9a61f5b0f18e55e5479ee64dd4399d989e9514aab72f94b619deb0c35f0063",
+  "policy": {
+    "cohort": "v1.1",
+    "gold_and_judge_questions_disjoint": true,
+    "gold_questions": 25,
+    "gold_type_counts": {
+      "citation_tracing": 6,
+      "multi_document_comparison": 6,
+      "single_document_fact": 7,
+      "unanswerable": 6
+    },
+    "judge_pairs": 40,
+    "judge_questions": 20,
+    "judge_system_type_counts": {
+      "S2:citation_tracing": 5,
+      "S2:multi_document_comparison": 5,
+      "S2:single_document_fact": 5,
+      "S2:unanswerable": 5,
+      "S4:citation_tracing": 5,
+      "S4:multi_document_comparison": 5,
+      "S4:single_document_fact": 5,
+      "S4:unanswerable": 5
+    },
+    "missing_judge_scores_excluded": 1,
+    "seed": 42,
+    "selection": "Types and score availability only; no quality-based filtering"
+  },
+  "review_id": "ce9798d530d10381a313f3f23b6c24812afd81f285c2486b4c284166b4cf7fe5",
+  "schema_version": "spot-check-sample-v1",
+  "sources_sha256": {
+    "configs/v1_1/test_preregistration.json": "3465d8c8fbdd48ffc6ff3bb2443f387ead962904d3f7091f7d2df81859425a58",
+    "results/release/inputs/test.jsonl": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c",
+    "results/v1_1/test_evaluation/metrics.json": "cf866d8c71ea9fcbfa944c5793e641e31cf601de2a0118799cac7574e14e7fc8",
+    "results/v1_1/test_evaluation/paragraphs.json": "385d1e5aaf14200eff6c13249f755c48a4c1e959e4d2f2e22959343285378c12",
+    "results/v1_1/test_evaluation/predictions.jsonl": "ec4ead362b3c567bfac595c7866ac2d718e5b009ed4948b6876b55d122d5986e",
+    "results/v1_1/test_evaluation/scores.jsonl": "c80cd44ad01b6c0e8bb83840c5b2c8272a6b3a00e7c243b42ff99874d740c0da"
+  },
+  "worksheet_sha256": "7754495db1f81c3afdfd10e1a844a2e7843d5c54345e309c9a6cb1875cef8d68"
+}

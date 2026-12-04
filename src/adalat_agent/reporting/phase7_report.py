@@ -7,7 +7,9 @@ import pandas as pd
 from adalat_agent.data.io import write_json
 from adalat_agent.eval.failures import CAUSES, public_steps
 
-from .language import PROVENANCE_NOTE, presentation_language
+from .language import presentation_language
+from .spot_check import provenance_note
+from .spot_check import section as human_spot_check_section
 
 
 def cell(metric, *, factor=1, digits=3, signed=False):
@@ -406,7 +408,7 @@ def render(root, metrics, analysis, retrieval):
     report = (
         "# Legal research evaluation report\n\n"
         "**Research prototype, not legal advice. Provisional automated evaluation.**\n\n"
-        + PROVENANCE_NOTE
+        + provenance_note(root)
         + "\n\n"
         f"Headline results use {n} frozen test questions per system. Intervals use "
         f"{metrics['bootstrap']['resamples']} question bootstrap resamples, seed "
@@ -460,6 +462,7 @@ def render(root, metrics, analysis, retrieval):
         "inflation from deterministic empty/controller answers. Agreement intervals resample "
         "dev questions "
         "with all sampled systems grouped together.\n"
+        + human_spot_check_section(root)
         + "\n## Retrieval diagnostic\n\n"
         + sanity
         + "\n## Charts\n\n"

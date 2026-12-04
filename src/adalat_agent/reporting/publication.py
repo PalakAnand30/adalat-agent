@@ -29,8 +29,8 @@ from adalat_agent.retrieval.sanity import summarize_predictions
 from adalat_agent.schemas import TestItem
 
 from .analysis import AGENTS, MEASURES, PAIRS, diagnostics, paired, select_examples
-from .language import PROVENANCE_NOTE
 from .phase7_report import markdown, percent, pp
+from .spot_check import provenance_note
 
 BUNDLE = Path("results/release/inputs")
 
@@ -295,6 +295,18 @@ def _reproduce(root, *, check):
     from .phase7_charts import charts
     from .phase7_report import error_examples, render
 
+    spot_check = None
+    if (root / "results/v1_1/spot_check/manifest.json").exists():
+        from adalat_agent.review.spot_check import prepare
+
+        prepared = prepare(root, check=True)
+        spot_check = {"status": "prepared_unreviewed", "review_id": prepared["review_id"]}
+    if (root / "results/v1_1/human_spot_check.json").exists():
+        from adalat_agent.review.spot_check import score
+
+        reviewed = score(root, check=True)
+        spot_check = {"status": "human_labels_verified", "review_items": reviewed["review_items"]}
+
     if (root / "results/v1_1/phase_a/facts.json").exists():
         from .phase_a import check as check_presentation
 
@@ -468,6 +480,7 @@ def _reproduce(root, *, check):
         "human_verified": False,
         "v1_1_retrieval": retrieval_study,
         "v1_1_test": posthoc_result,
+        "author_spot_check": spot_check,
     }
 
 
@@ -624,7 +637,7 @@ confidence; system differences are paired. Type comparisons are exploratory.
 
 ## Evaluation provenance
 
-{PROVENANCE_NOTE}
+{provenance_note(root, brief=True)}
 
 ## Top limitations and future work
 

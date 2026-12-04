@@ -196,3 +196,53 @@ and leaves the affected answer unclassified in failure analysis. It never
 substitutes a score or authorizes another grading attempt. The ordinary
 `scripts/phase_c.py run` then verifies that authorization and finishes only the
 already approved comparison, checks and local commit.
+
+## Optional author spot-check
+
+The review tools work offline from the saved v1.1 evaluation. They make no API
+calls and do not modify frozen questions, gold, predictions, scores or metrics.
+Preparing the worksheet does not count as human validation and does not block
+later publication work.
+
+```sh
+uv run --locked python scripts/build_spot_check.py --open
+uv run --locked python scripts/build_spot_check.py --check
+```
+
+The local page is `results/v1_1/spot_check/review.html`. Complete **Answer coverage**
+first, then **Gold validity**. It samples 40 answer-point pairs, balanced across
+S2/S4 and question type, and 25 different gold questions. System identities and
+automated decisions are omitted from the page. Source paragraphs are shown in
+full. For unanswerable questions, an empty excerpt does not establish absence
+from the corpus; mark a point ambiguous if you cannot verify it.
+
+Drafts save in browser storage when available. **Download draft** also saves a
+portable JSON file; **Load saved JSON** restores it. The completed export requires
+every decision, your name and an attestation that you personally reviewed the
+items without AI assistance or viewing the automated decisions. Do not have an
+AI complete this file and describe it as a human review. Review remains optional.
+
+After completing the review, download `spot_check_responses.json`, then run:
+
+```sh
+uv run --locked python scripts/score_spot_check.py --responses ~/Downloads/spot_check_responses.json
+uv run --locked python scripts/score_spot_check.py --check
+uv run --locked adalat-agent reproduce-publication
+uv run --locked adalat-agent reproduce-publication --check
+```
+
+The scorer saves the submitted labels separately in
+`results/v1_1/spot_check/human_labels.json` and writes
+`results/v1_1/human_spot_check.json`. It rejects drafts, missing/duplicate IDs,
+different worksheets and nonhuman submissions. Completed labels are preserved;
+different later submissions cannot silently overwrite them. Keep a copy of your
+download. No completed human-results file is created by the worksheet builder.
+
+Gold confirmation uses all sampled points, including ambiguous points as
+unconfirmed. Agreement and Cohen's κ use paired human/automated point decisions;
+confidence intervals resample questions, retaining both systems together. Constant
+labels can make κ undefined. The report lists flags without changing frozen gold
+or historical scores. Once actual author labels exist, the provenance section
+adds the limited author spot-check and its intervals; otherwise it retains the
+automated-evaluation wording. This is not independent expert validation of the
+whole benchmark.

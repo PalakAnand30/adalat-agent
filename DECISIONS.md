@@ -302,3 +302,48 @@ Updated authorization SHA-256: `85c6187cd0cc6c04fb9c880ab70f18fc8f8186c656c17687
 ## v1.1 post-hoc test comparison — completed
 
 The single pre-registered S2/S4 evaluation is complete. All results and paired confidence intervals are generated from saved predictions and the unchanged evaluator. The original test set, v1.0 predictions, scores and metrics remain sealed. No retrieval configuration change was selected, so this is a clearly labelled post-hoc replication. Failure taxonomy is recomputed with original automatic precedence and saved residual AI review; labels remain diagnostic. No human validation is claimed. The separately authorized missing-score exception, if present, is disclosed with per-metric denominators; no missing score was imputed. Stop after local checks and commit; wait for the next phase and do not push.
+
+## v1.1 optional author spot-check tooling — Phase D
+
+Prepare an offline HTML worksheet, without API work or automatic annotation. Use
+the completed v1.1 answers and valid point decisions, the frozen test questions
+and saved paragraph evidence; do not tune any scientific setting. Keep a
+deterministic source-hash-bound sample with seed 42. Sample 25 gold questions
+across four types (six per type, with the extra assigned by seeded type order).
+Then sample five different questions per type shared across S2/S4, one uniformly
+chosen gold point per system/question: 40 answer-point pairs over 20 questions.
+Exclude gold-review questions and the recorded missing judge score from judge
+sampling. No answer-quality signal or judge Boolean affects selection.
+
+Keep system identities, source joins and automated point decisions out of the
+review page. Rebuild the scorer's hidden join from sealed inputs rather than
+embedding an answer key. Display the complete selected support paragraphs; an
+empty support set does not prove unanswerability. Use a clear ambiguity option.
+Handle all question/answer text as untrusted text and escape embedded JSON.
+The page makes no network requests, saves local drafts, imports downloaded JSON
+and exports complete labels only after a personal human-review attestation.
+
+The scorer requires every sampled point exactly once, the worksheet identity,
+human provenance and the author's attestation. It never infers human review from
+the existence of a file or an earlier delegation to AI. Keep submitted labels
+separate and do not silently overwrite completed annotations. Never create the
+human-results JSON from an incomplete worksheet or a scripted example. Synthetic
+test annotations live only in temporary test directories.
+
+Compute confirmed gold points over all sampled points, counting ambiguous as
+unconfirmed. Bootstrap questions for both gold confirmation and judge agreement
+with 1,000 resamples, seed 42; keep both sampled systems together. Report κ as
+undefined for constant labels, not perfect agreement. Flagged items remain
+diagnostic and never change frozen gold, predictions or evaluator scores.
+
+Publication reproduction verifies the worksheet and, only when actual labels
+exist, recomputes the author spot-check. Generated provenance then describes this
+limited author sample rather than independent expert validation. Without real
+human labels, public provenance wording remains unchanged. Preparing the tooling
+completes Phase D; doing the review is optional and does not block Phase E.
+Finish lint, tests and offline reproduction, commit locally and stop. Do not
+start Phase E or push without the owner's instruction.
+
+## v1.1 optional author spot-check tooling — completed
+
+The blinded worksheet, portable draft flow, strict label importer, question-cluster statistics and conditional publication hooks are implemented and checked. Browser navigation, local resume, download/import and rejection of a different worksheet passed without external network requests. The saved verification records lint, formatting, the full test suite and reproduction of both original and post-hoc results. Frozen inputs and existing publication numbers are unchanged. No API calls, completed human labels or human-results JSON were produced. Review remains optional; stop here and wait for the next phase.

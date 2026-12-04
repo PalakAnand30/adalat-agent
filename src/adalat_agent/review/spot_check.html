@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Adalat Agent · Optional author spot-check</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #182531; background: #eef2f4; }
+body { margin: 0; } main { max-width: 880px; margin: auto; padding: 28px 20px 60px; }
+h1 { font-size: 1.8rem; margin-bottom: 8px; } h2 { font-size: 1.2rem; }
+p, li { line-height: 1.55; } .muted { color: #485966; }
+.panel { background: white; padding: 22px; border: 1px solid #c4ced5; border-radius: 10px; margin: 18px 0; }
+.toolbar, .pager { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+button, select, input, textarea { font: inherit; }
+button { cursor: pointer; border: 1px solid #516b7d; border-radius: 6px; padding: 9px 14px; background: white; color: #182531; }
+button.primary, button[aria-pressed="true"] { background: #174f6a; color: white; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #d18000; outline-offset: 3px; }
+label { display: block; margin: 14px 0 5px; font-weight: 600; }
+select, input[type="text"], textarea { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #718492; border-radius: 5px; }
+textarea { min-height: 65px; resize: vertical; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; line-height: 1.6; }
+.evidence { border-left: 3px solid #7c99a9; padding-left: 14px; }
+details { margin-top: 18px; } summary { cursor: pointer; font-weight: 600; }
+#message { min-height: 1.5em; color: #8a2e12; }
+.check { display: flex; gap: 10px; align-items: start; font-weight: normal; }
+.check input { margin-top: 5px; } small { display: block; margin-top: 8px; }
+</style>
+</head>
+<body><main>
+<h1>Optional author spot-check</h1>
+<p class="muted">Research prototype, not legal advice. No model calls. Your labels stay in this browser until you download them.</p>
+<details class="panel" open>
+<summary>Before you begin</summary>
+<ul>
+<li>Complete these tasks personally, without AI assistance or consulting saved automated scores. System identities and automated decisions are hidden here.</li>
+<li><strong>Answer coverage:</strong> mark a point covered only when the answer and any additional explanation supply every requested fact and attribution without contradiction. A related principle or only part of a compound point is not enough.</li>
+<li><strong>Gold validity:</strong> mark each point correct and supported, incorrect, or ambiguous after reading its supplied evidence. For questions without support, an empty excerpt cannot establish absence from the corpus: use ambiguous when you cannot verify the point.</li>
+<li>Notes can flag ambiguity or extraction errors. No label will alter the frozen benchmark or historical scores. The two tasks use different questions.</li>
+<li>Review is optional. Incomplete drafts are not reported as human validation. Keep the downloaded JSON so you can resume on another browser.</li>
+</ul>
+</details>
+<div class="toolbar">
+<button id="judgeTab" aria-pressed="true">Answer coverage</button>
+<button id="goldTab" aria-pressed="false">Gold validity</button>
+<button id="saveDraft">Download draft</button>
+<button id="loadDraft">Load saved JSON</button>
+<input id="file" type="file" accept="application/json,.json" hidden>
+</div>
+<p id="progress" aria-live="polite"></p>
+<div class="pager"><button id="previous">Previous</button><span id="position"></span><button id="next">Next</button><button id="unanswered">Next unanswered</button></div>
+<section id="card" class="panel" aria-label="Review item"></section>
+<section class="panel">
+<h2>Finish and export</h2>
+<label for="reviewer">Your name (project author)</label><input id="reviewer" type="text" maxlength="120" autocomplete="name">
+<label class="check"><input id="attest" type="checkbox"><span>I am the project author and personally completed these labels without AI assistance and before viewing the automated decisions.</span></label>
+<button id="export" class="primary" disabled>Download completed review</button>
+<small class="muted">After downloading, follow the scoring command in the developer guide. The download contains your labels and notes; it does not reveal the automated decisions.</small>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+<footer class="muted"><small>Judgment excerpts: Dattam Labs, Indian Supreme Court Judgments,
+<a href="https://registry.opendata.aws/indian-supreme-court-judgments/" target="_blank" rel="noopener noreferrer">AWS Open Data</a>,
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
+Modified by extraction, cleaning, paragraph segmentation and excerpt selection. Questions and saved answers are model-generated.</small></footer>
+<noscript>This local page needs JavaScript to save your selections. No network connection is used.</noscript>
+</main>
+<script type="application/json" id="worksheet">__WORKSHEET_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("worksheet").textContent);
+const $ = id => document.getElementById(id);
+const options = {gold: [["correct_supported", "Correct and supported"], ["incorrect", "Incorrect"], ["ambiguous", "Ambiguous"]], judge: [["covered", "Covered"], ["not_covered", "Not covered"]]};
+const goldIds = data.gold.flatMap(q => q.points.map(p => p.id));
+const judgeIds = data.judge.map(q => q.id);
+const answers = new Map([...goldIds, ...judgeIds].map(id => [id, {id, label: null, notes: ""}]));
+const storageKey = "adalat-spot-check-" + data.review_id;
+let mode = "judge", index = 0;
+function snapshot() {
+  return {schema_version: "spot-check-response-v1", review_id: data.review_id, reviewer: $("reviewer").value, reviewer_role: "author", review_method: "human", human_review_attested: $("attest").checked, gold: goldIds.map(id => answers.get(id)), judge: judgeIds.map(id => answers.get(id))};
+}
+function update() {
+  const count = [...answers.values()].filter(x => x.label !== null).length;
+  $("progress").textContent = count + " / " + answers.size + " decisions completed. Draft saves automatically when browser storage is available.";
+  $("export").disabled = count !== answers.size || !$("reviewer").value.trim() || !$("attest").checked;
+  try { localStorage.setItem(storageKey, JSON.stringify(snapshot())); }
+  catch (_) { $("message").textContent = "Browser storage is unavailable. Download a draft to retain progress."; }
+}
+function text(parent, tag, value, className) {
+  const node = document.createElement(tag); node.textContent = value;
+  if (className) node.className = className;
+  parent.appendChild(node); return node;
+}
+function decision(parent, id, title) {
+  text(parent, "p", title);
+  const label = text(parent, "label", "Your decision"); label.htmlFor = id + "-label";
+  const select = document.createElement("select"); select.id = label.htmlFor;
+  select.append(new Option("Select one…", ""));
+  options[mode].forEach(([value, caption]) => select.append(new Option(caption, value)));
+  select.value = answers.get(id).label || "";
+  select.addEventListener("change", () => { answers.get(id).label = select.value || null; update(); }); parent.appendChild(select);
+  const noteLabel = text(parent, "label", "Optional note"); noteLabel.htmlFor = id + "-note";
+  const note = document.createElement("textarea"); note.id = noteLabel.htmlFor; note.maxLength = 2000; note.value = answers.get(id).notes;
+  note.addEventListener("input", () => { answers.get(id).notes = note.value; update(); }); parent.appendChild(note);
+}
+function render() {
+  const rows = data[mode], row = rows[index], card = $("card"); card.replaceChildren();
+  $("judgeTab").setAttribute("aria-pressed", String(mode === "judge")); $("goldTab").setAttribute("aria-pressed", String(mode === "gold"));
+  $("position").textContent = (index + 1) + " / " + rows.length;
+  $("previous").disabled = index === 0; $("next").disabled = index === rows.length - 1;
+  text(card, "h2", row.id); text(card, "h3", "Question"); text(card, "p", row.question);
+  if (mode === "judge") {
+    text(card, "h3", "Point to check"); text(card, "p", row.gold_point);
+    text(card, "h3", "System answer"); text(card, "pre", row.answer || "(Empty answer)", "evidence");
+    if (row.explanation) { text(card, "h3", "Additional explanation"); text(card, "pre", row.explanation, "evidence"); }
+    decision(card, row.id, "Does this answer cover the point?");
+  } else {
+    text(card, "h3", "Supplied support");
+    if (!row.support.length) text(card, "p", "No support paragraph is supplied. Absence from these excerpts does not prove absence from the corpus.");
+    row.support.forEach(p => { const section = document.createElement("details"); section.open = true; text(section, "summary", p.para_id); text(section, "pre", p.text, "evidence"); card.appendChild(section); });
+    row.points.forEach((p, i) => decision(card, p.id, "Point " + (i + 1) + ": " + p.text));
+  }
+  update();
+}
+function restore(value) {
+  if (value.schema_version !== "spot-check-response-v1" || value.review_id !== data.review_id || value.review_method !== "human" || value.reviewer_role !== "author") throw new Error("File belongs to a different worksheet or review method.");
+  const pending = new Map();
+  for (const [kind, ids] of [["gold", goldIds], ["judge", judgeIds]]) {
+    if (!Array.isArray(value[kind]) || value[kind].length !== ids.length) throw new Error("Missing review items.");
+    for (const row of value[kind]) {
+      if (!ids.includes(row.id) || pending.has(row.id) || (row.label !== null && !options[kind].some(([v]) => v === row.label)) || typeof row.notes !== "string" || row.notes.length > 2000) throw new Error("Invalid annotation or duplicate ID.");
+      pending.set(row.id, {id: row.id, label: row.label, notes: row.notes});
+    }
+  }
+  if (typeof value.reviewer !== "string" || value.reviewer.length > 120 || typeof value.human_review_attested !== "boolean") throw new Error("Invalid reviewer fields.");
+  pending.forEach((row, id) => answers.set(id, row)); $("reviewer").value = value.reviewer; $("attest").checked = value.human_review_attested;
+}
+function download(complete) {
+  if (complete && $("export").disabled) return;
+  const link = document.createElement("a"), url = URL.createObjectURL(new Blob([JSON.stringify(snapshot(), null, 2)], {type: "application/json"}));
+  link.href = url; link.download = complete ? "spot_check_responses.json" : "spot_check_draft.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$("previous").onclick = () => { index--; render(); }; $("next").onclick = () => { index++; render(); };
+$("unanswered").onclick = () => { const rows = data[mode]; for (let offset = 1; offset <= rows.length; offset++) { const at = (index + offset) % rows.length, ids = mode === "judge" ? [rows[at].id] : rows[at].points.map(p => p.id); if (ids.some(id => answers.get(id).label === null)) { index = at; render(); return; } } $("message").textContent = "This task is complete."; };
+$("judgeTab").onclick = () => { mode = "judge"; index = 0; render(); }; $("goldTab").onclick = () => { mode = "gold"; index = 0; render(); };
+$("reviewer").oninput = update; $("attest").onchange = update;
+$("saveDraft").onclick = () => download(false); $("export").onclick = () => download(true);
+$("loadDraft").onclick = () => $("file").click();
+$("file").onchange = async () => { try { const file = $("file").files[0]; if (!file) return; restore(JSON.parse(await file.text())); render(); $("message").textContent = "Saved labels restored."; } catch (error) { $("message").textContent = error.message; } finally { $("file").value = ""; } };
+try { const saved = localStorage.getItem(storageKey); if (saved) restore(JSON.parse(saved)); } catch (_) { $("message").textContent = "Stored draft could not be restored. Load a downloaded draft instead."; }
+render();
+</script>
+</body></html>

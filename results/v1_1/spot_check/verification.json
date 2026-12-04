@@ -1,0 +1,98 @@
+{
+  "browser_checks": {
+    "completed_export_requires_all_labels_and_attestation": true,
+    "console_errors": 0,
+    "draft_download": true,
+    "draft_resume": true,
+    "engine": "Chromium",
+    "external_network_requests": 0,
+    "json_import": true,
+    "navigation": true,
+    "wrong_worksheet_rejected": true
+  },
+  "checks": {
+    "format": {
+      "exit_code": 0,
+      "summary": [
+        "155 files already formatted"
+      ]
+    },
+    "pytest": {
+      "exit_code": 0,
+      "summary": [
+        "307 passed in 15.04s"
+      ]
+    },
+    "reproduction": {
+      "exit_code": 0,
+      "result": {
+        "author_spot_check": {
+          "review_id": "ce9798d530d10381a313f3f23b6c24812afd81f285c2486b4c284166b4cf7fe5",
+          "status": "prepared_unreviewed"
+        },
+        "dataset_hashes": {
+          "dev": "892ab2b53bf14e5dfa1681f518218e54d07b4f364885056f06e0cb537fd91ab5",
+          "test": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+        },
+        "episodes": 400,
+        "human_verified": false,
+        "new_model_calls": 0,
+        "prediction_attempts": 567,
+        "question_metrics_recomputed": 400,
+        "status": "verified",
+        "tables": 9,
+        "v1_1_retrieval": {
+          "end_to_end_status": "complete",
+          "report": "results/v1_1/retrieval_investigation.md",
+          "status": "reproduced"
+        },
+        "v1_1_test": {
+          "new_model_calls": 0,
+          "report": "results/v1_1/test_evaluation/report.md",
+          "status": "reproduced"
+        }
+      },
+      "summary": [
+        "}"
+      ]
+    },
+    "ruff": {
+      "exit_code": 0,
+      "summary": [
+        "All checks passed!"
+      ]
+    }
+  },
+  "human_review_completed": false,
+  "new_api_usd": 0,
+  "new_model_calls": 0,
+  "sampling": {
+    "cohort": "v1.1",
+    "gold_and_judge_questions_disjoint": true,
+    "gold_questions": 25,
+    "gold_type_counts": {
+      "citation_tracing": 6,
+      "multi_document_comparison": 6,
+      "single_document_fact": 7,
+      "unanswerable": 6
+    },
+    "judge_pairs": 40,
+    "judge_questions": 20,
+    "judge_system_type_counts": {
+      "S2:citation_tracing": 5,
+      "S2:multi_document_comparison": 5,
+      "S2:single_document_fact": 5,
+      "S2:unanswerable": 5,
+      "S4:citation_tracing": 5,
+      "S4:multi_document_comparison": 5,
+      "S4:single_document_fact": 5,
+      "S4:unanswerable": 5
+    },
+    "missing_judge_scores_excluded": 1,
+    "seed": 42,
+    "selection": "Types and score availability only; no quality-based filtering"
+  },
+  "sources_preserved": true,
+  "status": "tooling_complete_review_optional",
+  "test_sha256": "af68fdbd76beaa3df39bd692ea3deff8060bbe20d2524e684a19f1ef2879923c"
+}
