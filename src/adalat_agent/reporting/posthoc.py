@@ -5,6 +5,7 @@ import json
 import shutil
 from io import StringIO
 
+from adalat_agent.artifacts import historical_name
 from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 from adalat_agent.eval.failures import CAUSES, automatic_label, public_steps
 from adalat_agent.eval.ledger import ledger_state, read_jsonl
@@ -170,7 +171,7 @@ def derive(root):
         }
         for cause in CAUSES
     }
-    old_failure_path = root / "results/phase7/analysis.json"
+    old_failure_path = root / "results/analysis/analysis.json"
     old_failures = json.loads(old_failure_path.read_text())["failure_counts"]["test"]["S4"][
         "categories"
     ]
@@ -237,7 +238,7 @@ def derive(root):
             "uncertain_usd": uncertain + sum(active.values()),
             "ceiling_usd": 5,
         },
-        "sources_sha256": {str(p.relative_to(root)): sha256_file(p) for p in sources},
+        "sources_sha256": {historical_name(p.relative_to(root)): sha256_file(p) for p in sources},
         "operational_correction": correction,
         "missing_score_reporting": exception,
         "judge_recovery": recovery,

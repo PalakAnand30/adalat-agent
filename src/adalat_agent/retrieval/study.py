@@ -11,7 +11,7 @@ from adalat_agent.config import DenseConfig, load_configs
 from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 from adalat_agent.eval.ledger import read_jsonl
 from adalat_agent.eval.metrics import interval
-from adalat_agent.reporting.phase_a import protect_baseline
+from adalat_agent.reporting.documentation_audit import protect_baseline
 from adalat_agent.retrieval.core import RankedParagraph, snippet
 from adalat_agent.retrieval.embeddings import EmbeddingClient
 from adalat_agent.retrieval.investigation import DIRECTORY

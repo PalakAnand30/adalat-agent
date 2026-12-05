@@ -7,7 +7,6 @@ import subprocess
 from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 from adalat_agent.eval.failures import automatic_label
 from adalat_agent.eval.ledger import append_jsonl, read_jsonl
-from adalat_agent.eval.phase6 import validated_call
 from adalat_agent.eval.posthoc import (
     TestJudge,
     approved,
@@ -17,6 +16,7 @@ from adalat_agent.eval.posthoc import (
     validate_adjudication,
 )
 from adalat_agent.eval.posthoc_protocol import DIRECTORY
+from adalat_agent.eval.test_evaluation import validated_call
 from adalat_agent.models.budget import prompt_token_upper_bound
 from adalat_agent.schemas import Message
 

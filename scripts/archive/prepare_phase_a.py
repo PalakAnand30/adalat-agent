@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from adalat_agent.reporting.phase_a import prepare
+from adalat_agent.reporting.documentation_audit import prepare
 
 if __name__ == "__main__":
     result = prepare(Path.cwd())

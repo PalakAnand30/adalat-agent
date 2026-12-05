@@ -12,7 +12,6 @@ from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 from adalat_agent.eval.failures import Adjudication, automatic_label
 from adalat_agent.eval.judging import MAX_OUTPUT
 from adalat_agent.eval.ledger import append_jsonl, read_jsonl
-from adalat_agent.eval.phase6 import score_one, validated_call
 from adalat_agent.eval.posthoc_protocol import (
     DIRECTORY,
     REGISTRATION,
@@ -20,6 +19,7 @@ from adalat_agent.eval.posthoc_protocol import (
     PhaseCLedger,
     checked_registration,
 )
+from adalat_agent.eval.test_evaluation import score_one, validated_call
 from adalat_agent.retrieval.dev_evaluation import KeyPool, retryable_quota_failure
 from adalat_agent.schemas import Message, Prediction, TestItem
 from adalat_agent.tools.runtime import CorpusTools

@@ -74,11 +74,15 @@
     "dev_false_abstentions": {
       "S2": {
         "false_abstentions": 9,
-        "gold_never_retrieved": 9
+        "gold_never_retrieved": 9,
+        "gold_read": 0,
+        "gold_seen": 0
       },
       "S4": {
         "false_abstentions": 5,
-        "gold_never_retrieved": 4
+        "gold_never_retrieved": 4,
+        "gold_read": 2,
+        "gold_seen": 2
       }
     },
     "dev_hybrid_recall_at_8": {

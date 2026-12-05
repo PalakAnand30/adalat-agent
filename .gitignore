@@ -39,14 +39,14 @@ results/evaluation/**/episodes.jsonl
 results/evaluation/evaluation.lock
 results/evaluation/**/worker.lock
 *.log
-results/phase6/scores.jsonl
-results/phase6/judge_calls.jsonl
-results/phase6/calibration_reference.json
-results/phase6/completion_worker.lock
-results/phase6_history/**/scores.jsonl
-results/phase6_history/**/judge_calls.jsonl
-results/phase6_history/**/calibration_reference.json
-results/phase6_history/**/judge_calibration*.csv
+results/judging/scores.jsonl
+results/judging/judge_calls.jsonl
+results/judging/calibration_reference.json
+results/judging/completion_worker.lock
+results/judging_history/**/scores.jsonl
+results/judging_history/**/judge_calls.jsonl
+results/judging_history/**/calibration_reference.json
+results/judging_history/**/judge_calibration*.csv
 
 # Publication keeps the current reproducible research artifacts. Operational
 # journals, superseded experiments and source snapshots remain local.
@@ -68,14 +68,14 @@ results/phase6_history/**/judge_calibration*.csv
 !/results/tables/
 !/results/error_traces/
 !/results/retrieval_sanity/
-!/results/phase7/
+!/results/analysis/
 !/results/v1_1/
 /results/v1_1/cache/
-/results/phase7/*
-!/results/phase7/analysis.json
-!/results/phase7/failure_tags.jsonl
-!/results/phase7/findings.md
-!/results/phase7/issue_review.json
+/results/analysis/*
+!/results/analysis/analysis.json
+!/results/analysis/failure_tags.jsonl
+!/results/analysis/findings.md
+!/results/analysis/issue_review.json
 !/results/release/
 /results/release/*
 !/results/release/inputs/
@@ -84,3 +84,9 @@ results/phase6_history/**/judge_calibration*.csv
 !/results/release/publication_audit.json
 /scripts/finalize_phase6.py
 /scripts/finish_phase6_when_ready.py
+
+# Private historical paths remain excluded after purpose-based artifact renames.
+results/phase6/
+results/phase6_history/
+results/phase7/
+results/phase8/

@@ -4,12 +4,13 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from adalat_agent.artifacts import artifact_path
 from adalat_agent.data.io import sha256_file, write_json
 from adalat_agent.schemas import Prediction
 
 BEGIN = "<!-- BEGIN GENERATED AGENT SMOKE -->"
 END = "<!-- END GENERATED AGENT SMOKE -->"
-DIRECTORY = Path("results/phase3_smoke")
+DIRECTORY = Path("results/agent_smoke")
 
 
 def load_run(root: Path, mode: str):
@@ -17,8 +18,8 @@ def load_run(root: Path, mode: str):
     if not pointer.exists():
         return None, []
     saved = json.loads(pointer.read_text())
-    manifest = json.loads((root / saved["manifest_path"]).read_text())
-    predictions = root / saved["predictions_path"]
+    manifest = json.loads(artifact_path(root, saved["manifest_path"]).read_text())
+    predictions = artifact_path(root, saved["predictions_path"])
     if manifest["mode"] != mode or manifest["status"] not in ("complete", "partial"):
         raise ValueError("Unfinished or mismatched smoke manifest")
     if (
@@ -32,7 +33,7 @@ def load_run(root: Path, mode: str):
     ) != len(rows):
         raise ValueError("Smoke prediction count or identities differ")
     for path, digest in manifest["traces_sha256"].items():
-        if sha256_file(root / path) != digest:
+        if sha256_file(artifact_path(root, path)) != digest:
             raise ValueError("Smoke trace changed")
     if {r.trace_path for r in rows} != set(manifest["traces_sha256"]):
         raise ValueError("Smoke predictions and traces differ")

@@ -268,7 +268,7 @@ def synthetic_posthoc(tmp_path):
     write_jsonl(tmp_path / "results/release/inputs/question_metrics.jsonl", old)
     write_json(tmp_path / "results/metrics.json", {"systems": headline(old)})
     write_json(
-        tmp_path / "results/phase7/analysis.json",
+        tmp_path / "results/analysis/analysis.json",
         {
             "failure_counts": {
                 "test": {

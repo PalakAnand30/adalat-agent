@@ -37,7 +37,7 @@ def scientific_paths(root):
             "retrieval/embeddings.py",
             "retrieval/dev_evaluation.py",
             "eval/judging.py",
-            "eval/phase6.py",
+            "eval/test_evaluation.py",
             "eval/failures.py",
             "eval/posthoc.py",
             "eval/posthoc_protocol.py",
@@ -64,7 +64,7 @@ def register(root):
     selected = evidence["end_to_end"]["recommended_configuration"]
     if evidence["end_to_end"]["status"] != "complete" or selected != "hybrid_minilm_balanced":
         raise ValueError("This protocol implements only the completed dev recommendation")
-    baseline = json.loads((root / "results/v1_1/phase_a/baseline.json").read_text())
+    baseline = json.loads((root / "results/v1_1/documentation_audit/baseline.json").read_text())
     counts = json.loads((root / "results/metrics.json").read_text())["systems"]["S2"]["n_questions"]
     record = {
         "label": LABEL,

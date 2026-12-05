@@ -38,7 +38,7 @@ from .ledger import PersistentCostLedger, append_jsonl, ledger_state, read_jsonl
 from .protocol import frozen_datasets
 from .runner import checked_run, effective_records, evaluation_lock
 
-DIRECTORY = Path("results/phase6")
+DIRECTORY = Path("results/judging")
 MANIFEST = DIRECTORY / "manifest.json"
 LEDGER = Path("results/evaluation/live/cost_ledger.jsonl")
 
@@ -49,7 +49,7 @@ def key(split, system, task):
 
 def inputs(root, config):
     datasets, hashes, _ = frozen_datasets(root, config)
-    completion = json.loads((root / "results/evaluation/phase5_completion.json").read_text())
+    completion = json.loads((root / "results/evaluation/completion.json").read_text())
     all_rows, runs = {}, {}
     for split, entry in completion["runs"].items():
         manifest, history = checked_run(root, "live", entry["run_id"])
@@ -98,7 +98,7 @@ def protocol(root, config, hashes, runs):
         "seed": config.eval.seed,
         "previous_failed_calibrations": {
             str(p.relative_to(root)): sha256_file(p)
-            for p in sorted((root / "results/phase6_history").glob("*/calibration_agreement.json"))
+            for p in sorted((root / "results/judging_history").glob("*/calibration_agreement.json"))
             if not json.loads(p.read_text())["automation_gate_passed"]
         },
     }

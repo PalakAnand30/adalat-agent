@@ -7,7 +7,7 @@ import numpy as np
 from adalat_agent.data.io import write_json
 from adalat_agent.eval.failures import CAUSES
 from adalat_agent.eval.posthoc_protocol import DIRECTORY
-from adalat_agent.reporting.phase7_charts import COLORS, TYPES
+from adalat_agent.reporting.evaluation_charts import COLORS, TYPES
 
 NAMES = ("correctness_by_type", "correctness_vs_cost", "failure_comparison")
 

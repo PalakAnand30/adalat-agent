@@ -13,7 +13,7 @@ from adalat_agent.eval.ledger import PersistentCostLedger, append_jsonl, ledger_
 from adalat_agent.models.budget import BudgetExceeded
 from adalat_agent.models.cache import ResponseCache
 from adalat_agent.models.client import HTTPModelClient, ModelError, load_env_file
-from adalat_agent.reporting.phase_a import protect_baseline
+from adalat_agent.reporting.documentation_audit import protect_baseline
 from adalat_agent.retrieval.investigation import (
     DIRECTORY,
     MAX_JACCARD,

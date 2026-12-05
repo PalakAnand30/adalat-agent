@@ -6,11 +6,11 @@ from types import SimpleNamespace
 
 import pytest
 from test_evaluation import evaluation as evaluation
-from test_phase6 import FakeJudge, reference_from_synthetic_scores
-from test_phase6 import completed as completed
+from test_test_evaluation import FakeJudge, reference_from_synthetic_scores
+from test_test_evaluation import completed as completed
 
 from adalat_agent.data.io import sha256_file, write_json
-from adalat_agent.eval import phase6
+from adalat_agent.eval import test_evaluation
 from adalat_agent.eval.calibration import calibrate
 from adalat_agent.eval.failures import automatic_label, export_review, import_review, public_steps
 from adalat_agent.eval.metrics import compute, report
@@ -177,28 +177,28 @@ def test_paired_citation_cohort_excludes_unanswerable_zeros():
 @pytest.fixture
 def sealed(completed, monkeypatch):
     root, config = completed
-    monkeypatch.setattr(phase6, "JudgeClient", FakeJudge)
-    phase6.score(root, config, confirm=True)
-    manifest = phase6.prepare(root, config, review_method="ai")
+    monkeypatch.setattr(test_evaluation, "JudgeClient", FakeJudge)
+    test_evaluation.score(root, config, confirm=True)
+    manifest = test_evaluation.prepare(root, config, review_method="ai")
     reference_from_synthetic_scores(root, manifest)
     calibrate(root, config, review_method="ai")
-    phase6.score(root, config, scope="all", confirm=True)
+    test_evaluation.score(root, config, scope="all", confirm=True)
     metrics = compute(root, config)
     report(root, metrics)
     for name in manifest["protocol"]["source_sha256"]:
-        path = root / "results/phase6/source_archive" / name
+        path = root / "results/judging/source_archive" / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((root / name).read_bytes())
     names = [
         "results/metrics.json",
-        "results/phase6/scores.jsonl",
-        "results/phase6/manifest.json",
-        "results/phase6/question_metrics.jsonl",
-        "results/phase6/calibration_agreement.json",
+        "results/judging/scores.jsonl",
+        "results/judging/manifest.json",
+        "results/judging/question_metrics.jsonl",
+        "results/judging/calibration_agreement.json",
         "review/judge_calibration_done.csv",
     ]
     write_json(
-        root / "results/phase6/completion.json",
+        root / "results/judging/completion.json",
         {
             "status": "complete_under_owner_authorized_ai_review",
             "scored_answers": 40,
@@ -255,13 +255,13 @@ def test_full_report_reproduces_without_http_or_mutating_scores(sealed, monkeypa
     report_bytes = (root / "results/report.md").read_bytes()
     chart = root / "results/charts/accuracy_vs_cost.svg"
     chart_bytes = chart.read_bytes()
-    manifest_bytes = (root / "results/phase7/manifest.json").read_bytes()
+    manifest_bytes = (root / "results/analysis/manifest.json").read_bytes()
     second = analysis.build(root, config)
     assert first == second
     assert (root / "results/metrics.json").read_bytes() == before
     assert (root / "results/report.md").read_bytes() == report_bytes
     assert chart.read_bytes() == chart_bytes
-    assert (root / "results/phase7/manifest.json").read_bytes() == manifest_bytes
+    assert (root / "results/analysis/manifest.json").read_bytes() == manifest_bytes
     for data in second["failure_counts"]["test"].values():
         assert sum(d["count"] for d in data["categories"].values()) == data["n_failed"]
         assert data["n_questions"] == 4

@@ -18,9 +18,9 @@ from adalat_agent.eval.failures import (
     review_context,
 )
 from adalat_agent.eval.metrics import interval
-from adalat_agent.eval.phase6 import inputs, scores
+from adalat_agent.eval.test_evaluation import inputs, scores
 
-DIRECTORY = Path("results/phase7")
+DIRECTORY = Path("results/analysis")
 AGENTS = ("S3", "S4", "S5")
 PAIRS = (("S4", "S2"), ("S3", "S4"), ("S4", "S5"), ("S4", "S1"))
 MEASURES = ("answer_correctness", "citation_precision", "citation_recall", "faithfulness")
@@ -45,22 +45,22 @@ def provenance(root):
 
 def load_inputs(root, config):
     """Verify the preceding checkpoint, not equality with later analysis source."""
-    complete = json.loads((root / "results/phase6/completion.json").read_text())
+    complete = json.loads((root / "results/judging/completion.json").read_text())
     if complete["status"] != "complete_under_owner_authorized_ai_review":
         raise ValueError("Phase 6 is not complete")
     for name, digest in complete["artifacts"].items():
         if sha256_file(root / name) != digest:
             raise ValueError(f"Sealed Phase 6 artifact changed: {name}")
-    manifest = json.loads((root / "results/phase6/manifest.json").read_text())
+    manifest = json.loads((root / "results/judging/manifest.json").read_text())
     for name, digest in manifest["protocol"]["source_sha256"].items():
-        if sha256_file(root / "results/phase6/source_archive" / name) != digest:
+        if sha256_file(root / "results/judging/source_archive" / name) != digest:
             raise ValueError("Historical judge source archive changed")
     rows, paragraphs, hashes, _, _ = inputs(root, config)
     judged = scores(root, manifest)
     metrics = json.loads((root / "results/metrics.json").read_text())
     question_rows = [
         json.loads(line)
-        for line in (root / "results/phase6/question_metrics.jsonl").read_text().splitlines()
+        for line in (root / "results/judging/question_metrics.jsonl").read_text().splitlines()
     ]
     if len(question_rows) != len(rows) or {r["key"] for r in question_rows} != set(rows):
         raise ValueError("Question metrics do not cover the saved evaluation exactly")
@@ -182,8 +182,8 @@ def select_examples(labels, limit=3):
 
 
 def build(root, config):
-    from .phase7_charts import charts
-    from .phase7_report import error_examples, render
+    from .evaluation_charts import charts
+    from .evaluation_report import error_examples, render
 
     rows, judged, metrics, question_rows, labels, contexts, traces, trajectory = prepare(
         root, config
@@ -349,7 +349,7 @@ def build(root, config):
         "new_api_calls": 0,
         "human_verified": False,
         "dataset_hashes": metrics["dataset_hashes"],
-        "base_completion_sha256": sha256_file(root / "results/phase6/completion.json"),
+        "base_completion_sha256": sha256_file(root / "results/judging/completion.json"),
         "source_sha256": {str(p.relative_to(root)): sha256_file(p) for p in source_paths},
         "runtime": provenance(root),
         "outputs": {str(p.relative_to(root)): sha256_file(p) for p in output_paths},

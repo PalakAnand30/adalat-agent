@@ -6,7 +6,9 @@ from pathlib import Path
 
 
 def test_recovery_retries_only_one_provider_json_failure(tmp_path):
-    driver = runpy.run_path(Path(__file__).resolve().parents[1] / "scripts/resume_testset.py")
+    driver = runpy.run_path(
+        Path(__file__).resolve().parents[1] / "scripts/archive/resume_testset.py"
+    )
     private = tmp_path / "private"
     private.mkdir()
     row = {"status": "error", "stage": "draft", "ids": ["seed"], "trace_path": "trace.jsonl"}
@@ -27,7 +29,9 @@ def test_recovery_retries_only_one_provider_json_failure(tmp_path):
 
 
 def test_recovery_does_not_retry_quota_or_other_provider_errors(tmp_path):
-    driver = runpy.run_path(Path(__file__).resolve().parents[1] / "scripts/resume_testset.py")
+    driver = runpy.run_path(
+        Path(__file__).resolve().parents[1] / "scripts/archive/resume_testset.py"
+    )
     (tmp_path / "calls.jsonl").write_text(
         json.dumps(
             {"status": "error", "stage": "draft", "ids": ["seed"], "trace_path": "trace.jsonl"}
@@ -51,7 +55,9 @@ def test_recovery_does_not_retry_quota_or_other_provider_errors(tmp_path):
 
 
 def test_recovery_allows_one_explicit_temporary_capacity_response(tmp_path):
-    driver = runpy.run_path(Path(__file__).resolve().parents[1] / "scripts/resume_testset.py")
+    driver = runpy.run_path(
+        Path(__file__).resolve().parents[1] / "scripts/archive/resume_testset.py"
+    )
     row = {"status": "error", "stage": "draft", "ids": ["seed"], "trace_path": "trace.jsonl"}
     (tmp_path / "calls.jsonl").write_text(json.dumps(row) + "\n")
     (tmp_path / "trace.jsonl").write_text(

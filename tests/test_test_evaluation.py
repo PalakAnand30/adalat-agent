@@ -8,7 +8,7 @@ import pytest
 from test_evaluation import evaluation as evaluation
 
 from adalat_agent.data.io import sha256_file, write_json
-from adalat_agent.eval import phase6
+from adalat_agent.eval import test_evaluation
 from adalat_agent.eval.calibration import agreement, binary_list, calibrate
 from adalat_agent.eval.judging import (
     Claim,
@@ -27,7 +27,7 @@ from adalat_agent.schemas import Message, ModelResponse, TokenUsage
 @pytest.fixture
 def completed(evaluation, monkeypatch):
     root, config = evaluation
-    monkeypatch.setattr(phase6, "agent_provenance", lambda root: {"purpose": "synthetic"})
+    monkeypatch.setattr(test_evaluation, "agent_provenance", lambda root: {"purpose": "synthetic"})
     config.eval.calibration.sample_size = 20
     dev = run_evaluation(root, config, confirm=True)
     freeze_settings(root, config, dev["run_id"], "Synthetic test settings")
@@ -41,7 +41,7 @@ def completed(evaluation, monkeypatch):
             "prediction_sha256": run["predictions_sha256"],
         }
     write_json(
-        root / "results/evaluation/phase5_completion.json",
+        root / "results/evaluation/completion.json",
         {"runs": entries, "hard_cumulative_cap_usd": 4.73},
     )
     return root, config
@@ -75,7 +75,7 @@ class FakeJudge:
 
 
 def reference_from_synthetic_scores(root, manifest):
-    done = phase6.scores(root, manifest)
+    done = test_evaluation.scores(root, manifest)
     path = root / "review/judge_calibration.csv"
     with path.open(newline="") as handle:
         reader = csv.DictReader(handle)
@@ -97,7 +97,7 @@ def reference_from_synthetic_scores(root, manifest):
 
 def test_reference_selection_is_dev_only_and_balanced(completed):
     root, config = completed
-    manifest = phase6.prepare(root, config, review_method="ai")
+    manifest = test_evaluation.prepare(root, config, review_method="ai")
     assert len(manifest["calibration_keys"]) == 20
     assert all(k.startswith("dev:") for k in manifest["calibration_keys"])
     assert manifest["review_provenance"]["human_verified"] is False
@@ -106,73 +106,79 @@ def test_reference_selection_is_dev_only_and_balanced(completed):
 def test_explicit_ai_mode_required(completed):
     root, config = completed
     with pytest.raises(ValueError, match="explicit"):
-        phase6.prepare(root, config)
+        test_evaluation.prepare(root, config)
 
 
 def test_insufficient_reference_stratum_rejected(completed):
     root, config = completed
     config.eval.calibration.sample_size = 40
     with pytest.raises(ValueError, match="Not enough"):
-        phase6.prepare(root, config, review_method="ai")
+        test_evaluation.prepare(root, config, review_method="ai")
 
 
 def test_preflight_never_loads_a_client(completed, monkeypatch):
     root, config = completed
-    monkeypatch.setattr(phase6, "JudgeClient", lambda *a: pytest.fail("No inference allowed"))
-    assert phase6.score(root, config)["status"] == "not run"
+    monkeypatch.setattr(
+        test_evaluation, "JudgeClient", lambda *a: pytest.fail("No inference allowed")
+    )
+    assert test_evaluation.score(root, config)["status"] == "not run"
 
 
 def test_failed_calibration_items_cannot_be_reused(completed):
     root, config = completed
-    manifest = phase6.prepare(root, config, review_method="ai")
-    directory = root / "results/phase6_history/synthetic_failed"
+    manifest = test_evaluation.prepare(root, config, review_method="ai")
+    directory = root / "results/judging_history/synthetic_failed"
     directory.parent.mkdir(exist_ok=True)
-    (root / phase6.DIRECTORY).rename(directory)
+    (root / test_evaluation.DIRECTORY).rename(directory)
     write_json(directory / "calibration_agreement.json", {"automation_gate_passed": False})
     assert len(manifest["calibration_keys"]) == 20
     with pytest.raises(ValueError, match="Not enough fresh"):
-        phase6.prepare(root, config, review_method="ai")
+        test_evaluation.prepare(root, config, review_method="ai")
 
 
 def test_test_scoring_blocked_before_reference(completed, monkeypatch):
     root, config = completed
-    monkeypatch.setattr(phase6, "JudgeClient", lambda *a: pytest.fail("Gate must run first"))
+    monkeypatch.setattr(
+        test_evaluation, "JudgeClient", lambda *a: pytest.fail("Gate must run first")
+    )
     with pytest.raises(ValueError, match="calibration"):
-        phase6.score(root, config, scope="all", confirm=True)
+        test_evaluation.score(root, config, scope="all", confirm=True)
 
 
 def test_changed_data_blocked_before_calls(completed, monkeypatch):
     root, config = completed
-    phase6.prepare(root, config, review_method="ai")
+    test_evaluation.prepare(root, config, review_method="ai")
     path = root / config.eval.testset.test_path
     path.write_text(path.read_text() + "\n")
-    monkeypatch.setattr(phase6, "JudgeClient", lambda *a: pytest.fail("Data gate must run first"))
+    monkeypatch.setattr(
+        test_evaluation, "JudgeClient", lambda *a: pytest.fail("Data gate must run first")
+    )
     with pytest.raises(ValueError, match="hash mismatch"):
-        phase6.score(root, config, confirm=True)
+        test_evaluation.score(root, config, confirm=True)
 
 
 def test_blind_export_resume_and_metrics_provenance(completed, monkeypatch):
     root, config = completed
-    monkeypatch.setattr(phase6, "JudgeClient", FakeJudge)
-    phase6.score(root, config, confirm=True)
-    manifest = phase6.prepare(root, config, review_method="ai")
+    monkeypatch.setattr(test_evaluation, "JudgeClient", FakeJudge)
+    test_evaluation.score(root, config, confirm=True)
+    manifest = test_evaluation.prepare(root, config, review_method="ai")
     with (root / "review/judge_calibration.csv").open(newline="") as handle:
         exported = list(csv.DictReader(handle))
     assert all(not r["covered_points"] and not r["supported_claims"] for r in exported)
     assert all(r["sample_id"].startswith("dev:") for r in exported)
-    before = (root / phase6.DIRECTORY / "scores.jsonl").read_bytes()
-    phase6.score(root, config, confirm=True)
-    assert (root / phase6.DIRECTORY / "scores.jsonl").read_bytes() == before
+    before = (root / test_evaluation.DIRECTORY / "scores.jsonl").read_bytes()
+    test_evaluation.score(root, config, confirm=True)
+    assert (root / test_evaluation.DIRECTORY / "scores.jsonl").read_bytes() == before
     reference_from_synthetic_scores(root, manifest)
     result = calibrate(root, config, review_method="ai")
     assert result["automation_gate_passed"] is True
     assert result["human_verified"] is False
-    phase6.score(root, config, scope="all", confirm=True)
+    test_evaluation.score(root, config, scope="all", confirm=True)
     metrics = compute(root, config)
     assert metrics["human_verified"] is False
     assert metrics["judge_human_agreement"]["status"].startswith("not performed")
     assert all(r["n_questions"] == 4 for r in metrics["systems"].values())
-    assert len(phase6.scores(root, manifest)) == 40
+    assert len(test_evaluation.scores(root, manifest)) == 40
 
 
 def test_point_labels_cannot_be_missing_or_floats():
@@ -289,7 +295,7 @@ def test_validation_feedback_does_not_reveal_blind_judge_values():
     try:
         Claim.model_validate({"text": "SECRET", "factual": "SECRET"})
     except ValueError as error:
-        feedback = phase6.validation_feedback(error)
+        feedback = test_evaluation.validation_feedback(error)
     assert "SECRET" not in feedback
     assert "factual" in feedback
 
@@ -324,10 +330,10 @@ def test_support_format_repairs_are_counted_and_bounded(failures):
 
     if failures is None:
         with pytest.raises(ValueError, match="failed 4 times"):
-            phase6.validated_call(client, [], validate, {})
+            test_evaluation.validated_call(client, [], validate, {})
         assert len(seen) == 4
     else:
-        result, calls = phase6.validated_call(client, [], validate, {})
+        result, calls = test_evaluation.validated_call(client, [], validate, {})
         assert len(result.support) == 2
         assert len(calls) == len(seen) == 3
     assert "exactly 2 support decisions" in seen[1][0][-1].content

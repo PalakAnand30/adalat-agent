@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from adalat_agent.reporting.phase_a import (
+from adalat_agent.reporting.documentation_audit import (
     check,
     presentation_facts,
     protect_baseline,

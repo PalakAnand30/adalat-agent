@@ -12,7 +12,7 @@ import numpy as np
 
 from adalat_agent.data.io import sha256_file, write_json
 
-from .phase6 import DIRECTORY, MANIFEST, prepare, scores
+from .test_evaluation import DIRECTORY, MANIFEST, prepare, scores
 
 
 def agreement(reference, predicted):

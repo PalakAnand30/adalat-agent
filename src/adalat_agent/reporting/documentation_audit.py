@@ -12,10 +12,11 @@ from pathlib import Path
 
 import numpy as np
 
+from adalat_agent.artifacts import artifact_path, historical_name
 from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 from adalat_agent.eval.ledger import read_jsonl
 
-DIRECTORY = Path("results/v1_1/phase_a")
+DIRECTORY = Path("results/v1_1/documentation_audit")
 ABOUT_DESCRIPTION = (
     "Tool-using legal research agent vs single-shot RAG on Indian Supreme Court judgments, "
     "with a paired, cost-aware evaluation"
@@ -38,12 +39,12 @@ def protect_baseline(root):
     if path.exists():
         snapshot = json.loads(path.read_text())
         for name, digest in snapshot["sha256"].items():
-            if sha256_file(root / name) != digest:
+            if sha256_file(artifact_path(root, name)) != digest:
                 raise ValueError(f"Protected v1.0 artifact changed: {name}")
         metrics = json.loads((root / "results/metrics.json").read_text())
         optional = {
             "data/testset/test.jsonl": snapshot["sha256"]["results/release/inputs/test.jsonl"],
-            "results/phase6/scores.jsonl": snapshot["sha256"][
+            "results/judging/scores.jsonl": snapshot["sha256"][
                 "results/release/inputs/scores.jsonl"
             ],
         }
@@ -52,7 +53,10 @@ def protect_baseline(root):
                 "sha256"
             ][f"results/release/inputs/{split}_predictions.jsonl"]
         for name, digest in optional.items():
-            if (root / name).exists() and sha256_file(root / name) != digest:
+            if (
+                artifact_path(root, name).exists()
+                and sha256_file(artifact_path(root, name)) != digest
+            ):
                 raise ValueError(f"Protected local archive changed: {name}")
         return snapshot
     tagged = subprocess.run(
@@ -62,14 +66,14 @@ def protect_baseline(root):
         "results/release/inputs",
         "results/metrics.json",
         "results/tables",
-        "results/phase7/analysis.json",
-        "results/phase7/failure_tags.jsonl",
-        "results/phase7/issue_review.json",
+        "results/analysis/analysis.json",
+        "results/analysis/failure_tags.jsonl",
+        "results/analysis/issue_review.json",
         "results/retrieval_sanity",
         "configs",
     ]
     tree = subprocess.run(
-        ["git", "ls-tree", "-r", "-z", "v1.0", "--", *prefixes],
+        ["git", "ls-tree", "-r", "-z", "v1.0", "--", *map(historical_name, prefixes)],
         cwd=root,
         capture_output=True,
         check=True,
@@ -85,7 +89,7 @@ def protect_baseline(root):
             continue
         if name.startswith("results/retrieval_sanity/") and name.endswith(".md"):
             continue
-        content = (root / name).read_bytes()
+        content = artifact_path(root, name).read_bytes()
         git_digest = hashlib.sha1(
             b"blob " + str(len(content)).encode() + b"\0" + content
         ).hexdigest()
@@ -289,13 +293,13 @@ def latency_footnote(metrics):
         "separately logged external quota queues. It is not pure model compute time. "
         "Saved records cannot fully separate network, model compute and timeout durations "
         "or decompose individual test p95 values. "
-        "See the [latency review](results/v1_1/phase_a/latency_review.md)."
+        "See the [latency review](results/v1_1/documentation_audit/latency_review.md)."
     )
 
 
 def render_review(root, metrics, facts, latency):
     """Readable outputs use only saved aggregate facts and dev timing metadata."""
-    from .phase7_report import markdown
+    from .evaluation_report import markdown
 
     rows = []
     for system, value in latency["systems"].items():
@@ -318,7 +322,7 @@ def render_review(root, metrics, facts, latency):
         "question. A single logical API call is not necessarily a single HTTP request: "
         "the client can retry rejected requests and sleep between them.\n\n"
         + latency_footnote(metrics).replace(
-            "(results/v1_1/phase_a/latency_review.md)", "(latency.json)"
+            "(results/v1_1/documentation_audit/latency_review.md)", "(latency.json)"
         )
         + "\n\n## Recorded dev timing components\n\n"
         + markdown(

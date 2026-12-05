@@ -12,7 +12,7 @@ from adalat_agent.config import load_configs
 from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 from adalat_agent.eval.ledger import read_jsonl
 from adalat_agent.models.budget import prompt_token_upper_bound
-from adalat_agent.reporting.phase_a import protect_baseline
+from adalat_agent.reporting.documentation_audit import protect_baseline
 from adalat_agent.schemas import Message
 
 DIRECTORY = Path("results/v1_1/retrieval_dev")

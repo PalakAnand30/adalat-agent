@@ -12,7 +12,7 @@ from adalat_agent.config import load_configs
 from adalat_agent.eval.ledger import append_jsonl, read_jsonl
 
 spec = importlib.util.spec_from_file_location(
-    "credential_resume", Path(__file__).parents[1] / "scripts/resume_dev_credentials.py"
+    "credential_resume", Path(__file__).parents[1] / "scripts/archive/resume_dev_credentials.py"
 )
 wrapper = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wrapper)

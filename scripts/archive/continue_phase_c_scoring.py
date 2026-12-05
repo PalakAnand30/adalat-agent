@@ -14,7 +14,6 @@ from pathlib import Path
 
 from adalat_agent.data.io import sha256_file, write_json
 from adalat_agent.eval.ledger import append_jsonl, read_jsonl
-from adalat_agent.eval.phase6 import score_one
 from adalat_agent.eval.posthoc import (
     TestJudge,
     approved,
@@ -24,6 +23,7 @@ from adalat_agent.eval.posthoc import (
     scored_inputs,
 )
 from adalat_agent.eval.posthoc_protocol import DIRECTORY
+from adalat_agent.eval.test_evaluation import score_one
 from adalat_agent.models.budget import BudgetExceeded
 from adalat_agent.models.client import ModelError
 

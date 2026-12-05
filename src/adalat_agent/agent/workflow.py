@@ -100,7 +100,7 @@ def smoke_questions(root: Path, corpus: CorpusTools) -> list[dict]:
     ]
     for row in questions:
         row["purpose"] = "provisional_dev_smoke_not_verified_evaluation"
-    path = root / "results/phase3_smoke/questions.jsonl"
+    path = root / "results/agent_smoke/questions.jsonl"
     expected = "".join(json_text(row) + "\n" for row in questions)
     if path.exists() and path.read_text(encoding="utf-8") != expected:
         raise ValueError("Provisional smoke questions changed; keep a separate version")
@@ -218,7 +218,7 @@ def run_smoke(
     questions = smoke_questions(root, corpus)
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     mode = "fixture" if fixture else "live"
-    directory = root / "results/phase3_smoke" / mode / run_id
+    directory = root / "results/agent_smoke" / mode / run_id
     directory.mkdir(parents=True, exist_ok=False)
     predictions_path = directory / "predictions.jsonl"
     manifest = {
@@ -228,7 +228,7 @@ def run_smoke(
         "runtime": runtime,
         "purpose": "contract_test_no_model_inference" if fixture else "provisional_dev_smoke",
         "readiness": readiness,
-        "questions_sha256": sha256_file(root / "results/phase3_smoke/questions.jsonl"),
+        "questions_sha256": sha256_file(root / "results/agent_smoke/questions.jsonl"),
         "retrieval_index": pointer,
         "config": config.model_dump(),
         "estimate": estimate,
@@ -247,7 +247,7 @@ def run_smoke(
             client = clients[role]
             for question in questions:
                 if (
-                    sha256_file(root / "results/phase3_smoke/questions.jsonl")
+                    sha256_file(root / "results/agent_smoke/questions.jsonl")
                     != manifest["questions_sha256"]
                 ):
                     raise ValueError("Smoke questions changed during the run")
@@ -290,7 +290,7 @@ def run_smoke(
         "predictions_path": str(predictions_path.relative_to(root)),
         "mode": mode,
     }
-    write_json(root / "results/phase3_smoke" / f"latest_{mode}.json", latest)
+    write_json(root / "results/agent_smoke" / f"latest_{mode}.json", latest)
     close_resources(clients, corpus)
     return manifest
 

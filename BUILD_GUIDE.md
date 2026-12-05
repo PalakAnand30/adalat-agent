@@ -111,8 +111,8 @@ and failure analysis. Use each command's `--help` to inspect its inputs and budg
 
 ```sh
 uv run --locked adalat-agent evaluate --help
-uv run --locked adalat-agent phase6-score --help
-uv run --locked adalat-agent phase7-prepare --help
+uv run --locked adalat-agent score-answers --help
+uv run --locked adalat-agent prepare-analysis --help
 ```
 
 Full inference runs print admission bounds and require `--confirm`; spending is
@@ -156,11 +156,11 @@ inference or remote publication.
 
 ## Offline documentation review
 
-`uv run --locked python scripts/prepare_phase_a.py` prepares the separately saved
+`uv run --locked python scripts/archive/prepare_phase_a.py` prepares the separately saved
 presentation facts and dev-only timing metadata. It requires the local original
 dev archive and never sends model requests. The checked-in timing projection is
 enough for publication reproduction, so a clean clone does not need private traces.
-`results/v1_1/phase_a/baseline.json` ties protected scientific files to `v1.0`.
+`results/v1_1/documentation_audit/baseline.json` ties protected scientific files to `v1.0`.
 The archived `v1.0` checkout still reproduces its original documentation; the
 current checkout preserves its numerical results and renders the revised text.
 
@@ -184,11 +184,9 @@ All development work uses new paths; the original test set and publication
 remain protected. New inference requires a separate saved preflight and explicit
 approval; these offline commands never authorize another test evaluation.
 
-The authorized continuation uses `scripts/continue_phase_b.py --confirm --env-file
-.env`. It retains the original approved request, token and spending ceilings;
-it does not authorize a fresh experiment. During quota waits, local progress is
-in `results/v1_1/cache/phase_b_worker.json` and `phase_b_worker.log`. It finishes
-only Phase B, verifies results, commits locally, and stops before the next phase.
+Historical retrieval-run controllers are preserved in [scripts/archive/](scripts/archive/README.md).
+They require the original private run archive and matching scientific source snapshot.
+Execution details remain in [the operational log](docs/RUN_LOG.md).
 
 ## Pre-registered post-hoc test comparison
 
@@ -197,30 +195,11 @@ and committed with the corresponding decision-log section before test inference.
 The study retains balanced MiniLM retrieval, so this is a post-hoc replication;
 it cannot attribute score changes to a new retrieval configuration.
 
-```sh
-uv run --locked python scripts/phase_c.py preflight
-# Only after explicit approval of the printed estimate:
-uv run --locked python scripts/phase_c.py run --confirm --env-file .env
-```
-
-The single fixed S2/S4 evaluation has separate output, cache and counter paths.
-It resumes quota interruptions and never retries a normally completed answer.
-Local status is in `results/v1_1/cache/phase_c_worker.json`. The continuation
-generates the comparison, verifies it, commits locally and stops before Phase D.
-After completion, `scripts/phase_c.py check-report` reproduces all new metrics
-without credentials or model assets. The ordinary publication check verifies
-both original and post-hoc results and the generated README/report sections.
-
-If judging exhausts its formatting allowance, completed answers and scores are
-retained. `scripts/continue_phase_c_scoring.py --confirm --env-file .env` scores
-only untouched items after a recorded exhausted recovery; it cannot publish an
-incomplete comparison. A missing-score reporting exception requires a separately
-saved owner authorization, committed before residual API analysis. The approved
-exception preserves all generation metrics, reports judged-metric denominators,
-and leaves the affected answer unclassified in failure analysis. It never
-substitutes a score or authorizes another grading attempt. The ordinary
-`scripts/phase_c.py run` then verifies that authorization and finishes only the
-already approved comparison, checks and local commit.
+The completed test run and judging recovery are preserved in the
+[operational log](docs/RUN_LOG.md) and [versioned report](results/v1_1/test_evaluation/report.md).
+Historical controllers are retained in `scripts/archive/`; they are not entry
+points for a fresh evaluation. The ordinary `reproduce-publication --check`
+verifies the saved original and post-hoc results without credentials or inference.
 
 ## Optional author spot-check
 

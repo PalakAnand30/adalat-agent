@@ -12,7 +12,7 @@ from adalat_agent.eval.judging import (
     source_pieces,
 )
 from adalat_agent.eval.ledger import PersistentCostLedger, append_jsonl, read_jsonl
-from adalat_agent.eval.phase6 import score_one
+from adalat_agent.eval.test_evaluation import score_one
 from adalat_agent.retrieval.dev_evaluation import DEV_DIRECTORY, KeyPool, dev_items, predictions
 from adalat_agent.retrieval.provenance import content_hash
 from adalat_agent.retrieval.study import protect_index

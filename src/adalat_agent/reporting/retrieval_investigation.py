@@ -3,6 +3,7 @@
 import json
 import shutil
 
+from adalat_agent.artifacts import historical_name
 from adalat_agent.data.io import sha256_file, write_json
 from adalat_agent.eval.ledger import ledger_state, read_jsonl
 from adalat_agent.eval.metrics import aggregate, citation_overlap, interval
@@ -64,7 +65,7 @@ def development_metrics(root, selected):
             for event in trace["data"].get("transport_events", [])
             if event.get("event") == "external_quota_wait"
         )
-    cost_snapshot = root / "results/v1_1/phase_b_cost_ledger.jsonl"
+    cost_snapshot = root / "results/v1_1/retrieval_cost_ledger.jsonl"
     requests = {}
     for event in read_jsonl(
         cost_snapshot if cost_snapshot.exists() else root / "results/v1_1/cost_ledger.jsonl"
@@ -249,7 +250,7 @@ def derive(root):
     }
     a, b = [recall_by_name[name] for name in selected]
     paired_recall = interval([a[q] - b[q] for q in sorted(a)])
-    cost_snapshot = root / "results/v1_1/phase_b_cost_ledger.jsonl"
+    cost_snapshot = root / "results/v1_1/retrieval_cost_ledger.jsonl"
     known, uncertain, active = ledger_state(
         cost_snapshot if cost_snapshot.exists() else root / "results/v1_1/cost_ledger.jsonl"
     )
@@ -314,7 +315,9 @@ def derive(root):
         "additional_live_quote_restorations": live_repairs,
         "invalidated_initial_execution": invalid,
         "invalidated_setup_cost_usd": invalid_overhead,
-        "sources_sha256": {str(p.relative_to(root)): sha256_file(p) for p in source_paths},
+        "sources_sha256": {
+            historical_name(p.relative_to(root)): sha256_file(p) for p in source_paths
+        },
         "dense_audit": json.loads((directory / "dense_audit.json").read_text()),
         "bge_audit": json.loads((directory / "bge_dense_audit.json").read_text()),
         "original_dev_abstention": json.loads(
@@ -687,7 +690,7 @@ def generate(root, *, check=False):
     from .retrieval_chart import chart
 
     metrics = derive(root)
-    cost_snapshot = root / "results/v1_1/phase_b_cost_ledger.jsonl"
+    cost_snapshot = root / "results/v1_1/retrieval_cost_ledger.jsonl"
     if not check and metrics["end_to_end"]["status"] == "complete" and not cost_snapshot.exists():
         shutil.copyfile(root / "results/v1_1/cost_ledger.jsonl", cost_snapshot)
         metrics = derive(root)

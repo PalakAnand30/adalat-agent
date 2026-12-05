@@ -40,7 +40,7 @@ def code_hashes(root):
 
 def smoke_documents(root):
     touched = set()
-    for path in (root / "results/phase3_smoke/live").glob("*/predictions.jsonl"):
+    for path in (root / "results/agent_smoke/live").glob("*/predictions.jsonl"):
         for row in read_jsonl(path):
             for field in ("retrieved_para_ids", "read_para_ids", "exposed_para_ids"):
                 touched.update(p.split("#p")[0] for p in row.get(field, []))

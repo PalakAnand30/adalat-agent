@@ -11,7 +11,7 @@ from pathlib import Path
 
 from adalat_agent.data.io import sha256_file, write_json
 from adalat_agent.eval.ledger import ledger_state
-from adalat_agent.reporting.phase_a import protect_baseline
+from adalat_agent.reporting.documentation_audit import protect_baseline
 from adalat_agent.reporting.retrieval_investigation import generate
 from adalat_agent.retrieval.dev_evaluation import DEV_DIRECTORY, run_dev
 from adalat_agent.retrieval.dev_judging import prepare_judge, score_dev
@@ -177,7 +177,7 @@ def main():
                     raise ValueError("Original approval call/token limit exceeded")
                 allowance_checks[role] = allowance
             write_json(
-                root / "results/v1_1/phase_b_verification.json",
+                root / "results/v1_1/retrieval_verification.json",
                 {
                     "checks": checks,
                     "test_sha256": baseline["sha256"]["results/release/inputs/test.jsonl"],
@@ -206,7 +206,7 @@ def main():
                 "DECISIONS.md",
                 "configs/v1_1",
                 "scripts/retrieval_study.py",
-                "scripts/continue_phase_b.py",
+                "scripts/archive/continue_phase_b.py",
                 "src/adalat_agent/retrieval/investigation.py",
                 "src/adalat_agent/retrieval/query_generation.py",
                 "src/adalat_agent/retrieval/study.py",

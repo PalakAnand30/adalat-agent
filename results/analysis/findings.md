@@ -1,6 +1,6 @@
 ## Findings
 
-Retrieval is the main observed bottleneck: BM25/hybrid Recall@8 falls from 100.0/80.0% on lexical lookup to 26.7/43.3% on answerable dev; gold was never retrieved in 9/9 S2 and 4/5 S4 dev false abstentions ([audit](../v1_1/retrieval_investigation.md)).
+Retrieval is the main observed bottleneck on real dev questions. RAG saw gold in 0 of 9 false abstentions; the agent saw gold in 2 of 5 ([audit](../v1_1/retrieval_investigation.md)).
 
 On the frozen test set, S4 correctness is 51.7 [39.2, 64.2]% and S2 is 45.8 [32.5, 58.3]%. The paired S4–S2 difference is +5.8 [-1.7, +14.2] percentage points. Its interval includes zero, so this set does not establish a clear overall advantage.
 

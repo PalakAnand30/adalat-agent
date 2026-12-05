@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from adalat_agent.agent.workflow import run_smoke, smoke_contracts_passed, smoke_estimate
+from adalat_agent.artifacts import artifact_path
 from adalat_agent.config import load_configs
 from adalat_agent.reporting.agent import load_run, report_agent
 
@@ -33,14 +34,14 @@ def test_report_replays_without_api_or_corpus(saved_smoke, monkeypatch):
 
 @pytest.mark.parametrize("artifact", ["predictions", "trace", "questions"])
 def test_tampered_artifacts_block_report(saved_smoke, artifact):
-    pointer = json.loads((saved_smoke / "results/phase3_smoke/latest_fixture.json").read_text())
-    manifest = json.loads((saved_smoke / pointer["manifest_path"]).read_text())
+    pointer = json.loads((saved_smoke / "results/agent_smoke/latest_fixture.json").read_text())
+    manifest = json.loads(artifact_path(saved_smoke, pointer["manifest_path"]).read_text())
     path = (
-        saved_smoke / pointer["predictions_path"]
+        artifact_path(saved_smoke, pointer["predictions_path"])
         if artifact == "predictions"
-        else saved_smoke / next(iter(manifest["traces_sha256"]))
+        else artifact_path(saved_smoke, next(iter(manifest["traces_sha256"])))
         if artifact == "trace"
-        else saved_smoke / "results/phase3_smoke/questions.jsonl"
+        else saved_smoke / "results/agent_smoke/questions.jsonl"
     )
     path.write_text(path.read_text() + "\n")
     with pytest.raises(ValueError, match="changed"):

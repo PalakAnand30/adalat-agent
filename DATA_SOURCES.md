@@ -94,8 +94,9 @@ dataset maintainer or Court is implied.
 The release contains no PDFs, model weights, embeddings, provider response
 caches, credentials or private model reasoning. Normalized judge decisions,
 final answers and public tool actions are included for audit and arithmetic
-reproduction. This data notice does not grant a new licence over third-party
-model assets or silently assign a software licence to the repository.
+reproduction. Repository code is licensed under [Apache-2.0](LICENSE); judgment
+data retains its CC BY 4.0 attribution. This notice does not relicense third-party
+model assets.
 
 ## Additional retrieval development assets
 

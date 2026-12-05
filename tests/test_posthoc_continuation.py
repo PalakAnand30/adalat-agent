@@ -11,7 +11,7 @@ from adalat_agent.eval.posthoc_protocol import DIRECTORY
 
 spec = importlib.util.spec_from_file_location(
     "posthoc_continuation",
-    Path(__file__).resolve().parents[1] / "scripts/continue_phase_c_scoring.py",
+    Path(__file__).resolve().parents[1] / "scripts/archive/continue_phase_c_scoring.py",
 )
 continuation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(continuation)

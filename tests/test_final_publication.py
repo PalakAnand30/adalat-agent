@@ -78,14 +78,19 @@ def test_diagnosis_uses_selected_dev_cohort_and_new_metric_values(tmp_path):
     study = json.loads(path.read_text())
     selected = study["end_to_end"]["recommended_configuration"]
     study["end_to_end"]["false_abstention_visibility"] = [
-        {"configuration": configuration, "system": system, "gold_retrieved": seen}
-        for configuration, system, seen in (
-            (selected, "S2", False),
-            (selected, "S2", True),
-            (selected, "S4", False),
-            (selected, "S4", False),
-            (selected, "S4", True),
-            ("other_configuration", "S2", False),
+        {
+            "configuration": configuration,
+            "system": system,
+            "gold_retrieved": retrieved,
+            "gold_read": read,
+        }
+        for configuration, system, retrieved, read in (
+            (selected, "S2", False, False),
+            (selected, "S2", True, False),
+            (selected, "S4", False, False),
+            (selected, "S4", False, True),
+            (selected, "S4", True, True),
+            ("other_configuration", "S2", False, False),
         )
     ]
     study["cohorts"]["lexical_lookup"]["bm25"]["metrics"]["recall_at_8"]["estimate"] = 0.9
@@ -93,8 +98,13 @@ def test_diagnosis_uses_selected_dev_cohort_and_new_metric_values(tmp_path):
     facts = derive(tmp_path)
     text = audit_findings(facts)
     assert "90.0/80.0%" in text
-    assert "1/2 S2" in text and "2/3 S4" in text
+    assert facts["retrieval"]["dev_false_abstentions"]["S4"]["gold_seen"] == 2
+    assert "1 of 2" in text and "2 of 3" in text and "read gold in 2" in text
+    assert "after reading evidence" in text
     assert "main observed bottleneck" in retrieval_headline(facts, link="#audit")
+    headline = retrieval_headline(facts, link="#audit")
+    assert "S2" not in headline and "S4" not in headline and "/" not in headline
+    assert len(headline.split(". ")) == 2
 
 
 def test_summary_wording_and_single_score_footnote():

@@ -351,7 +351,7 @@ def render(root, metrics, analysis, retrieval):
         f"cases and flagged "
         f"{analysis['benchmark_or_judge_issue_flags']} possible benchmark/judge inconsistencies. "
         "They remain visible in failure_tags.jsonl and the adjudication file. "
-        "[Issue contexts and evidence](phase7/issue_review.json) are also exported. "
+        "[Issue contexts and evidence](analysis/issue_review.json) are also exported. "
         "Original gold, "
         "scores and "
         "settings remain unchanged. Examples include conflicting bail-order dates and a supported "
@@ -392,8 +392,8 @@ def render(root, metrics, analysis, retrieval):
         "made here.\n"
     )
     latency_note = ""
-    if (root / "results/v1_1/phase_a/facts.json").exists():
-        from .phase_a import check, latency_footnote, render_review, takeaway
+    if (root / "results/v1_1/documentation_audit/facts.json").exists():
+        from .documentation_audit import check, latency_footnote, render_review, takeaway
 
         facts, timing = check(root)
         render_review(root, metrics, facts, timing)
@@ -409,7 +409,9 @@ def render(root, metrics, analysis, retrieval):
         findings = findings.replace("## Findings\n\n", "## Findings\n\n" + headline + "\n\n", 1)
         latency_note = (
             "\n\n"
-            + latency_footnote(metrics).replace("(results/v1_1/phase_a/", "(v1_1/phase_a/")
+            + latency_footnote(metrics).replace(
+                "(results/v1_1/documentation_audit/", "(v1_1/documentation_audit/"
+            )
             + "\n"
         )
     report = (
@@ -483,8 +485,8 @@ def render(root, metrics, analysis, retrieval):
 
         report += "\n" + summary(root, brief=False)
     (root / "results/report.md").write_text(report, encoding="utf-8")
-    (root / "results/phase7/findings.md").write_text(
-        findings.replace("(phase7/issue_review.json)", "(issue_review.json)").replace(
+    (root / "results/analysis/findings.md").write_text(
+        findings.replace("(analysis/issue_review.json)", "(issue_review.json)").replace(
             "(#v11-retrieval-audit-and-replication)", "(../v1_1/retrieval_investigation.md)"
         )
         + limitations,

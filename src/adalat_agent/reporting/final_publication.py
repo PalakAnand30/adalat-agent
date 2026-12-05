@@ -37,6 +37,8 @@ def derive(root):
         abstentions[system] = {
             "false_abstentions": len(rows),
             "gold_never_retrieved": sum(not r["gold_retrieved"] for r in rows),
+            "gold_seen": sum(r["gold_retrieved"] or r["gold_read"] for r in rows),
+            "gold_read": sum(r["gold_read"] for r in rows),
         }
     return {
         "schema_version": "final-publication-v1.1",
@@ -114,14 +116,11 @@ def retrieval_headline(facts, *, link):
     r = facts["retrieval"]
     counts = r["dev_false_abstentions"]
     return (
-        "Retrieval is the main observed bottleneck: BM25/hybrid Recall@8 falls from "
-        f"{r['lexical_bm25_recall_at_8']['estimate'] * 100:.1f}/"
-        f"{r['lexical_hybrid_recall_at_8']['estimate'] * 100:.1f}% on lexical lookup to "
-        f"{r['dev_bm25_recall_at_8']['estimate'] * 100:.1f}/"
-        f"{r['dev_hybrid_recall_at_8']['estimate'] * 100:.1f}% on answerable dev; gold was never "
-        f"retrieved in {counts['S2']['gold_never_retrieved']}/{counts['S2']['false_abstentions']} "
-        f"S2 and {counts['S4']['gold_never_retrieved']}/{counts['S4']['false_abstentions']} "
-        f"S4 dev false abstentions ([audit]({link}))."
+        "Retrieval is the main observed bottleneck on real dev questions. "
+        f"RAG saw gold in {counts['S2']['gold_seen']} of "
+        f"{counts['S2']['false_abstentions']} false abstentions; the agent saw gold in "
+        f"{counts['S4']['gold_seen']} of {counts['S4']['false_abstentions']} "
+        f"([audit]({link}))."
     )
 
 
@@ -140,11 +139,13 @@ def audit_findings(facts):
         f"{r['dev_bm25_recall_at_8']['estimate'] * 100:.1f}/"
         f"{r['dev_hybrid_recall_at_8']['estimate'] * 100:.1f}% on answerable dev "
         f"(n={r['dev_bm25_recall_at_8']['n']}).\n"
-        "- **False abstentions:** selected-hybrid dev gold was never retrieved in "
-        f"{s2['gold_never_retrieved']}/{s2['false_abstentions']} S2 and "
-        f"{s4['gold_never_retrieved']}/{s4['false_abstentions']} S4 false abstentions.\n"
-        "- **Replication:** paired S4 v1.1−v1.0 "
-        f"{difference(c['paired_agent_change'])}; v1.1 S4−S2 gap "
+        "- **False abstentions:** on selected-hybrid dev, RAG saw gold in "
+        f"{s2['gold_seen']} of {s2['false_abstentions']}; the agent saw gold "
+        f"(retrieved or read) in {s4['gold_seen']} of {s4['false_abstentions']} "
+        f"and read gold in {s4['gold_read']}. RAG abstains when retrieval fails; "
+        "the agent sometimes abstains after reading evidence.\n"
+        "- **Replication:** paired agent v1.1−v1.0 "
+        f"{difference(c['paired_agent_change'])}; v1.1 agent−RAG gap "
         f"{difference(c['paired_agent_minus_rag'])}. "
         + ("Both intervals include zero.\n" if both_zero else "Exploratory post-hoc intervals.\n")
     )
@@ -178,16 +179,18 @@ def render_cv(root):
             "comparison.retrieval_changed",
         ),
         (
-            "Diagnosed selected-hybrid dev false abstentions: gold evidence was never "
-            f"retrieved in {retrieval['dev_false_abstentions']['S2']['gold_never_retrieved']}/"
-            f"{retrieval['dev_false_abstentions']['S2']['false_abstentions']} RAG and "
-            f"{retrieval['dev_false_abstentions']['S4']['gold_never_retrieved']}/"
-            f"{retrieval['dev_false_abstentions']['S4']['false_abstentions']} agent cases; "
-            "identified retrieval as the main observed bottleneck using gold-overlap diagnostics.",
-            "retrieval.dev_false_abstentions.S2.gold_never_retrieved; "
+            "Diagnosed dev false abstentions: RAG saw gold in "
+            f"{retrieval['dev_false_abstentions']['S2']['gold_seen']} of "
+            f"{retrieval['dev_false_abstentions']['S2']['false_abstentions']}; the agent saw gold "
+            f"(retrieved or read) in {retrieval['dev_false_abstentions']['S4']['gold_seen']} of "
+            f"{retrieval['dev_false_abstentions']['S4']['false_abstentions']} "
+            f"and read gold in {retrieval['dev_false_abstentions']['S4']['gold_read']}; "
+            "distinguished retrieval failure from abstention after evidence access.",
+            "retrieval.dev_false_abstentions.S2.gold_seen; "
             "retrieval.dev_false_abstentions.S2.false_abstentions; "
-            "retrieval.dev_false_abstentions.S4.gold_never_retrieved; "
-            "retrieval.dev_false_abstentions.S4.false_abstentions",
+            "retrieval.dev_false_abstentions.S4.gold_seen; "
+            "retrieval.dev_false_abstentions.S4.false_abstentions; "
+            "retrieval.dev_false_abstentions.S4.gold_read",
         ),
         (
             "Replicated the API agent with unchanged retrieval: paired v1.1−v1.0 "

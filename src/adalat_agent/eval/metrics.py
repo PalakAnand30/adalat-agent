@@ -9,8 +9,8 @@ import numpy as np
 from adalat_agent.data.io import sha256_file, write_json, write_jsonl
 
 from .ledger import ledger_state, read_jsonl
-from .phase6 import DIRECTORY, LEDGER, MANIFEST, inputs, prepare, scores
 from .runner import checked_run
+from .test_evaluation import DIRECTORY, LEDGER, MANIFEST, inputs, prepare, scores
 
 
 def interval(values, *, statistic="mean", seed=42, resamples=1000):

@@ -29,7 +29,7 @@ from adalat_agent.retrieval.sanity import summarize_predictions
 from adalat_agent.schemas import TestItem
 
 from .analysis import AGENTS, MEASURES, PAIRS, diagnostics, paired, select_examples
-from .phase7_report import markdown, percent, pp
+from .evaluation_report import markdown, percent, pp
 from .spot_check import provenance_note
 
 BUNDLE = Path("results/release/inputs")
@@ -54,19 +54,19 @@ def checked_bundle(root):
 def export_bundle(root):
     """Explicit allowlist: no credentials, response caches, model weights or PDFs."""
     metrics = json.loads((root / "results/metrics.json").read_text())
-    complete = json.loads((root / "results/phase6/completion.json").read_text())
+    complete = json.loads((root / "results/judging/completion.json").read_text())
     for name, digest in complete["artifacts"].items():
         if sha256_file(root / name) != digest:
             raise ValueError(f"Sealed input changed: {name}")
     directory = root / BUNDLE
     directory.mkdir(parents=True, exist_ok=True)
     sources = {
-        "scores.jsonl": "results/phase6/scores.jsonl",
-        "question_metrics.jsonl": "results/phase6/question_metrics.jsonl",
-        "reference.json": "results/phase6/calibration_reference.json",
+        "scores.jsonl": "results/judging/scores.jsonl",
+        "question_metrics.jsonl": "results/judging/question_metrics.jsonl",
+        "reference.json": "results/judging/calibration_reference.json",
         "ledger.jsonl": "results/evaluation/live/cost_ledger.jsonl",
         "failure_review.csv": "review/failure_review_done.csv",
-        "failure_tags.jsonl": "results/phase7/failure_tags.jsonl",
+        "failure_tags.jsonl": "results/analysis/failure_tags.jsonl",
     }
     records = {}
     for split, run in metrics["sources"]["generation_runs"].items():
@@ -292,8 +292,8 @@ def reproduce(root, *, check=False):
 
 
 def _reproduce(root, *, check):
-    from .phase7_charts import charts
-    from .phase7_report import error_examples, render
+    from .evaluation_charts import charts
+    from .evaluation_report import error_examples, render
 
     spot_check = None
     if (root / "results/v1_1/spot_check/manifest.json").exists():
@@ -307,8 +307,8 @@ def _reproduce(root, *, check):
         reviewed = score(root, check=True)
         spot_check = {"status": "human_labels_verified", "review_items": reviewed["review_items"]}
 
-    if (root / "results/v1_1/phase_a/facts.json").exists():
-        from .phase_a import check as check_presentation
+    if (root / "results/v1_1/documentation_audit/facts.json").exists():
+        from .documentation_audit import check as check_presentation
 
         check_presentation(root)
     retrieval_study = None
@@ -369,7 +369,7 @@ def _reproduce(root, *, check):
         or uncertain + sum(active.values()) != metrics["cumulative_cost"]["uncertain_usd"]
     ):
         raise ValueError("Cumulative API costs did not reproduce")
-    analysis = json.loads((root / "results/phase7/analysis.json").read_text())
+    analysis = json.loads((root / "results/analysis/analysis.json").read_text())
     labels, contexts, trajectory = {}, {}, {}
     for key, (item, p) in sorted(rows.items()):
         if p.system_id not in AGENTS:
@@ -452,9 +452,9 @@ def _reproduce(root, *, check):
         raise ValueError("Retrieval recall did not reproduce")
     outputs = [root / "README.md", root / "cv_bullets.md", root / "results/report.md"]
     outputs += sorted((root / "results/tables").glob("*"))
-    outputs += [root / "results/error_examples.md", root / "results/phase7/findings.md"]
+    outputs += [root / "results/error_examples.md", root / "results/analysis/findings.md"]
     outputs += sorted((root / "results/error_traces").rglob("*.json"))
-    outputs += sorted((root / "results/v1_1/phase_a").glob("*.md"))
+    outputs += sorted((root / "results/v1_1/documentation_audit").glob("*.md"))
     before = {p: p.read_bytes() if p.exists() else None for p in outputs}
     # Supply recomputed values to the renderers; metadata stays historically sealed.
     regenerated = copy.deepcopy(metrics)
@@ -529,7 +529,7 @@ def render_publication(root, metrics, analysis):
         from .final_publication import render_cv
 
         render_cv(root)
-    from .phase_a import check, takeaway
+    from .documentation_audit import check, takeaway
 
     facts, _ = check(root)
     headline = takeaway(facts)
@@ -558,7 +558,13 @@ def render_publication(root, metrics, analysis):
         ],
         [
             [
-                system,
+                {
+                    "S1": "Closed-book",
+                    "S2": "RAG",
+                    "S3": "Local agent",
+                    "S4": "API agent",
+                    "S5": "Agent without citation-following",
+                }[system],
                 percent(row["answer_correctness"]),
                 percent(row["answer_correctness_answerable"]),
                 f"${row['cost_usd_per_task']['estimate']:.6f}",
@@ -589,18 +595,16 @@ Built by **Palak Anand with AI-assisted coding using OpenAI Codex** for implemen
 ### Main results (v1.0)
 
 {headline_table}
-The {unanswerable} unanswerable questions lift overall correctness; answerable-only scores
-show performance on the substantive research questions. Costs include recorded retry charges;
-local API dollars exclude hardware and electricity. Full confidence intervals, latency
-and citation/faithfulness metrics are in the
-[report](results/report.md).
+The {unanswerable} unanswerable questions lift overall correctness. Costs include retries;
+local costs exclude hardware and electricity. The [report](results/report.md) includes
+full intervals, latency and citation/faithfulness metrics.
 
-- **Over-abstention:** on answerable questions, S2 falsely abstained on
+- **Over-abstention:** on answerable questions, RAG falsely abstained on
   **{percent(s2["false_abstention_rate"])}%**, versus
-  **{percent(s4["false_abstention_rate"])}%** for S4.
-- **Uncertain agent advantage:** S4–S2 correctness differs by **{pp(delta)} percentage points**;
+  **{percent(s4["false_abstention_rate"])}%** for the agent.
+- **Uncertain agent advantage:** agent–RAG correctness differs by **{pp(delta)} percentage points**;
   the interval includes zero.
-- **Citation-following caveat:** S4 successfully used the citation tool for only
+- **Citation-following caveat:** the agent successfully used the citation tool for only
   **{about_tools} of {test_n}** test questions, limiting what its ablation can establish.
 
 ## Try it without API keys
@@ -614,10 +618,9 @@ uv sync --locked
 uv run --locked adalat-agent demo --replay
 ```
 
-Open the localhost URL printed by Gradio. Select a saved **dev** question and system,
-then click **Replay saved answer** to view its answer, citations and tool actions.
-Replay makes no new model calls. [Screenshots](docs/images/) show an answer and an abstention.
-For live research, follow the [developer guide](BUILD_GUIDE.md).
+Open Gradio's localhost URL, select a saved **dev** question and system, then click
+**Replay saved answer** for citations and tool actions. Replay makes no model calls.
+[Screenshots](docs/images/) · [Live research guide](BUILD_GUIDE.md).
 
 ## What is implemented
 
@@ -635,6 +638,7 @@ The corpus contains **{corpus["documents"]:,} English judgments**, **{corpus["pa
 paragraphs** and **{corpus["citation_links"]:,}** paragraph-to-case citation links, focused on
 bail/personal liberty and motor accident compensation. Source attribution and transformations
 are recorded in [DATA_SOURCES.md](DATA_SOURCES.md).
+Code: [Apache-2.0](LICENSE). Judgment data: [CC BY 4.0](DATA_SOURCES.md).
 
 The benchmark has **{dev_n} dev / {test_n} frozen test questions** covering facts, comparisons,
 citation tracing and unanswerable controls. Settings were chosen on dev. The five systems are
@@ -673,12 +677,11 @@ uv run --locked ruff check .
 uv run --locked pytest
 ```
 
-Saved prediction histories, judge decisions, frozen questions and evidence excerpts reproduce
-all numerical tables without credentials, model weights or new inference. Initial dependency
-installation needs package access; report reproduction disables HTTP. `--check` verifies text
-and tables without rerendering platform-dependent figures. Reproduction checks arithmetic,
-not independent label validity. [Frozen inputs](results/release/inputs/manifest.json) and
-[machine-readable metrics](results/metrics.json) retain the original evaluation.
+Saved predictions, scores, questions and evidence reproduce tables without credentials,
+model weights or inference. Dependency installation needs package access; reproduction
+disables HTTP. `--check` verifies text and tables without rerendering figures. This checks
+arithmetic, not label validity. [Frozen inputs](results/release/inputs/manifest.json) and
+[metrics](results/metrics.json) retain the original evaluation.
 
 ## Repository map
 

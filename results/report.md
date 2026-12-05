@@ -8,7 +8,7 @@ Headline results use 60 frozen test questions per system. Intervals use 1000 que
 
 ## Findings
 
-Retrieval is the main observed bottleneck: BM25/hybrid Recall@8 falls from 100.0/80.0% on lexical lookup to 26.7/43.3% on answerable dev; gold was never retrieved in 9/9 S2 and 4/5 S4 dev false abstentions ([audit](#v11-retrieval-audit-and-replication)).
+Retrieval is the main observed bottleneck on real dev questions. RAG saw gold in 0 of 9 false abstentions; the agent saw gold in 2 of 5 ([audit](#v11-retrieval-audit-and-replication)).
 
 On the frozen test set, S4 correctness is 51.7 [39.2, 64.2]% and S2 is 45.8 [32.5, 58.3]%. The paired S4–S2 difference is +5.8 [-1.7, +14.2] percentage points. Its interval includes zero, so this set does not establish a clear overall advantage.
 
@@ -33,7 +33,7 @@ Type comparisons are exploratory; intervals are unadjusted for multiple comparis
 
 S3: 51 of 60 test answers meet the failure definition. The largest primary category is budget_exhausted (24). S4: 37 of 60 test answers meet the failure definition. The largest primary category is retrieval_miss (21). S5: 38 of 60 test answers meet the failure definition. The largest primary category is retrieval_miss (28). These categories are trace-based diagnostic proxies, not verified causes.
 
-Residual semantic review covered 18 dev/test cases and flagged 8 possible benchmark/judge inconsistencies. They remain visible in failure_tags.jsonl and the adjudication file. [Issue contexts and evidence](phase7/issue_review.json) are also exported. Original gold, scores and settings remain unchanged. Examples include conflicting bail-order dates and a supported claim marked unsupported. Reported errors can therefore include benchmark or judge errors.
+Residual semantic review covered 18 dev/test cases and flagged 8 possible benchmark/judge inconsistencies. They remain visible in failure_tags.jsonl and the adjudication file. [Issue contexts and evidence](analysis/issue_review.json) are also exported. Original gold, scores and settings remain unchanged. Examples include conflicting bail-order dates and a supported claim marked unsupported. Reported errors can therefore include benchmark or judge errors.
 
 On the separate lexical paragraph-lookup diagnostic, BM25 recall@8 is 100.0%, hybrid is 80.0%, and dense is 23.3%. This diagnostic favors exact lexical overlap and does not establish legal research recall. It also provides no basis for claiming hybrid retrieval dominates BM25.
 
@@ -125,7 +125,7 @@ Faithfulness is conditional on answers containing factual claims. Denominators d
 Known charges include all recorded generation attempts. Uncertain liabilities are separate. Tokens describe latest terminal trajectories, including cache hits. Prices are configured list prices, not invoice reconciliation; judge costs are excluded from per-system generation costs.
 
 
-**Latency note.** S1: p50 0.64s, p95 61.12s; S2: p50 0.72s, p95 61.00s; S4: p50 55.21s, p95 294.21s. A logical model call can contain multiple HTTP attempts and rate-limit sleeps. Quota waits and retries dominate the long-tail latency observed in saved dev traces. Reported active p95 includes in-call retry waits and earlier failed attempts, while excluding idle gaps and separately logged external quota queues. It is not pure model compute time. Saved records cannot fully separate network, model compute and timeout durations or decompose individual test p95 values. See the [latency review](v1_1/phase_a/latency_review.md).
+**Latency note.** S1: p50 0.64s, p95 61.12s; S2: p50 0.72s, p95 61.00s; S4: p50 55.21s, p95 294.21s. A logical model call can contain multiple HTTP attempts and rate-limit sleeps. Quota waits and retries dominate the long-tail latency observed in saved dev traces. Reported active p95 includes in-call retry waits and earlier failed attempts, while excluding idle gaps and separately logged external quota queues. It is not pure model compute time. Saved records cannot fully separate network, model compute and timeout durations or decompose individual test p95 values. See the [latency review](v1_1/documentation_audit/latency_review.md).
 
 ## Failure taxonomy
 
@@ -196,8 +196,8 @@ Future dev-only experiments should audit ambiguous gold and judge attribution, i
 ## v1.1: retrieval audit and replication
 
 - **Retrieval:** BM25/hybrid Recall@8 is 100.0/80.0% on lexical lookup (n=30), versus 26.7/43.3% on answerable dev (n=15).
-- **False abstentions:** selected-hybrid dev gold was never retrieved in 9/9 S2 and 4/5 S4 false abstentions.
-- **Replication:** paired S4 v1.1−v1.0 -3.4 [-9.3, +0.8] pp (n=59); v1.1 S4−S2 gap +2.5 [-6.0, +10.2] pp (n=59). Both intervals include zero.
+- **False abstentions:** on selected-hybrid dev, RAG saw gold in 0 of 9; the agent saw gold (retrieved or read) in 2 of 5 and read gold in 2. RAG abstains when retrieval fails; the agent sometimes abstains after reading evidence.
+- **Replication:** paired agent v1.1−v1.0 -3.4 [-9.3, +0.8] pp (n=59); v1.1 agent−RAG gap +2.5 [-6.0, +10.2] pp (n=59). Both intervals include zero.
 
 **v1.1, configuration selected on dev after v1.0 results.** Original hybrid retained.
 
