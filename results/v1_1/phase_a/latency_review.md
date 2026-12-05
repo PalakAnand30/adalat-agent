@@ -2,7 +2,7 @@
 
 The published p95 is active time accumulated across all saved attempts for each question. A single logical API call is not necessarily a single HTTP request: the client can retry rejected requests and sleep between them.
 
-**Latency note.** S1: p50 0.64s, p95 61.12s; S2: p50 0.72s, p95 61.00s; S4: p50 55.21s, p95 294.21s. A logical model call can contain multiple HTTP attempts and rate-limit sleeps. Reported active latency also includes earlier failed attempts and excludes idle gaps. Dev timing records confirm explicit HTTP 429 waits; network time, provider/model compute and timeout duration cannot be fully separated. The dev evidence does not identify the causes of individual test p95 values. See the [latency review](latency.json).
+**Latency note.** S1: p50 0.64s, p95 61.12s; S2: p50 0.72s, p95 61.00s; S4: p50 55.21s, p95 294.21s. A logical model call can contain multiple HTTP attempts and rate-limit sleeps. Quota waits and retries dominate the long-tail latency observed in saved dev traces. Reported active p95 includes in-call retry waits and earlier failed attempts, while excluding idle gaps and separately logged external quota queues. It is not pure model compute time. Saved records cannot fully separate network, model compute and timeout durations or decompose individual test p95 values. See the [latency review](latency.json).
 
 ## Recorded dev timing components
 

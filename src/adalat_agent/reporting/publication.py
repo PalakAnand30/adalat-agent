@@ -532,6 +532,15 @@ def render_publication(root, metrics, analysis):
     from .phase_a import check, takeaway
 
     facts, _ = check(root)
+    headline = takeaway(facts)
+    if (root / "results/v1_1/publication/metrics.json").exists():
+        from .final_publication import METRICS as final_metrics
+        from .final_publication import retrieval_headline
+
+        headline = retrieval_headline(
+            json.loads((root / final_metrics).read_text()),
+            link="#v11-retrieval-audit-and-replication",
+        )
     corpus = json.loads((root / "results/corpus_stats.json").read_text())
     systems = metrics["systems"]
     system_count = len(systems)
@@ -544,7 +553,8 @@ def render_publication(root, metrics, analysis):
             "Overall correctness (%) [95% CI]",
             "Answerable-only (%) [95% CI]",
             "API USD/task",
-            "Active p50 / p95 (s)",
+            "Mean steps",
+            "Input tokens/task",
         ],
         [
             [
@@ -552,8 +562,8 @@ def render_publication(root, metrics, analysis):
                 percent(row["answer_correctness"]),
                 percent(row["answer_correctness_answerable"]),
                 f"${row['cost_usd_per_task']['estimate']:.6f}",
-                f"{row['latency_p50_seconds']['estimate']:.2f} / "
-                f"{row['latency_p95_seconds']['estimate']:.2f}",
+                f"{row['mean_steps']['estimate']:.2f}",
+                f"{row['tokens_in_per_task']['estimate']:,.0f}",
             ]
             for system, row in systems.items()
         ],
@@ -574,15 +584,15 @@ Built by **Palak Anand with AI-assisted coding using OpenAI Codex** for implemen
 
 ## Findings at a glance
 
-{takeaway(facts)}
+{headline}
 
 ### Main results (v1.0)
 
 {headline_table}
 The {unanswerable} unanswerable questions lift overall correctness; answerable-only scores
 show performance on the substantive research questions. Costs include recorded retry charges;
-local API dollars exclude hardware and electricity. Latency includes retries, not just model
-computation.[^latency] Full confidence intervals and citation/faithfulness metrics are in the
+local API dollars exclude hardware and electricity. Full confidence intervals, latency
+and citation/faithfulness metrics are in the
 [report](results/report.md).
 
 - **Over-abstention:** on answerable questions, S2 falsely abstained on
@@ -592,11 +602,6 @@ computation.[^latency] Full confidence intervals and citation/faithfulness metri
   the interval includes zero.
 - **Citation-following caveat:** S4 successfully used the citation tool for only
   **{about_tools} of {test_n}** test questions, limiting what its ablation can establish.
-
-[^latency]: Active time sums recorded attempts and includes in-call HTTP retries and
-    rate-limit sleeps, excluding idle gaps. Saved dev evidence confirms retry waits;
-    pure model time and exact test-tail causes cannot be separated.
-    See the [latency explanation](results/report.md#cost-tokens-and-latency).
 
 ## Try it without API keys
 

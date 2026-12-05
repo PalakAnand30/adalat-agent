@@ -2,7 +2,7 @@
 
 PROVENANCE_NOTE = (
     "Gold labels, calibration references and semantic failure review were produced "
-    "using AI under the owner's authorization. No independent human validation was "
+    "using AI. No independent human validation was "
     "performed. Results describe an automated evaluation."
 )
 

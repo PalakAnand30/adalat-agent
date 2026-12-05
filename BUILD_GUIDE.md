@@ -75,6 +75,23 @@ Individual research calls can incur API charges. `model-status` checks readiness
 without inference. The live UI serves on localhost and is a research prototype,
 not legal advice.
 
+### Two API credentials
+
+The evaluated API client used `GROQ_API_KEY` and `GROQ_API_KEY2` for the same
+provider, model and inference settings. Keep their values in the local `.env`.
+Provider responses identified separate organizations and quota counters. The
+client chose an available credential, advanced its order after an uncached
+response, and could try the other after a quota rejection; cache hits did not
+advance the order. When both were unavailable it waited for quota recovery.
+Provider limits and the shared experiment call/token/cost caps remained in force.
+
+Both clients shared prompt-size accounting and response caching. The earlier
+accounting error and invalidated dev attempt remain documented in `DECISIONS.md`
+and the saved investigation. Secret values and raw provider caches stay local;
+audit records retain environment-variable names, usage and timing. External quota
+queues are recorded separately from active latency, while in-call retries remain
+included. These details explain execution conditions rather than model speed.
+
 ## New evaluations
 
 For the v1.1 sprint, [ADALAT_V1_1_SPEC.md](ADALAT_V1_1_SPEC.md) Section 0 takes

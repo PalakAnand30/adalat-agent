@@ -283,11 +283,13 @@ def latency_footnote(metrics):
         )
     return (
         "**Latency note.** " + "; ".join(values) + ". A logical model call can contain "
-        "multiple HTTP attempts and rate-limit sleeps. Reported active latency also includes "
-        "earlier failed attempts and excludes idle gaps. Dev timing records confirm explicit "
-        "HTTP 429 waits; network time, provider/model compute and timeout duration cannot be "
-        "fully separated. The dev evidence does not identify the causes of individual test "
-        "p95 values. See the [latency review](results/v1_1/phase_a/latency_review.md)."
+        "multiple HTTP attempts and rate-limit sleeps. Quota waits and retries dominate "
+        "the long-tail latency observed in saved dev traces. Reported active p95 includes "
+        "in-call retry waits and earlier failed attempts, while excluding idle gaps and "
+        "separately logged external quota queues. It is not pure model compute time. "
+        "Saved records cannot fully separate network, model compute and timeout durations "
+        "or decompose individual test p95 values. "
+        "See the [latency review](results/v1_1/phase_a/latency_review.md)."
     )
 
 

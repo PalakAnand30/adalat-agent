@@ -13,22 +13,22 @@ debugging, tests and documentation. [Design decisions](DECISIONS.md) explain the
 
 ## Findings at a glance
 
-On this corpus, single-shot RAG achieved 88.7% of the API agent's overall correctness at about 1/7.3 of its API cost; the paired correctness interval does not establish an overall agent advantage.
+Retrieval is the main observed bottleneck: BM25/hybrid Recall@8 falls from 100.0/80.0% on lexical lookup to 26.7/43.3% on answerable dev; gold was never retrieved in 9/9 S2 and 4/5 S4 dev false abstentions ([audit](#v11-retrieval-audit-and-replication)).
 
 ### Main results (v1.0)
 
-| System | Overall correctness (%) [95% CI] | Answerable-only (%) [95% CI] | API USD/task | Active p50 / p95 (s) |
-| --- | --- | --- | --- | --- |
-| S1 | 33.3 [21.7, 44.2] | 13.3 [5.6, 21.1] | $0.000870 | 0.64 / 61.12 |
-| S2 | 45.8 [32.5, 58.3] | 27.8 [15.6, 41.1] | $0.001575 | 0.72 / 61.00 |
-| S3 | 17.5 [8.3, 27.5] | 5.6 [1.1, 12.2] | $0.000000 | 26.38 / 59.15 |
-| S4 | 51.7 [39.2, 64.2] | 35.6 [23.3, 48.9] | $0.011536 | 55.21 / 294.21 |
-| S5 | 46.7 [33.3, 59.2] | 28.9 [16.7, 42.2] | $0.010631 | 53.49 / 281.85 |
+| System | Overall correctness (%) [95% CI] | Answerable-only (%) [95% CI] | API USD/task | Mean steps | Input tokens/task |
+| --- | --- | --- | --- | --- | --- |
+| S1 | 33.3 [21.7, 44.2] | 13.3 [5.6, 21.1] | $0.000870 | 1.00 | 492 |
+| S2 | 45.8 [32.5, 58.3] | 27.8 [15.6, 41.1] | $0.001575 | 1.00 | 1,339 |
+| S3 | 17.5 [8.3, 27.5] | 5.6 [1.1, 12.2] | $0.000000 | 6.92 | 16,721 |
+| S4 | 51.7 [39.2, 64.2] | 35.6 [23.3, 48.9] | $0.011536 | 5.18 | 12,788 |
+| S5 | 46.7 [33.3, 59.2] | 28.9 [16.7, 42.2] | $0.010631 | 5.05 | 11,658 |
 
 The 15 unanswerable questions lift overall correctness; answerable-only scores
 show performance on the substantive research questions. Costs include recorded retry charges;
-local API dollars exclude hardware and electricity. Latency includes retries, not just model
-computation.[^latency] Full confidence intervals and citation/faithfulness metrics are in the
+local API dollars exclude hardware and electricity. Full confidence intervals, latency
+and citation/faithfulness metrics are in the
 [report](results/report.md).
 
 - **Over-abstention:** on answerable questions, S2 falsely abstained on
@@ -39,16 +39,17 @@ computation.[^latency] Full confidence intervals and citation/faithfulness metri
 - **Citation-following caveat:** S4 successfully used the citation tool for only
   **1 of 60** test questions, limiting what its ablation can establish.
 
-[^latency]: Active time sums recorded attempts and includes in-call HTTP retries and
-    rate-limit sleeps, excluding idle gaps. Saved dev evidence confirms retry waits;
-    pure model time and exact test-tail causes cannot be separated.
-    See the [latency explanation](results/report.md#cost-tokens-and-latency).
+## v1.1: retrieval audit and replication
 
-## v1.1: retrieval fixes (post-hoc)
+- **Retrieval:** BM25/hybrid Recall@8 is 100.0/80.0% on lexical lookup (n=30), versus 26.7/43.3% on answerable dev (n=15).
+- **False abstentions:** selected-hybrid dev gold was never retrieved in 9/9 S2 and 4/5 S4 false abstentions.
+- **Replication:** paired S4 v1.1−v1.0 -3.4 [-9.3, +0.8] pp (n=59); v1.1 S4−S2 gap +2.5 [-6.0, +10.2] pp (n=59). Both intervals include zero.
 
-**v1.1, configuration selected on dev after v1.0 results.** Original retrieval retained.
+**v1.1, configuration selected on dev after v1.0 results.** Original hybrid retained.
 
-Correctness: RAG 45.8% (n=60); agent 49.2% (n=59). Paired difference: +2.5 pp [-6.0, +10.2] (95% CI, n=59); no clear advantage. RAG costs about 1/6.9 as much. Missing judge scores: 1; no imputation. Authorized exceptions and full v1.0/v1.1 comparisons: [report](results/v1_1/test_evaluation/report.md).
+Test correctness: RAG 45.8% (n=60); agent 49.2% (n=59).[^unscored] [Full comparison](results/v1_1/test_evaluation/report.md).
+
+[^unscored]: 1 of 120 answers unscored, not imputed; S4 mean over 60 questions bounded 48.3–50.0% (not a CI). [Details](results/v1_1/test_evaluation/report.md).
 
 ## Try it without API keys
 
@@ -97,7 +98,7 @@ confidence; system differences are paired. Type comparisons are exploratory.
 
 ## Evaluation provenance
 
-Gold labels, calibration references and semantic failure review were produced using AI under the owner's authorization. No independent human validation was performed. Results describe an automated evaluation.
+Gold labels, calibration references and semantic failure review were produced using AI. No independent human validation was performed. Results describe an automated evaluation.
 
 ## Top limitations and future work
 

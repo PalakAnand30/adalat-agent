@@ -27,6 +27,17 @@ def derive(root):
     if selected != current["configuration"]:
         raise ValueError("Published retrieval choice differs from the evaluated configuration")
     s2, s4 = (current["versions"]["v1.1"][s] for s in ("S2", "S4"))
+    abstentions = {}
+    for system in ("S2", "S4"):
+        rows = [
+            r
+            for r in retrieval["end_to_end"]["false_abstention_visibility"]
+            if r["configuration"] == selected and r["system"] == system
+        ]
+        abstentions[system] = {
+            "false_abstentions": len(rows),
+            "gold_never_retrieved": sum(not r["gold_retrieved"] for r in rows),
+        }
     return {
         "schema_version": "final-publication-v1.1",
         "bootstrap": current["bootstrap"],
@@ -53,6 +64,10 @@ def derive(root):
             ],
             "missing_judge_scores": len(current["missing_judge_scores"]),
             "retrieval_changed": current["retrieval_changed_from_v1_0"],
+            "missing_correctness_bounds": current["missing_correctness_bounds"],
+            "generated_answers": sum(
+                s["n_questions"] for s in current["versions"]["v1.1"].values()
+            ),
         },
         "retrieval": {
             "configurations": len(retrieval["cohorts"]["dev"]),
@@ -62,6 +77,17 @@ def derive(root):
             "simple_setup_bug_found": audit["simple_setup_bug_found"],
             "audit_scope": "prefixes, window coverage, normalization and index similarity",
             "selection": selected,
+            "lexical_bm25_recall_at_8": retrieval["cohorts"]["lexical_lookup"]["bm25"]["metrics"][
+                "recall_at_8"
+            ],
+            "lexical_hybrid_recall_at_8": retrieval["cohorts"]["lexical_lookup"][selected][
+                "metrics"
+            ]["recall_at_8"],
+            "dev_bm25_recall_at_8": retrieval["cohorts"]["dev"]["bm25"]["metrics"]["recall_at_8"],
+            "dev_hybrid_recall_at_8": retrieval["cohorts"]["dev"][selected]["metrics"][
+                "recall_at_8"
+            ],
+            "dev_false_abstentions": abstentions,
         },
         "sources_sha256": {p: sha256_file(root / p) for p in paths},
     }
@@ -84,19 +110,54 @@ def difference(value):
     )
 
 
+def retrieval_headline(facts, *, link):
+    r = facts["retrieval"]
+    counts = r["dev_false_abstentions"]
+    return (
+        "Retrieval is the main observed bottleneck: BM25/hybrid Recall@8 falls from "
+        f"{r['lexical_bm25_recall_at_8']['estimate'] * 100:.1f}/"
+        f"{r['lexical_hybrid_recall_at_8']['estimate'] * 100:.1f}% on lexical lookup to "
+        f"{r['dev_bm25_recall_at_8']['estimate'] * 100:.1f}/"
+        f"{r['dev_hybrid_recall_at_8']['estimate'] * 100:.1f}% on answerable dev; gold was never "
+        f"retrieved in {counts['S2']['gold_never_retrieved']}/{counts['S2']['false_abstentions']} "
+        f"S2 and {counts['S4']['gold_never_retrieved']}/{counts['S4']['false_abstentions']} "
+        f"S4 dev false abstentions ([audit]({link}))."
+    )
+
+
+def audit_findings(facts):
+    r, c = facts["retrieval"], facts["comparison"]
+    s2, s4 = (r["dev_false_abstentions"][s] for s in ("S2", "S4"))
+    both_zero = all(
+        v["ci_low"] <= 0 <= v["ci_high"]
+        for v in (c["paired_agent_change"], c["paired_agent_minus_rag"])
+    )
+    return (
+        "- **Retrieval:** BM25/hybrid Recall@8 is "
+        f"{r['lexical_bm25_recall_at_8']['estimate'] * 100:.1f}/"
+        f"{r['lexical_hybrid_recall_at_8']['estimate'] * 100:.1f}% on lexical lookup "
+        f"(n={r['lexical_bm25_recall_at_8']['n']}), versus "
+        f"{r['dev_bm25_recall_at_8']['estimate'] * 100:.1f}/"
+        f"{r['dev_hybrid_recall_at_8']['estimate'] * 100:.1f}% on answerable dev "
+        f"(n={r['dev_bm25_recall_at_8']['n']}).\n"
+        "- **False abstentions:** selected-hybrid dev gold was never retrieved in "
+        f"{s2['gold_never_retrieved']}/{s2['false_abstentions']} S2 and "
+        f"{s4['gold_never_retrieved']}/{s4['false_abstentions']} S4 false abstentions.\n"
+        "- **Replication:** paired S4 v1.1−v1.0 "
+        f"{difference(c['paired_agent_change'])}; v1.1 S4−S2 gap "
+        f"{difference(c['paired_agent_minus_rag'])}. "
+        + ("Both intervals include zero.\n" if both_zero else "Exploratory post-hoc intervals.\n")
+    )
+
+
 def render_cv(root):
     facts = json.loads((root / METRICS).read_text())
-    benchmark, comparison, retrieval = (facts[k] for k in ("benchmark", "comparison", "retrieval"))
+    comparison, retrieval = (facts[k] for k in ("comparison", "retrieval"))
     delta = comparison["paired_agent_minus_rag"]
     conclusion = (
-        "CI includes zero"
+        "no clear agent-minus-RAG advantage"
         if delta["ci_low"] <= 0 <= delta["ci_high"]
         else "exploratory post-hoc difference"
-    )
-    audit = (
-        "no simple setup bug found"
-        if not retrieval["simple_setup_bug_found"]
-        else "setup faults recorded"
     )
     choice = (
         "retained original hybrid"
@@ -105,35 +166,42 @@ def render_cv(root):
     )
     bullets = [
         (
-            f"Built a custom legal research agent over {benchmark['documents']:,} judgments and "
-            f"{benchmark['paragraphs']:,} paragraphs; compared {benchmark['systems']} systems on "
-            f"{benchmark['test_questions']} frozen questions using automated evaluation.",
-            "benchmark.documents; benchmark.paragraphs; benchmark.systems; "
-            "benchmark.test_questions",
+            f"Audited {retrieval['configurations']} retrieval configurations: BM25/hybrid "
+            f"Recall@8 {retrieval['lexical_bm25_recall_at_8']['estimate'] * 100:.1f}/"
+            f"{retrieval['lexical_hybrid_recall_at_8']['estimate'] * 100:.1f}% on lexical lookup "
+            f"versus {retrieval['dev_bm25_recall_at_8']['estimate'] * 100:.1f}/"
+            f"{retrieval['dev_hybrid_recall_at_8']['estimate'] * 100:.1f}% on "
+            f"{retrieval['answerable_dev_questions']} answerable dev questions; {choice}.",
+            "retrieval.configurations; retrieval.lexical_bm25_recall_at_8; "
+            "retrieval.lexical_hybrid_recall_at_8; retrieval.dev_bm25_recall_at_8; "
+            "retrieval.dev_hybrid_recall_at_8; retrieval.answerable_dev_questions; "
+            "comparison.retrieval_changed",
         ),
         (
-            f"Measured RAG at ${comparison['rag_cost_usd']['estimate']:.6f}/task versus "
-            f"${comparison['agent_cost_usd']['estimate']:.6f} for the API agent "
-            f"({comparison['agent_to_rag_cost_ratio']:.1f}×); paired agent-minus-RAG correctness "
-            f"{difference(delta)}, {conclusion}.",
-            "comparison.rag_cost_usd; comparison.agent_cost_usd; "
-            "comparison.agent_to_rag_cost_ratio; comparison.paired_agent_minus_rag",
+            "Diagnosed selected-hybrid dev false abstentions: gold evidence was never "
+            f"retrieved in {retrieval['dev_false_abstentions']['S2']['gold_never_retrieved']}/"
+            f"{retrieval['dev_false_abstentions']['S2']['false_abstentions']} RAG and "
+            f"{retrieval['dev_false_abstentions']['S4']['gold_never_retrieved']}/"
+            f"{retrieval['dev_false_abstentions']['S4']['false_abstentions']} agent cases; "
+            "identified retrieval as the main observed bottleneck using gold-overlap diagnostics.",
+            "retrieval.dev_false_abstentions.S2.gold_never_retrieved; "
+            "retrieval.dev_false_abstentions.S2.false_abstentions; "
+            "retrieval.dev_false_abstentions.S4.gold_never_retrieved; "
+            "retrieval.dev_false_abstentions.S4.false_abstentions",
         ),
         (
-            f"Compared {retrieval['configurations']} retrieval configurations on "
-            f"{retrieval['answerable_dev_questions']} answerable dev and "
-            f"{retrieval['paraphrased_queries']} paraphrased queries; {audit}, {choice}; "
-            f"post-hoc agent change {difference(comparison['paired_agent_change'])}.",
-            "retrieval.configurations; retrieval.answerable_dev_questions; "
-            "retrieval.paraphrased_queries; retrieval.simple_setup_bug_found; "
-            "comparison.retrieval_changed; comparison.paired_agent_change",
+            "Replicated the API agent with unchanged retrieval: paired v1.1−v1.0 "
+            f"{difference(comparison['paired_agent_change'])}, versus v1.1 agent−RAG "
+            f"{difference(delta)}; {conclusion}. Agent API cost was "
+            f"{comparison['agent_to_rag_cost_ratio']:.1f}× RAG.",
+            "comparison.paired_agent_change; comparison.paired_agent_minus_rag; "
+            "comparison.agent_to_rag_cost_ratio",
         ),
     ]
     text = (
         f"# CV bullets\n\nGenerated from {METRICS}. Intervals are "
         f"{facts['bootstrap']['confidence_level'] * 100:g}% paired bootstrap "
-        "intervals. The later comparison is post-hoc; missing judge scores are excluded "
-        "only from affected metrics. "
+        "intervals. Replication is post-hoc; evaluation is automated. "
         "See [evaluation provenance](README.md#evaluation-provenance).\n\n"
         + "\n".join(f"- {text} <!-- source: {METRICS}::{source} -->" for text, source in bullets)
         + "\n"

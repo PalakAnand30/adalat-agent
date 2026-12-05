@@ -24,7 +24,16 @@
       "n": 60
     },
     "agent_to_rag_cost_ratio": 6.869052346951711,
+    "generated_answers": 120,
     "label": "v1.1, configuration selected on dev after v1.0 results",
+    "missing_correctness_bounds": {
+      "S4": {
+        "lower": 0.48333333333333334,
+        "n_missing": 1,
+        "n_questions": 60,
+        "upper": 0.5
+      }
+    },
     "missing_judge_scores": 1,
     "paired_agent_change": {
       "ci_high": 0.008474576271186418,
@@ -56,6 +65,40 @@
     "answerable_dev_questions": 15,
     "audit_scope": "prefixes, window coverage, normalization and index similarity",
     "configurations": 7,
+    "dev_bm25_recall_at_8": {
+      "ci_high": 0.4666666666666667,
+      "ci_low": 0.1,
+      "estimate": 0.26666666666666666,
+      "n": 15
+    },
+    "dev_false_abstentions": {
+      "S2": {
+        "false_abstentions": 9,
+        "gold_never_retrieved": 9
+      },
+      "S4": {
+        "false_abstentions": 5,
+        "gold_never_retrieved": 4
+      }
+    },
+    "dev_hybrid_recall_at_8": {
+      "ci_high": 0.6666666666666666,
+      "ci_low": 0.23333333333333334,
+      "estimate": 0.43333333333333335,
+      "n": 15
+    },
+    "lexical_bm25_recall_at_8": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "estimate": 1.0,
+      "n": 30
+    },
+    "lexical_hybrid_recall_at_8": {
+      "ci_high": 0.9333333333333333,
+      "ci_low": 0.6333333333333333,
+      "estimate": 0.8,
+      "n": 30
+    },
     "paraphrased_queries": 100,
     "selection": "hybrid_minilm_balanced",
     "simple_setup_bug_found": false,

@@ -312,58 +312,34 @@ def summary(root, *, brief):
     if not path.exists():
         return ""
     metrics = json.loads(path.read_text())
-    heading = "## v1.1: retrieval fixes (post-hoc)\n\n"
+    from .final_publication import METRICS as publication_metrics
+    from .final_publication import audit_findings
+
+    text = "## v1.1: retrieval audit and replication\n\n"
+    facts_path = root / publication_metrics
+    if facts_path.exists():
+        text += audit_findings(json.loads(facts_path.read_text())) + "\n"
+    text += f"**{metrics['label']}.** Original hybrid retained.\n\n"
     if brief:
-        systems = metrics["versions"]["v1.1"]
-        rag, agent = (systems[s]["answer_correctness"] for s in ("S2", "S4"))
-        paired = metrics["paired_differences"]["S4_v1_1_minus_S2_v1_1"]["answer_correctness"]
-        rag_cost = systems["S2"]["cost_usd_per_task"]["estimate"]
-        agent_cost = systems["S4"]["cost_usd_per_task"]["estimate"]
-        cost_note = (
-            f"RAG costs about 1/{agent_cost / rag_cost:.1f} as much. "
-            if rag_cost and agent_cost
-            else "See per-system costs. "
+        rag, agent = (metrics["versions"]["v1.1"][s]["answer_correctness"] for s in ("S2", "S4"))
+        text += (
+            f"Test correctness: RAG {rag['estimate'] * 100:.1f}% (n={rag['n']}); "
+            f"agent {agent['estimate'] * 100:.1f}% (n={agent['n']})."
         )
-        conclusion = (
-            "no clear advantage"
-            if paired["ci_low"] <= 0 <= paired["ci_high"]
-            else "exploratory difference"
-        )
-        return (
-            heading + f"**{metrics['label']}.** Original retrieval retained.\n\n"
-            f"Correctness: RAG {rag['estimate'] * 100:.1f}% (n={rag['n']}); "
-            f"agent {agent['estimate'] * 100:.1f}% (n={agent['n']}). "
-            f"Paired difference: {paired['estimate'] * 100:+.1f} pp "
-            f"[{paired['ci_low'] * 100:+.1f}, {paired['ci_high'] * 100:+.1f}] "
-            f"(95% CI, n={paired['n']}); {conclusion}. "
-            f"{cost_note}"
-            f"Missing judge scores: {len(metrics['missing_judge_scores'])}; no imputation. "
-            "Authorized exceptions and full v1.0/v1.1 comparisons: "
-            "[report](results/v1_1/test_evaluation/report.md).\n"
-        )
-    intro = (
-        f"**{metrics['label']}.** The dev investigation retained the original balanced "
-        "MiniLM hybrid, with unchanged prompts and abstention instructions. This is a "
-        "replication with no selected retrieval change; score differences cannot be "
-        "attributed to a new encoder or fusion setting. Original results remain above.\n\n"
-    )
-    intro += findings(metrics) + "\n\n"
-    rows = [
-        [
-            s,
-            version,
-            cell(data["answer_correctness"], "answer_correctness"),
-            cell(data["answer_correctness_answerable"], "answer_correctness"),
-            cell(data["cost_usd_per_task"], "cost_usd_per_task"),
+    else:
+        rows = [
+            [
+                system,
+                version,
+                cell(values["answer_correctness"], "answer_correctness"),
+                cell(values["answer_correctness_answerable"], "answer_correctness"),
+                cell(values["cost_usd_per_task"], "cost_usd_per_task"),
+            ]
+            for system in ("S2", "S4")
+            for version, systems in metrics["versions"].items()
+            for values in [systems[system]]
         ]
-        for s in ("S2", "S4")
-        for version, systems in metrics["versions"].items()
-        for data in [systems[s]]
-    ]
-    text = (
-        heading
-        + intro
-        + table(
+        text += table(
             [
                 "System",
                 "Version",
@@ -373,28 +349,20 @@ def summary(root, *, brief):
             ],
             rows,
         )
-    )
-    text += "\nPaired overall correctness differences (percentage points [95% CI]):\n\n"
-    text += (
-        "\n".join(
-            f"- {name}: {cell(values['answer_correctness'], 'answer_correctness')}."
-            for name, values in metrics["paired_differences"].items()
-        )
-        + "\n\n"
-    )
+        text += "\nIntervals condition on automated labels; gold overlap is a diagnostic proxy."
     target = "results/v1_1/test_evaluation/report.md" if brief else "v1_1/test_evaluation/report.md"
-    text += (
-        "Intervals condition on the frozen automated labels. Provider aliases, cache reuse "
-        "and quota conditions limit attribution. "
-        f"[Full metric, type and failure comparison]({target}).\n\n"
-    )
     if metrics.get("missing_judge_scores"):
-        text += missing_note(metrics, brief=True) + "\n\n"
-    if not brief:
+        text += "[^unscored]"
+    text += f" [Full comparison]({target}).\n\n"
+    if metrics.get("missing_judge_scores"):
+        bounds = metrics["missing_correctness_bounds"]["S4"]
+        count = len(metrics["missing_judge_scores"])
+        total = sum(v["n_questions"] for v in metrics["versions"]["v1.1"].values())
         text += (
-            render(metrics, heading=False)
-            .replace("(error_examples.md)", "(v1_1/test_evaluation/error_examples.md)")
-            .replace("(charts/", "(v1_1/test_evaluation/charts/")
+            f"[^unscored]: {count} of {total} answers unscored, not imputed; S4 mean "
+            f"over {bounds['n_questions']} questions bounded "
+            f"{bounds['lower'] * 100:.1f}–{bounds['upper'] * 100:.1f}% (not a CI). "
+            f"[Details]({target}).\n"
         )
     return text
 

@@ -380,3 +380,37 @@ snapshot rather than implying that the pre-validation HEAD contains the changes.
 Detailed local logs and the source archive stay ignored. Preserve the working
 HEAD/index throughout validation, then make the final conventional local commit.
 Stop and report; do not push or edit GitHub metadata without the owner's request.
+
+## Publication wording and credential-routing clarification
+
+This update changes presentation only: no experiment, model request, frozen input,
+prediction, judge score or retrieval setting changes. Generate the retrieval
+diagnosis from saved lexical and real-dev Recall@8 and from the selected balanced
+hybrid's dev false-abstention records. Count absence of any gold paragraph in the
+saved retrieved IDs; do not substitute "not exposed" or combine the other dev
+configuration. These are strict gold-overlap diagnostics, not proof that every
+alternative source was irrelevant. Compare the paired replication difference
+with the paired agent-minus-RAG gap without treating either as a causal effect.
+
+The API backend used two configured credentials, `GROQ_API_KEY` and
+`GROQ_API_KEY2`, for the same provider, model and inference settings. Provider
+responses identified distinct organizations with separate reported quotas. The
+client selected an available credential, advanced its order after an uncached
+response, and could try the other credential after a quota rejection. Cache hits
+did not advance the order. If both were unavailable, it waited for the reported
+quota recovery time. This did not change either credential's provider limit or
+the shared experiment call, token and cost caps.
+
+Both clients shared prompt-size accounting and response caching. The initial
+wrapper-accounting error, invalidated dev execution, its charges and all retry
+records remain in the history. Retain the earlier explanations rather than
+rewriting historical records. External quota queues are separated from active
+latency; in-call retry sleeps remain included. Saved dev timings support the
+quota/retry explanation for long tails but cannot isolate pure model computation
+or assign an exact decomposition to each test p95.
+
+Keep operational review details in this log and the full versioned report.
+Public summaries retain a single missing-score footnote with its bounds, and
+state the automated provenance without administrative approval language. The CV
+has three generated findings with metric-field references. Run lint, tests and
+offline publication reproduction, commit locally, and do not push until asked.

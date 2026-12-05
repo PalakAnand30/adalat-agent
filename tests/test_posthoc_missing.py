@@ -99,7 +99,7 @@ def test_missing_score_keeps_generation_cost_denominator_and_excludes_only_judge
     assert "Scoring exception" in (missing_case / DIRECTORY / "report.md").read_text()
     from adalat_agent.reporting.posthoc import summary
 
-    assert "Missing judge scores: 1; no imputation" in summary(missing_case, brief=True)
+    assert "1 of 4 answers unscored, not imputed" in summary(missing_case, brief=True)
 
 
 def test_missing_exception_cannot_exclude_additional_items_or_rewrite_prior_scores(missing_case):

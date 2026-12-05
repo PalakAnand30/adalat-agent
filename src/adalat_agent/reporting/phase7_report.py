@@ -397,9 +397,16 @@ def render(root, metrics, analysis, retrieval):
 
         facts, timing = check(root)
         render_review(root, metrics, facts, timing)
-        findings = findings.replace(
-            "## Findings\n\n", "## Findings\n\n" + takeaway(facts) + "\n\n", 1
-        )
+        headline = takeaway(facts)
+        if (root / "results/v1_1/publication/metrics.json").exists():
+            from .final_publication import METRICS as final_metrics
+            from .final_publication import retrieval_headline
+
+            headline = retrieval_headline(
+                json.loads((root / final_metrics).read_text()),
+                link="#v11-retrieval-audit-and-replication",
+            )
+        findings = findings.replace("## Findings\n\n", "## Findings\n\n" + headline + "\n\n", 1)
         latency_note = (
             "\n\n"
             + latency_footnote(metrics).replace("(results/v1_1/phase_a/", "(v1_1/phase_a/")
@@ -477,7 +484,10 @@ def render(root, metrics, analysis, retrieval):
         report += "\n" + summary(root, brief=False)
     (root / "results/report.md").write_text(report, encoding="utf-8")
     (root / "results/phase7/findings.md").write_text(
-        findings.replace("(phase7/issue_review.json)", "(issue_review.json)") + limitations,
+        findings.replace("(phase7/issue_review.json)", "(issue_review.json)").replace(
+            "(#v11-retrieval-audit-and-replication)", "(../v1_1/retrieval_investigation.md)"
+        )
+        + limitations,
         encoding="utf-8",
     )
 

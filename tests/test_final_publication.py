@@ -6,7 +6,14 @@ from pathlib import Path
 import pytest
 
 from adalat_agent.data.io import write_json
-from adalat_agent.reporting.final_publication import METRICS, derive, generate, render_cv
+from adalat_agent.reporting.final_publication import (
+    METRICS,
+    audit_findings,
+    derive,
+    generate,
+    render_cv,
+    retrieval_headline,
+)
 from adalat_agent.reporting.posthoc_charts import chart_data, charts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,3 +69,49 @@ def test_tampered_final_facts_and_missingness_in_chart_data_are_detected(tmp_pat
     write_json(tmp_path / metric_path.parent / "charts/inputs.json", data)
     with pytest.raises(ValueError, match="chart inputs"):
         charts(tmp_path, check=True)
+
+
+def test_diagnosis_uses_selected_dev_cohort_and_new_metric_values(tmp_path):
+    for name in derive(ROOT)["sources_sha256"]:
+        write_json(tmp_path / name, json.loads((ROOT / name).read_text()))
+    path = tmp_path / "results/v1_1/retrieval_investigation.json"
+    study = json.loads(path.read_text())
+    selected = study["end_to_end"]["recommended_configuration"]
+    study["end_to_end"]["false_abstention_visibility"] = [
+        {"configuration": configuration, "system": system, "gold_retrieved": seen}
+        for configuration, system, seen in (
+            (selected, "S2", False),
+            (selected, "S2", True),
+            (selected, "S4", False),
+            (selected, "S4", False),
+            (selected, "S4", True),
+            ("other_configuration", "S2", False),
+        )
+    ]
+    study["cohorts"]["lexical_lookup"]["bm25"]["metrics"]["recall_at_8"]["estimate"] = 0.9
+    write_json(path, study)
+    facts = derive(tmp_path)
+    text = audit_findings(facts)
+    assert "90.0/80.0%" in text
+    assert "1/2 S2" in text and "2/3 S4" in text
+    assert "main observed bottleneck" in retrieval_headline(facts, link="#audit")
+
+
+def test_summary_wording_and_single_score_footnote():
+    import re
+
+    readme = (ROOT / "README.md").read_text()
+    report = (ROOT / "results/report.md").read_text()
+    cv = (ROOT / "cv_bullets.md").read_text()
+    for text in (readme, report, cv):
+        assert not re.search(r"\bowner\b|\bauthoriz\w*\b|protocol[- ]exception", text, re.I)
+    for text in (readme, report):
+        assert "## v1.1: retrieval audit and replication" in text
+        assert text.count("[^unscored]:") == 1
+        assert "48.3–50.0%" in text
+    assert "Mean steps" in readme and "Input tokens/task" in readme
+    assert "Active p50 / p95" not in readme
+    assert "long-tail latency" in report and "not pure model compute time" in report
+    # Full historical details stay in the versioned report, outside public summaries.
+    full = (ROOT / "results/v1_1/test_evaluation/report.md").read_text()
+    assert "owner-approved" in full and "protocol" in full
